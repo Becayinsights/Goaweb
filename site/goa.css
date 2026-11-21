@@ -396,15 +396,14 @@ em{font-style:italic}
 }
 .slot.con-foto .izq{left:9px}
 .slot.con-foto .der{left:calc(50% + 9px)}
-/* El pie puede llevar tratamiento y zona —«Anti arrugas · Entrecejo»—, así que
-   se le deja envolver y alinearse a la derecha en vez de forzar una sola línea
-   que empujaría al número de caso. */
-.case-det{font-family:"IBM Plex Mono",monospace;font-size:var(--fs-1);letter-spacing:.14em;
-  text-transform:uppercase;color:var(--ink-3);text-align:right;line-height:1.5}
+/* Lo único que se lee bajo la foto desde que el doctor retiró el «Caso N»: la
+   zona, que en anti arrugas es justo lo que distingue una foto de la siguiente.
+   Por eso ya no es un pie apagado a la derecha sino la etiqueta de la foto. */
+.case-det{font-family:"IBM Plex Mono",monospace;font-size:var(--fs-2);letter-spacing:.12em;
+  text-transform:uppercase;color:var(--ink-2);line-height:1.5}
 .slot-half + .slot-half{border-left:1px solid var(--rule)}
 .slot-lbl{font-family:"IBM Plex Mono",monospace;font-size:var(--fs-1);letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3)}
 .case-meta{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
-.case-name{font-family:"Instrument Serif",Georgia,serif;font-size:var(--fs-d4);color:var(--ink)}
 #mas-casos{margin-top:26px}
 .notice{
   margin-top:26px;padding:16px 18px;border-left:2px solid var(--accent);background:var(--accent-dim);
@@ -588,7 +587,6 @@ a,button{-webkit-tap-highlight-color:transparent}
   /* La galería en dos columnas: ocho fichas en una sola columna son un scroll eterno */
   .cases{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .case-meta{flex-direction:column;align-items:flex-start;gap:1px}
-  .case-name{font-size:var(--fs-3);line-height:1.3}
   .slot-lbl{font-size:var(--fs-1);letter-spacing:.12em}
 }
 
@@ -615,7 +613,9 @@ img{max-width:100%}
   aspect-ratio:3/4;border:1px solid var(--rule);margin-bottom:24px;
   background:repeating-linear-gradient(-45deg,var(--hatch) 0 1px,transparent 1px 9px);
 }
-.trat-foto img{width:100%;height:100%;object-fit:cover;display:block}
+.trat-foto img,.trat-foto video{width:100%;height:100%;object-fit:cover;display:block;background:#000}
+/* preload="none": estos vídeos pesan megas y nadie los ha pedido todavía. */
+.trat-foto.con-video{background:#000;border-color:var(--rule-2)}
 @media (max-width:900px){.trat-foto{aspect-ratio:4/3;margin-bottom:20px}}
 .trat .lead{max-width:60ch;margin-top:22px;font-size:clamp(17px,1.6vw,19px)}
 /* Las cuatro características. Rejilla de cuatro que se parte en dos al
@@ -634,6 +634,15 @@ img{max-width:100%}
   font-size:17px;line-height:1.25;color:var(--ink);
 }
 @media (max-width:620px){.rasgos{grid-template-columns:repeat(2,1fr)}}
+/* La cuadrícula es una tabla de datos y los botones son la decisión: pegados
+   se leen como una quinta celda. Separados, cada cosa se lee por lo que es. */
+.rasgos + .actions{margin-top:clamp(28px,3.4vw,44px)}
+/* El titular que algunos tratamientos traen delante del texto. */
+.trat .claim{font-family:"Instrument Serif",Georgia,serif;font-size:clamp(21px,2.2vw,27px);
+  line-height:1.25;color:var(--ink);margin:20px 0 0;max-width:30ch}
+.trat .claim + .lead{margin-top:16px}
+.trat .lead p{margin:0 0 15px}
+.trat .lead p:last-child{margin-bottom:0}
 .ficha{border-top:1px solid var(--rule-2)}
 .ficha-row{display:flex;flex-direction:column;gap:4px;padding:13px 0;border-bottom:1px solid var(--rule)}
 .ficha-k{font-family:"IBM Plex Mono",monospace;font-size:9.5px;letter-spacing:.14em;

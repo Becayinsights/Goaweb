@@ -53,7 +53,9 @@ img{max-width:100%}
   aspect-ratio:3/4;border:1px solid var(--rule);margin-bottom:24px;
   background:repeating-linear-gradient(-45deg,var(--hatch) 0 1px,transparent 1px 9px);
 }
-.trat-foto img{width:100%;height:100%;object-fit:cover;display:block}
+.trat-foto img,.trat-foto video{width:100%;height:100%;object-fit:cover;display:block;background:#000}
+/* preload="none": estos vídeos pesan megas y nadie los ha pedido todavía. */
+.trat-foto.con-video{background:#000;border-color:var(--rule-2)}
 @media (max-width:900px){.trat-foto{aspect-ratio:4/3;margin-bottom:20px}}
 .trat .lead{max-width:60ch;margin-top:22px;font-size:clamp(17px,1.6vw,19px)}
 /* Las cuatro características. Rejilla de cuatro que se parte en dos al
@@ -72,6 +74,15 @@ img{max-width:100%}
   font-size:17px;line-height:1.25;color:var(--ink);
 }
 @media (max-width:620px){.rasgos{grid-template-columns:repeat(2,1fr)}}
+/* La cuadrícula es una tabla de datos y los botones son la decisión: pegados
+   se leen como una quinta celda. Separados, cada cosa se lee por lo que es. */
+.rasgos + .actions{margin-top:clamp(28px,3.4vw,44px)}
+/* El titular que algunos tratamientos traen delante del texto. */
+.trat .claim{font-family:"Instrument Serif",Georgia,serif;font-size:clamp(21px,2.2vw,27px);
+  line-height:1.25;color:var(--ink);margin:20px 0 0;max-width:30ch}
+.trat .claim + .lead{margin-top:16px}
+.trat .lead p{margin:0 0 15px}
+.trat .lead p:last-child{margin-bottom:0}
 .ficha{border-top:1px solid var(--rule-2)}
 .ficha-row{display:flex;flex-direction:column;gap:4px;padding:13px 0;border-bottom:1px solid var(--rule)}
 .ficha-k{font-family:"IBM Plex Mono",monospace;font-size:9.5px;letter-spacing:.14em;
@@ -409,9 +420,9 @@ def figura(c, visible=True):
         f'<img src="/casos/{c["id"]}-antes.webp" alt="Antes" loading="lazy" width="750" height="938">'
         f'<img src="/casos/{c["id"]}-despues.webp" alt="Después" loading="lazy" width="750" height="938">'
         f'<span class="slot-lbl izq">Antes</span><span class="slot-lbl der">Después</span></div>\n'
-        f'          <figcaption class="case-meta"><span class="case-name">{E(c["titulo"])}</span>'
-        + (f'<span class="case-det">{E(pie)}</span>' if pie else "")
-        + '</figcaption>\n        </figure>')
+        + (f'          <figcaption class="case-meta"><span class="case-det">{E(pie)}</span>'
+           '</figcaption>\n' if pie else "")
+        + '        </figure>')
 
 
 def copiar_casos():
@@ -437,6 +448,40 @@ def copiar_casos():
         print(f"{'casos':20} {n} fotografías")
 
 
+def videos():
+    """Los vídeos de las fichas: assets/video/<slug>.mp4, y <slug>.jpg de portada.
+
+    Se copian tal cual, ya comprimidos (herramientas/preparar_videos.py); aquí no
+    se recodifica nada porque un vídeo de la cámara del doctor pesa cien megas y
+    eso no se sube a un repositorio ni se sirve a un móvil. Devuelve los slugs
+    que tienen vídeo, que es lo que la ficha necesita saber.
+    """
+    origen, destino = RAIZ / "assets" / "video", SITE / "video"
+    if not origen.exists():
+        return {}
+    destino.mkdir(exist_ok=True)
+    hay, vivos = {}, set()
+    for f in sorted(origen.iterdir()):
+        if f.suffix.lower() not in (".mp4", ".jpg", ".jpeg", ".webp"):
+            continue
+        (destino / f.name).write_bytes(f.read_bytes())
+        vivos.add(f.name)
+        if f.suffix.lower() == ".mp4":
+            hay[f.stem] = {"mp4": f.name}
+    for slug in hay:
+        for ext in (".jpg", ".jpeg", ".webp"):
+            if (origen / (slug + ext)).exists():
+                hay[slug]["poster"] = slug + ext
+                break
+    for viejo in destino.iterdir():      # lo retirado de assets deja de publicarse
+        if viejo.name not in vivos:
+            viejo.unlink()
+    if hay:
+        peso = sum((origen / v["mp4"]).stat().st_size for v in hay.values())
+        print(f"{'vídeos':20} {len(hay)} fichas -> {peso:>10,} bytes")
+    return hay
+
+
 def galeria(slug=None):
     """Los casos de una ficha de tratamiento. Si no hay ninguno, quien llama
     esconde la sección entera."""
@@ -447,10 +492,10 @@ def galeria(slug=None):
 def filtros():
     """Los filtros salen de los casos que hay, no de una lista escrita a mano:
     un filtro que no encuentra nada es una promesa incumplida."""
-    nombres = {"estetica": "Medicina estética", "capilar": "Capilar", "labios": "Labios",
-               "ojeras": "Ojeras", "superior": "Tercio superior", "rino": "Rinomodelación",
+    nombres = {"capilar": "Protocolo de regeneración capilar", "labios": "Labios",
+               "ojeras": "Ojeras", "rino": "Rinomodelación", "armonizacion": "Armonización facial",
                "mandibula": "Marcación mandibular", "menton": "Mentón", "pomulo": "Pómulo",
-               "antiarrugas": "Anti arrugas"}
+               "antiarrugas": "Anti arrugas", "bruxismo": "Bruxismo"}
     hay = []
     for c in casos():
         for x in c.get("cats", []):
@@ -469,9 +514,9 @@ def filtros():
         limpio.append(x)
     if len(limpio) < 2:
         return ""
-    botones = ['        <button class="chip" type="button" data-f="all" aria-pressed="true">Todos</button>']
-    botones += [f'        <button class="chip" type="button" data-f="{x}" aria-pressed="false">{nombres.get(x, x.title())}</button>'
-                for x in limpio]
+    botones = [f'        <button class="chip" type="button" data-f="{x}" '
+               f'aria-pressed="{"true" if i == 0 else "false"}">{nombres.get(x, x.title())}</button>'
+               for i, x in enumerate(limpio)]
     return "\n".join(botones)
 
 
@@ -520,7 +565,10 @@ def legal(slug, titulo, cuerpo, d):
 
 def landing(d, todos, cuerpo):
     """Una plantilla para todas las fichas; la ruta decide cuál se pinta."""
-    datos = {t["slug"]: {**t, "area": a["nombre"], "tag": a["tag"]} for a, t in todos}
+    vids = videos()
+    datos = {t["slug"]: {**t, "area": a["nombre"], "tag": a["tag"],
+                         **({"video": vids[t["slug"]]} if t["slug"] in vids else {})}
+             for a, t in todos}
     js_datos = json.dumps(datos, ensure_ascii=False)
     js_casos = json.dumps({c["id"]: c for c in casos()}, ensure_ascii=False)
     return f"""{cabeza("Tratamiento · GOA Medical Aesthetics", DESC)}
@@ -535,7 +583,8 @@ def landing(d, todos, cuerpo):
     <div>
       <nav class="crumbs" aria-label="Migas"><a href="/">Inicio</a> · <a href="/#tratamientos">Tratamientos</a> · <span id="crumb-area"></span></nav>
       <h1 id="t-nombre"></h1>
-      <p class="lead" id="t-texto"></p>
+      <p class="claim" id="t-claim" hidden></p>
+      <div class="lead" id="t-texto"></div>
       <!-- Las cuatro preguntas que hace todo el mundo en consulta antes que
            ninguna otra: cuándo se ve, cuánto se tarda, cuánto dura y si duele.
            Van arriba y en grande porque son la decisión. -->
@@ -607,7 +656,18 @@ def landing(d, todos, cuerpo):
   document.title = t.nombre + " · GOA Medical Aesthetics";
   document.getElementById("crumb-area").textContent = t.area;
   document.getElementById("t-nombre").textContent = t.nombre;
-  document.getElementById("t-texto").textContent = t.texto;
+  if(t.claim){{
+    var claim = document.getElementById("t-claim");
+    claim.textContent = t.claim; claim.hidden = false;
+  }}
+  /* El texto puede venir como una frase o como varios párrafos: el doctor
+     escribe las fichas nuevas en varios y partirlos aquí evita un muro. */
+  var cuerpo = document.getElementById("t-texto");
+  [].concat(t.texto).forEach(function(parrafo){{
+    var pe = document.createElement("p");
+    pe.textContent = parrafo;
+    cuerpo.appendChild(pe);
+  }});
 
   var RASGOS = [["resultado","Resultado"],["aplicacion","Aplicación"],
                 ["duracion","Duración"],["anestesia","Anestesia"]];
@@ -627,6 +687,22 @@ def landing(d, todos, cuerpo):
     hay++;
   }});
   rasgos.hidden = !hay;
+
+  /* El vídeo del tratamiento ocupa el hueco de la foto. Va con controles y
+     preload="none": son vídeos de varios megas y descargarlos a todo el que
+     entra, para que la mayoría no los vea, sale caro en un móvil. */
+  if(t.video){{
+    var hueco = document.querySelector(".trat-foto");
+    hueco.classList.add("con-video");
+    var v = document.createElement("video");
+    v.controls = true; v.playsInline = true; v.preload = "none";
+    v.setAttribute("playsinline","");
+    if(t.video.poster) v.poster = "/video/" + t.video.poster;
+    var src = document.createElement("source");
+    src.src = "/video/" + t.video.mp4; src.type = "video/mp4";
+    v.appendChild(src);
+    hueco.appendChild(v);
+  }}
 
   var ficha = document.getElementById("t-ficha");
   (t.datos || []).forEach(function(par){{
@@ -657,8 +733,7 @@ def landing(d, todos, cuerpo):
         + \'<img src="/casos/\' + c.id + \'-antes.webp" alt="Antes" loading="lazy">\'
         + \'<img src="/casos/\' + c.id + \'-despues.webp" alt="Después" loading="lazy">\'
         + \'<span class="slot-lbl izq">Antes</span><span class="slot-lbl der">Después</span></div>\'
-        + \'<figcaption class="case-meta"><span class="case-name"></span><span class="case-det"></span></figcaption>\';
-      f.querySelector(".case-name").textContent = c.titulo;
+        + \'<figcaption class="case-meta"><span class="case-det"></span></figcaption>\';
       f.querySelector(".case-det").textContent =
         [c.tratamiento, c.vista].filter(Boolean).join(" · ");
       caja.appendChild(f);

@@ -1,15 +1,281 @@
 {
-  "_nota": "Cada caso necesita una pareja de ficheros en assets/casos/: <id>-antes.jpg y <id>-despues.jpg. 'cats' decide en qué filtros aparece, y debe coincidir con los data-f de la sección de resultados. 'tratamientos' son los slugs de las fichas donde también sale el caso; vacío significa que solo sale en la home. 'tratamiento' es el texto que se lee bajo la foto: mientras esté vacío no se escribe nada, porque decir qué se hizo en un caso clínico no es cosa de adivinarla.",
+  "_nota": "Cada caso necesita una pareja de ficheros en assets/casos/: <id>-antes.webp y <id>-despues.webp. 'cats' decide en qué filtros aparece. 'tratamientos' son los slugs de las fichas donde también sale el caso. 'tratamiento' es el texto que se lee bajo la foto: mientras esté vacío no se escribe nada, porque decir qué se hizo en un caso clínico no es cosa de adivinarla. El orden de esta lista es el orden en que se ven, y el primer tratamiento de la lista es el que se abre al entrar. La selección y el orden son los del doctor (PDF del 17.09.2026): como mucho tres fotografías por tratamiento.",
   "casos": [
     {
-      "id": "capilar-1.1",
-      "titulo": "Caso 01",
-      "vista": "Coronilla",
+      "id": "antiarrugas-1-frente",
+      "titulo": "Caso 16",
+      "vista": "Frente",
       "cats": [
-        "capilar"
+        "antiarrugas"
       ],
       "tratamiento": "",
-      "tratamientos": []
+      "tratamientos": [
+        "tratamiento-anti-arrugas"
+      ]
+    },
+    {
+      "id": "antiarrugas-1-entrecejo",
+      "titulo": "Caso 16",
+      "vista": "Entrecejo",
+      "cats": [
+        "antiarrugas"
+      ],
+      "tratamiento": "",
+      "tratamientos": [
+        "tratamiento-anti-arrugas"
+      ]
+    },
+    {
+      "id": "antiarrugas-1-pdgallo",
+      "titulo": "Caso 16",
+      "vista": "Patas de gallo",
+      "cats": [
+        "antiarrugas"
+      ],
+      "tratamiento": "",
+      "tratamientos": [
+        "tratamiento-anti-arrugas"
+      ]
+    },
+    {
+      "id": "antiarrugas-2-frente",
+      "titulo": "Caso 17",
+      "vista": "Frente",
+      "cats": [
+        "antiarrugas"
+      ],
+      "tratamiento": "",
+      "tratamientos": [
+        "tratamiento-anti-arrugas"
+      ]
+    },
+    {
+      "id": "antiarrugas-2-entrecejo",
+      "titulo": "Caso 17",
+      "vista": "Entrecejo",
+      "cats": [
+        "antiarrugas"
+      ],
+      "tratamiento": "",
+      "tratamientos": [
+        "tratamiento-anti-arrugas"
+      ]
+    },
+    {
+      "id": "antiarrugas-2-pdgallo",
+      "titulo": "Caso 17",
+      "vista": "Patas de gallo",
+      "cats": [
+        "antiarrugas"
+      ],
+      "tratamiento": "",
+      "tratamientos": [
+        "tratamiento-anti-arrugas"
+      ]
+    },
+    {
+      "id": "armonizacion-1",
+      "titulo": "Caso 24",
+      "vista": "",
+      "cats": [
+        "armonizacion"
+      ],
+      "tratamiento": "",
+      "tratamientos": [
+        "armonizacion-facial"
+      ]
+    },
+    {
+      "id": "ojeras-1.1",
+      "titulo": "Caso 18",
+      "vista": "Tres cuartos",
+      "cats": [
+        "ojeras"
+      ],
+      "tratamiento": "",
+      "tratamientos": [
+        "ojeras"
+      ]
+    },
+    {
+      "id": "ojeras-1.2",
+      "titulo": "Caso 18",
+      "vista": "Frontal",
+      "cats": [
+        "ojeras"
+      ],
+      "tratamiento": "",
+      "tratamientos": [
+        "ojeras"
+      ]
+    },
+    {
+      "id": "labios-1",
+      "titulo": "Caso 05",
+      "vista": "Perfil",
+      "cats": [
+        "labios"
+      ],
+      "tratamiento": "",
+      "tratamientos": [
+        "labios"
+      ]
+    },
+    {
+      "id": "labios-2",
+      "titulo": "Caso 06",
+      "vista": "Perfil",
+      "cats": [
+        "labios"
+      ],
+      "tratamiento": "",
+      "tratamientos": [
+        "labios"
+      ]
+    },
+    {
+      "id": "labios-3",
+      "titulo": "Caso 07",
+      "vista": "Perfil",
+      "cats": [
+        "labios"
+      ],
+      "tratamiento": "",
+      "tratamientos": [
+        "labios"
+      ]
+    },
+    {
+      "id": "rino-2",
+      "titulo": "Caso 19",
+      "vista": "",
+      "cats": [
+        "rino"
+      ],
+      "tratamiento": "",
+      "tratamientos": [
+        "rinomodelacion"
+      ]
+    },
+    {
+      "id": "rino-4",
+      "titulo": "Caso 21",
+      "vista": "",
+      "cats": [
+        "rino"
+      ],
+      "tratamiento": "",
+      "tratamientos": [
+        "rinomodelacion"
+      ]
+    },
+    {
+      "id": "rino-6",
+      "titulo": "Caso 23",
+      "vista": "",
+      "cats": [
+        "rino"
+      ],
+      "tratamiento": "",
+      "tratamientos": [
+        "rinomodelacion"
+      ]
+    },
+    {
+      "id": "mandibula-2.1",
+      "titulo": "Caso 10",
+      "vista": "Tres cuartos",
+      "cats": [
+        "mandibula"
+      ],
+      "tratamiento": "",
+      "tratamientos": [
+        "marcacion-mandibular"
+      ]
+    },
+    {
+      "id": "mandibula-3.1",
+      "titulo": "Caso 11",
+      "vista": "Tres cuartos",
+      "cats": [
+        "mandibula"
+      ],
+      "tratamiento": "",
+      "tratamientos": [
+        "marcacion-mandibular"
+      ]
+    },
+    {
+      "id": "mandibula-1.2",
+      "titulo": "Caso 09",
+      "vista": "Tres cuartos",
+      "cats": [
+        "mandibula"
+      ],
+      "tratamiento": "",
+      "tratamientos": [
+        "marcacion-mandibular"
+      ]
+    },
+    {
+      "id": "pomulo-1",
+      "titulo": "Caso 25",
+      "vista": "",
+      "cats": [
+        "pomulo"
+      ],
+      "tratamiento": "",
+      "tratamientos": [
+        "reposicionamiento-pomulo"
+      ]
+    },
+    {
+      "id": "menton-1",
+      "titulo": "Caso 13",
+      "vista": "",
+      "cats": [
+        "menton"
+      ],
+      "tratamiento": "",
+      "tratamientos": [
+        "aumento-menton"
+      ]
+    },
+    {
+      "id": "menton-2",
+      "titulo": "Caso 14",
+      "vista": "",
+      "cats": [
+        "menton"
+      ],
+      "tratamiento": "",
+      "tratamientos": [
+        "aumento-menton"
+      ]
+    },
+    {
+      "id": "menton-3",
+      "titulo": "Caso 15",
+      "vista": "",
+      "cats": [
+        "menton"
+      ],
+      "tratamiento": "",
+      "tratamientos": [
+        "aumento-menton"
+      ]
+    },
+    {
+      "id": "bruxismo-1",
+      "titulo": "Caso 26",
+      "vista": "",
+      "cats": [
+        "bruxismo"
+      ],
+      "tratamiento": "",
+      "tratamientos": [
+        "bruxismo"
+      ]
     },
     {
       "id": "capilar-2.1",
@@ -40,367 +306,6 @@
       ],
       "tratamiento": "",
       "tratamientos": []
-    },
-    {
-      "id": "capilar-4.2",
-      "titulo": "Caso 04",
-      "vista": "Línea frontal",
-      "cats": [
-        "capilar"
-      ],
-      "tratamiento": "",
-      "tratamientos": []
-    },
-    {
-      "id": "labios-1",
-      "titulo": "Caso 05",
-      "vista": "Perfil",
-      "cats": [
-        "estetica",
-        "labios"
-      ],
-      "tratamiento": "Labios",
-      "tratamientos": [
-        "labios"
-      ]
-    },
-    {
-      "id": "labios-2",
-      "titulo": "Caso 06",
-      "vista": "Perfil",
-      "cats": [
-        "estetica",
-        "labios"
-      ],
-      "tratamiento": "Labios",
-      "tratamientos": [
-        "labios"
-      ]
-    },
-    {
-      "id": "labios-3",
-      "titulo": "Caso 07",
-      "vista": "Perfil",
-      "cats": [
-        "estetica",
-        "labios"
-      ],
-      "tratamiento": "Labios",
-      "tratamientos": [
-        "labios"
-      ]
-    },
-    {
-      "id": "labios-4",
-      "titulo": "Caso 08",
-      "vista": "Perfil",
-      "cats": [
-        "estetica",
-        "labios"
-      ],
-      "tratamiento": "Labios",
-      "tratamientos": [
-        "labios"
-      ]
-    },
-    {
-      "id": "mandibula-1.1",
-      "titulo": "Caso 09",
-      "vista": "Frontal",
-      "cats": [
-        "estetica",
-        "mandibula"
-      ],
-      "tratamiento": "Marcación mandibular",
-      "tratamientos": [
-        "marcacion-mandibular"
-      ]
-    },
-    {
-      "id": "mandibula-1.2",
-      "titulo": "Caso 09",
-      "vista": "Tres cuartos",
-      "cats": [
-        "estetica",
-        "mandibula"
-      ],
-      "tratamiento": "Marcación mandibular",
-      "tratamientos": [
-        "marcacion-mandibular"
-      ]
-    },
-    {
-      "id": "mandibula-2.1",
-      "titulo": "Caso 10",
-      "vista": "Tres cuartos",
-      "cats": [
-        "estetica",
-        "mandibula"
-      ],
-      "tratamiento": "Marcación mandibular",
-      "tratamientos": [
-        "marcacion-mandibular"
-      ]
-    },
-    {
-      "id": "mandibula-2.2",
-      "titulo": "Caso 10",
-      "vista": "Perfil",
-      "cats": [
-        "estetica",
-        "mandibula"
-      ],
-      "tratamiento": "Marcación mandibular",
-      "tratamientos": [
-        "marcacion-mandibular"
-      ]
-    },
-    {
-      "id": "mandibula-3.1",
-      "titulo": "Caso 11",
-      "vista": "Tres cuartos",
-      "cats": [
-        "estetica",
-        "mandibula"
-      ],
-      "tratamiento": "Marcación mandibular",
-      "tratamientos": [
-        "marcacion-mandibular"
-      ]
-    },
-    {
-      "id": "mandibula-4.1",
-      "titulo": "Caso 12",
-      "vista": "Frontal",
-      "cats": [
-        "estetica",
-        "mandibula"
-      ],
-      "tratamiento": "Marcación mandibular",
-      "tratamientos": [
-        "marcacion-mandibular"
-      ]
-    },
-    {
-      "id": "mandibula-4.2",
-      "titulo": "Caso 12",
-      "vista": "Tres cuartos",
-      "cats": [
-        "estetica",
-        "mandibula"
-      ],
-      "tratamiento": "Marcación mandibular",
-      "tratamientos": [
-        "marcacion-mandibular"
-      ]
-    },
-    {
-      "id": "menton-1",
-      "titulo": "Caso 13",
-      "vista": "",
-      "cats": [
-        "estetica",
-        "menton"
-      ],
-      "tratamiento": "Aumento de mentón",
-      "tratamientos": [
-        "aumento-menton"
-      ]
-    },
-    {
-      "id": "menton-2",
-      "titulo": "Caso 14",
-      "vista": "",
-      "cats": [
-        "estetica",
-        "menton"
-      ],
-      "tratamiento": "Aumento de mentón",
-      "tratamientos": [
-        "aumento-menton"
-      ]
-    },
-    {
-      "id": "menton-3",
-      "titulo": "Caso 15",
-      "vista": "",
-      "cats": [
-        "estetica",
-        "menton"
-      ],
-      "tratamiento": "Aumento de mentón",
-      "tratamientos": [
-        "aumento-menton"
-      ]
-    },
-    {
-      "id": "antiarrugas-1-entrecejo",
-      "titulo": "Caso 16",
-      "vista": "Entrecejo",
-      "cats": [
-        "estetica",
-        "antiarrugas"
-      ],
-      "tratamiento": "Anti arrugas",
-      "tratamientos": [
-        "tratamiento-anti-arrugas"
-      ]
-    },
-    {
-      "id": "antiarrugas-2-entrecejo",
-      "titulo": "Caso 17",
-      "vista": "Entrecejo",
-      "cats": [
-        "estetica",
-        "antiarrugas"
-      ],
-      "tratamiento": "Anti arrugas",
-      "tratamientos": [
-        "tratamiento-anti-arrugas"
-      ]
-    },
-    {
-      "id": "antiarrugas-1-frente",
-      "titulo": "Caso 16",
-      "vista": "Frente",
-      "cats": [
-        "estetica",
-        "antiarrugas"
-      ],
-      "tratamiento": "Anti arrugas",
-      "tratamientos": [
-        "tratamiento-anti-arrugas"
-      ]
-    },
-    {
-      "id": "antiarrugas-2-frente",
-      "titulo": "Caso 17",
-      "vista": "Frente",
-      "cats": [
-        "estetica",
-        "antiarrugas"
-      ],
-      "tratamiento": "Anti arrugas",
-      "tratamientos": [
-        "tratamiento-anti-arrugas"
-      ]
-    },
-    {
-      "id": "antiarrugas-1-pdgallo",
-      "titulo": "Caso 16",
-      "vista": "Patas de gallo",
-      "cats": [
-        "estetica",
-        "antiarrugas"
-      ],
-      "tratamiento": "Anti arrugas",
-      "tratamientos": [
-        "tratamiento-anti-arrugas"
-      ]
-    },
-    {
-      "id": "antiarrugas-2-pdgallo",
-      "titulo": "Caso 17",
-      "vista": "Patas de gallo",
-      "cats": [
-        "estetica",
-        "antiarrugas"
-      ],
-      "tratamiento": "Anti arrugas",
-      "tratamientos": [
-        "tratamiento-anti-arrugas"
-      ]
-    },
-    {
-      "id": "ojeras-1.1",
-      "titulo": "Caso 18",
-      "vista": "Tres cuartos",
-      "cats": [
-        "estetica",
-        "ojeras"
-      ],
-      "tratamiento": "Tratamiento de ojeras",
-      "tratamientos": [
-        "ojeras"
-      ]
-    },
-    {
-      "id": "ojeras-1.2",
-      "titulo": "Caso 18",
-      "vista": "Frontal",
-      "cats": [
-        "estetica",
-        "ojeras"
-      ],
-      "tratamiento": "Tratamiento de ojeras",
-      "tratamientos": [
-        "ojeras"
-      ]
-    },
-    {
-      "id": "rino-2",
-      "titulo": "Caso 19",
-      "vista": "",
-      "cats": [
-        "estetica",
-        "rino"
-      ],
-      "tratamiento": "Rinomodelación",
-      "tratamientos": [
-        "rinomodelacion"
-      ]
-    },
-    {
-      "id": "rino-3",
-      "titulo": "Caso 20",
-      "vista": "",
-      "cats": [
-        "estetica",
-        "rino"
-      ],
-      "tratamiento": "Rinomodelación",
-      "tratamientos": [
-        "rinomodelacion"
-      ]
-    },
-    {
-      "id": "rino-4",
-      "titulo": "Caso 21",
-      "vista": "",
-      "cats": [
-        "estetica",
-        "rino"
-      ],
-      "tratamiento": "Rinomodelación",
-      "tratamientos": [
-        "rinomodelacion"
-      ]
-    },
-    {
-      "id": "rino-5",
-      "titulo": "Caso 22",
-      "vista": "",
-      "cats": [
-        "estetica",
-        "rino"
-      ],
-      "tratamiento": "Rinomodelación",
-      "tratamientos": [
-        "rinomodelacion"
-      ]
-    },
-    {
-      "id": "rino-6",
-      "titulo": "Caso 23",
-      "vista": "",
-      "cats": [
-        "estetica",
-        "rino"
-      ],
-      "tratamiento": "Rinomodelación",
-      "tratamientos": [
-        "rinomodelacion"
-      ]
     }
   ]
 }

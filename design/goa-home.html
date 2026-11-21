@@ -399,15 +399,14 @@ em{font-style:italic}
 }
 .slot.con-foto .izq{left:9px}
 .slot.con-foto .der{left:calc(50% + 9px)}
-/* El pie puede llevar tratamiento y zona —«Anti arrugas · Entrecejo»—, así que
-   se le deja envolver y alinearse a la derecha en vez de forzar una sola línea
-   que empujaría al número de caso. */
-.case-det{font-family:"IBM Plex Mono",monospace;font-size:var(--fs-1);letter-spacing:.14em;
-  text-transform:uppercase;color:var(--ink-3);text-align:right;line-height:1.5}
+/* Lo único que se lee bajo la foto desde que el doctor retiró el «Caso N»: la
+   zona, que en anti arrugas es justo lo que distingue una foto de la siguiente.
+   Por eso ya no es un pie apagado a la derecha sino la etiqueta de la foto. */
+.case-det{font-family:"IBM Plex Mono",monospace;font-size:var(--fs-2);letter-spacing:.12em;
+  text-transform:uppercase;color:var(--ink-2);line-height:1.5}
 .slot-half + .slot-half{border-left:1px solid var(--rule)}
 .slot-lbl{font-family:"IBM Plex Mono",monospace;font-size:var(--fs-1);letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3)}
 .case-meta{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
-.case-name{font-family:"Instrument Serif",Georgia,serif;font-size:var(--fs-d4);color:var(--ink)}
 #mas-casos{margin-top:26px}
 .notice{
   margin-top:26px;padding:16px 18px;border-left:2px solid var(--accent);background:var(--accent-dim);
@@ -591,7 +590,6 @@ a,button{-webkit-tap-highlight-color:transparent}
   /* La galería en dos columnas: ocho fichas en una sola columna son un scroll eterno */
   .cases{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .case-meta{flex-direction:column;align-items:flex-start;gap:1px}
-  .case-name{font-size:var(--fs-3);line-height:1.3}
   .slot-lbl{font-size:var(--fs-1);letter-spacing:.12em}
 }
 
@@ -1183,7 +1181,10 @@ a,button{-webkit-tap-highlight-color:transparent}
   var chips=Array.prototype.slice.call(document.querySelectorAll(".chip"));
   var cases=Array.prototype.slice.call(document.querySelectorAll("#cases .case"));
   var masCasos=document.getElementById("mas-casos");
-  var filtro="all", abierto=false;
+  /* Ya no hay botón "Todos" (el doctor lo retiró): se entra por el primer
+     tratamiento de la tira, que es el que la lista de casos pone primero. */
+  var primero = chips[0] && chips[0].getAttribute("data-f");
+  var filtro = primero || "all", abierto=false;
 
   function pintarCasos(){
     var n=0;

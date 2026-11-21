@@ -49,8 +49,8 @@
               "9–18 meses, según la zona y el producto"
             ]
           ],
-          "precio": "330 € / vial",
-          "precio_corto": "330 € / vial",
+          "precio": "350 € / vial",
+          "precio_corto": "350 € / vial",
           "duracion_min": 30
         },
         {
@@ -107,8 +107,8 @@
               "6–12 meses"
             ]
           ],
-          "precio": "350 €",
-          "precio_corto": "350 €",
+          "precio": "390 €",
+          "precio_corto": "390 €",
           "ficha": {
             "resultado": "Inmediato",
             "aplicacion": "15 min",
@@ -127,8 +127,8 @@
               "Según el tratamiento y el estado de la piel"
             ]
           ],
-          "precio": "390 €",
-          "precio_corto": "390 €",
+          "precio": "450 €",
+          "precio_corto": "450 €",
           "ficha": {
             "resultado": "4-6 meses",
             "aplicacion": "15 min",
@@ -140,8 +140,8 @@
         {
           "slug": "rinomodelacion",
           "nombre": "Rinomodelación",
-          "precio": "390 €",
-          "precio_corto": "390 €",
+          "precio": "450 €",
+          "precio_corto": "450 €",
           "texto": "Tratamiento dirigido a mejorar la forma y las proporciones de la nariz sin cirugía mediante la aplicación estratégica de ácido hialurónico. Permite corregir pequeñas irregularidades, suavizar el caballete y elevar la punta, consiguiendo un perfil más armónico y manteniendo la naturalidad del rostro.",
           "ficha": {
             "resultado": "Inmediato",
@@ -168,8 +168,8 @@
         {
           "slug": "reposicionamiento-pomulo",
           "nombre": "Reposicionamiento de pómulo",
-          "precio": "590 €",
-          "precio_corto": "590 €",
+          "precio": "650 €",
+          "precio_corto": "650 €",
           "texto": "Tratamiento dirigido a recuperar el soporte y la proyección del tercio medio facial mediante la aplicación estratégica de ácido hialurónico. Permite reposicionar visualmente los tejidos, mejorar el contorno del pómulo y conseguir un aspecto más descansado y armónico sin modificar la expresión.",
           "ficha": {
             "resultado": "Inmediato",
@@ -192,6 +192,43 @@
             "anestesia": "No necesaria"
           },
           "duracion_min": 30
+        },
+        {
+          "slug": "bruxismo",
+          "nombre": "Tratamiento del bruxismo",
+          "claim": "Menos tensión en la mandíbula. Un contorno facial más suave.",
+          "texto": [
+            "El tratamiento con neuromoduladores ayuda a reducir la fuerza de contracción de los músculos maseteros, responsables de buena parte de la tensión al apretar los dientes.",
+            "Cuando estos músculos están aumentados de tamaño, el tratamiento también puede aportar un beneficio estético: al reducirse progresivamente su volumen, la parte inferior del rostro puede verse más estilizada y equilibrada, sin alterar tus facciones.",
+            "Tras una valoración individual, diseñamos un tratamiento adaptado a tu musculatura, tus molestias y tus objetivos estéticos."
+          ],
+          "datos": [
+            [
+              "Tratamiento",
+              "Neuromoduladores en musculatura maseterina"
+            ]
+          ],
+          "precio": "A determinar según valoración",
+          "precio_corto": "Según valoración",
+          "duracion_min": 30
+        },
+        {
+          "slug": "pack-fresh-face",
+          "nombre": "Pack Fresh Face",
+          "claim": "Un rostro más fresco y descansado, sin dejar de ser tú.",
+          "texto": [
+            "Fresh Face es un protocolo médico personalizado que combina neuromoduladores para suavizar las arrugas de expresión del tercio superior con vitaminas o skinboosters para mejorar la hidratación, la luminosidad y la calidad de la piel del resto del rostro.",
+            "El objetivo es conseguir un rejuvenecimiento natural y equilibrado: una expresión más relajada, una piel con mejor aspecto y un resultado que respete tus facciones. Tras una valoración individual, adaptamos el tratamiento a lo que tu rostro necesita."
+          ],
+          "datos": [
+            [
+              "Incluye",
+              "Tratamiento anti arrugas y vitaminas o skinboosters faciales"
+            ]
+          ],
+          "precio": "490 €",
+          "precio_corto": "490 €",
+          "duracion_min": 45
         }
       ]
     },
@@ -210,8 +247,8 @@
               "Historia clínica, exploración del cuero cabelludo y plan individualizado"
             ]
           ],
-          "precio": "60 €",
-          "precio_corto": "60 €",
+          "precio": "90 €",
+          "precio_corto": "90 €",
           "duracion_min": 30
         },
         {
@@ -222,29 +259,6 @@
             [
               "Número de sesiones",
               "Según diagnóstico y evolución"
-            ],
-            [
-              "Bono",
-              "6 sesiones · 1.260 € (210 € por sesión)"
-            ]
-          ],
-          "precio": "250 € por sesión",
-          "precio_corto": "250 € / sesión",
-          "ficha": {
-            "resultado": "A partir de los 4 meses",
-            "aplicacion": "10 min",
-            "anestesia": "No necesaria"
-          },
-          "duracion_min": 30
-        },
-        {
-          "slug": "prp-capilar",
-          "nombre": "PRP capilar y bioestimulación",
-          "texto": "El plasma rico en plaquetas se obtiene de la propia sangre del paciente y se aplica en el cuero cabelludo para aprovechar sus factores de crecimiento. Está indicado como tratamiento complementario para mejorar la calidad, el calibre y la vitalidad del cabello en pacientes seleccionados.",
-          "datos": [
-            [
-              "Número de sesiones",
-              "Según valoración médica"
             ],
             [
               "Bono",
@@ -310,62 +324,6 @@
             "anestesia": "Local, sin sedación"
           },
           "duracion_min": 480
-        },
-        {
-          "slug": "injerto-coronilla",
-          "nombre": "Injerto capilar en coronilla",
-          "texto": "La coronilla requiere una planificación específica por su patrón circular de crecimiento y por la cantidad de unidades foliculares necesarias para aportar cobertura. Antes de la intervención se valora la estabilidad de la alopecia y la capacidad de la zona donante para conseguir un resultado equilibrado.",
-          "datos": [
-            [
-              "Antes de la intervención",
-              "Se valora la estabilidad de la alopecia y la zona donante"
-            ]
-          ],
-          "precio": "Desde 4.500 €",
-          "precio_corto": "Desde 4.500 €",
-          "incluye": [
-            {
-              "titulo": "Postoperatorio y evolución",
-              "texto": "El seguimiento posterior forma parte del tratamiento. Durante los primeros días se controla la cicatrización y se proporcionan indicaciones sobre higiene, actividad física y cuidados de la zona receptora y donante. El cabello trasplantado comienza a crecer progresivamente y el resultado continúa evolucionando durante varios meses."
-            }
-          ],
-          "ficha": {
-            "resultado": "6-12 meses",
-            "aplicacion": "6 horas",
-            "duracion": "Indefinido",
-            "anestesia": "Local, sin sedación"
-          },
-          "duracion_min": 480
-        },
-        {
-          "slug": "injerto-cejas-barba",
-          "nombre": "Injerto de cejas y barba",
-          "texto": "Procedimiento destinado a aumentar la densidad, reconstruir zonas con ausencia de pelo o mejorar la forma de las cejas o la barba. Los folículos se implantan respetando cuidadosamente la dirección, el ángulo y la distribución natural del pelo de cada área.",
-          "datos": [
-            [
-              "Técnica",
-              "Respetando dirección, ángulo y distribución natural del pelo"
-            ]
-          ],
-          "precio": "Desde 2.500 €",
-          "precio_corto": "Desde 2.500 €",
-          "incluye": [
-            {
-              "titulo": "Diseño de la forma",
-              "texto": "El dibujo previo es parte del procedimiento: se estudia la forma de la ceja o el perfil de la barba junto al paciente, respetando sus rasgos y la dirección natural del pelo de cada zona antes de implantar."
-            },
-            {
-              "titulo": "Postoperatorio y evolución",
-              "texto": "El seguimiento posterior forma parte del tratamiento. Durante los primeros días se controla la cicatrización y se proporcionan indicaciones sobre higiene, actividad física y cuidados de la zona receptora y donante. El cabello trasplantado comienza a crecer progresivamente y el resultado continúa evolucionando durante varios meses."
-            }
-          ],
-          "ficha": {
-            "resultado": "6-12 meses",
-            "aplicacion": "3 horas",
-            "duracion": "Indefinido",
-            "anestesia": "Local, sin sedación"
-          },
-          "duracion_min": 240
         }
       ]
     }
