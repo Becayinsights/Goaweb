@@ -53,6 +53,8 @@ img{max-width:100%}
   aspect-ratio:3/4;border:1px solid var(--rule);margin-bottom:24px;
   background:repeating-linear-gradient(-45deg,var(--hatch) 0 1px,transparent 1px 9px);
 }
+/* Sin foto ni vídeo no se enseña el hueco rayado: parece una página a medias. */
+.trat-foto:empty{display:none}
 .trat-foto img,.trat-foto video{width:100%;height:100%;object-fit:cover;display:block;background:#000}
 /* preload="none": estos vídeos pesan megas y nadie los ha pedido todavía. */
 .trat-foto.con-video{background:#000;border-color:var(--rule-2)}
