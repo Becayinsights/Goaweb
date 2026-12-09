@@ -71,16 +71,19 @@ a{color:inherit}
 /* ═══════════ REJILLA ═══════════ */
 .shell{max-width:1240px;margin:0 auto;padding:0 clamp(20px,5vw,64px)}
 .band{padding-top:clamp(44px,5.4vw,76px);padding-bottom:clamp(44px,5.4vw,76px);scroll-margin-top:96px}
-.grid{display:grid;grid-template-columns:150px minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+/* Una columna: la etiqueta de sección va encima del titular, como en móvil.
+   La columna lateral de 150 px le quitaba ancho al contenido para repetir un
+   nombre que el menú ya dice. */
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
 .grid>*{min-width:0}   /* sin esto, la tira de filtros ensancha su columna y recorta por la derecha */
-.rail{position:sticky;top:118px;align-self:start;display:flex;flex-direction:column;gap:7px}
+.rail{display:flex;flex-direction:row;align-items:center;gap:10px}
 .rail-mark{
   width:10px;height:11px;margin-bottom:10px;color:var(--accent);
   opacity:.3;transform:translateY(3px);
   transition:opacity .55s cubic-bezier(.22,.61,.18,1),transform .55s cubic-bezier(.22,.61,.18,1);
 }
 .rail.here .rail-mark{opacity:1;transform:none}
-.rail-k{font-family:"IBM Plex Mono",monospace;font-size:var(--fs-2);font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--ink)}
+.rail-k{font-family:"IBM Plex Mono",monospace;font-size:var(--fs-2);font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--accent-text)}
 /* El raíl se queda en una sola etiqueta: la segunda línea y la marca repetían
    en pequeño lo que el titular ya dice en grande. */
 .rail-v,.rail-mark{display:none!important}
@@ -344,7 +347,8 @@ em{font-style:italic}
 .step p{font-size:var(--fs-5);line-height:1.55;color:var(--ink-2)}
 
 /* ═══════════ PRINCIPIOS ═══════════ */
-.principles{display:grid;grid-template-columns:1fr;margin-top:32px;max-width:52ch}
+.principles{display:grid;grid-template-columns:1fr;margin-top:20px;max-width:52ch;background:var(--paper-2);border-radius:var(--r-lg);padding:2px 18px}
+.principle:first-child{border-top:0}
 .principle{padding:15px 0;border-top:1px solid var(--rule);display:flex;gap:13px;align-items:baseline}
 .principle span{font-size:var(--fs-6);color:var(--ink);line-height:1.35}
 .principle i{width:9px;height:1px;background:var(--accent);flex-shrink:0;transform:translateY(-5px)}
@@ -352,12 +356,12 @@ em{font-style:italic}
 /* ═══════════ ANTES Y DESPUÉS ═══════════ */
 .filters{display:flex;flex-wrap:wrap;gap:7px;margin:24px 0 22px}
 .chip{
-  font-family:"IBM Plex Mono",monospace;font-size:var(--fs-2);letter-spacing:.1em;text-transform:uppercase;
-  padding:7px 13px;border:1px solid var(--rule);background:transparent;color:var(--ink-3);
-  border-radius:var(--r-pill);cursor:pointer;transition:color .22s ease,border-color .22s ease,background .22s ease;
+  font-family:inherit;font-size:var(--fs-3);font-weight:500;
+  padding:8px 15px;border:0;background:var(--paper-2);color:var(--ink-2);
+  border-radius:var(--r-pill);cursor:pointer;transition:color .2s ease,background .2s ease;
 }
-.chip:hover{color:var(--ink);border-color:var(--rule-2)}
-.chip[aria-pressed="true"]{color:var(--accent-text);border-color:var(--accent);background:var(--accent-dim)}
+.chip:hover{background:var(--paper-3);color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--btn-ink)}
 .cases{display:grid;grid-template-columns:repeat(auto-fill,minmax(228px,1fr));gap:clamp(12px,1.6vw,20px)}
 .case{display:flex;flex-direction:column;gap:10px;margin:0}
 .slot{aspect-ratio:4/5;display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--rule);position:relative;border-radius:var(--r-md);overflow:hidden}
@@ -521,16 +525,20 @@ em{font-style:italic}
   text-transform:uppercase;color:var(--ink-3);line-height:1.5}
 
 /* ═══════════ FAQ ═══════════ */
-.faq{margin-top:28px;max-width:74ch}
+/* Lista agrupada: las preguntas dentro de una tarjeta, con un filete entre
+   ellas y la flecha a la derecha que gira al abrir. */
+.faq{margin-top:24px;max-width:78ch;background:var(--paper-2);border-radius:var(--r-lg);padding:2px 18px}
+.faq details:last-child{border-bottom:0}
 details{border-bottom:1px solid var(--rule)}
 details>summary{
-  list-style:none;cursor:pointer;padding:17px 0;display:flex;gap:16px;align-items:baseline;
-  font-family:"Instrument Serif",serif;font-size:var(--fs-d3);color:var(--ink);
+  list-style:none;cursor:pointer;padding:15px 0;display:flex;gap:14px;align-items:center;justify-content:space-between;
+  font-size:var(--fs-5);font-weight:500;color:var(--ink);
 }
 details>summary::-webkit-details-marker{display:none}
-details>summary::before{content:"+";color:var(--accent);font-size:var(--fs-6);line-height:1;flex-shrink:0;width:12px;font-family:"Instrument Sans",sans-serif}
-details[open]>summary::before{content:"–"}
-details .ans{padding:0 0 20px 28px;color:var(--ink-2);font-size:var(--fs-6);line-height:1.62;max-width:64ch}
+details>summary::after{content:"›";color:var(--ink-3);font-size:22px;line-height:1;flex-shrink:0;
+  transition:transform .25s cubic-bezier(.22,.61,.18,1)}
+details[open]>summary::after{transform:rotate(90deg)}
+details .ans{padding:0 0 16px 0;color:var(--ink-2);font-size:var(--fs-6);line-height:1.62;max-width:64ch}
 
 /* ═══════════ CTA ═══════════ */
 /* El cierre no es un bloque de tinta plano —eso cortaba la página en seco—:
@@ -554,13 +562,22 @@ details .ans{padding:0 0 20px 28px;color:var(--ink-2);font-size:var(--fs-6);line
    desenfocada de fondo y competía con lo único que tiene que hacer esta banda,
    que es que se pulse el botón. */
 #contacto{
-  max-width:none;padding-left:0;padding-right:0;border-top:none;
-  /* Menos aire abajo: la salida del degradado ya hace de respiración y con el
-     relleno completo quedaba media pantalla de nada antes del pie. */
-  padding-bottom:clamp(40px,5vw,72px);
-  position:relative;isolation:isolate;overflow:hidden;
-  background:var(--band-bg);color:var(--band-fg);
+  max-width:1240px;border-top:none;
+  padding-top:clamp(10px,2vw,24px);padding-bottom:clamp(28px,4vw,56px);
 }
+#contacto > .shell{
+  background:var(--ink);color:var(--btn-ink);border-radius:28px;
+  padding:clamp(26px,4.4vw,60px);max-width:none;
+}
+/* Tarjeta en tinta: el único bloque oscuro de la página es el que pide la cita. */
+#contacto .rail{display:none}   /* dentro ya hay un «Valoración»: dos etiquetas seguidas sobran */
+#contacto h2{color:var(--btn-ink)}
+#contacto .copy,#contacto .reasons li{color:rgba(248,246,240,.74)}
+#contacto .rail-k,#contacto .eyebrow,#contacto .reasons-t{color:rgba(248,246,240,.6)}
+#contacto .reasons,#contacto .reasons li{border-color:rgba(248,246,240,.16)}
+#contacto .reasons li::before{background:rgba(248,246,240,.6)}
+#contacto .btn-solid{background:var(--btn-ink);color:var(--ink);border-color:var(--btn-ink)}
+#contacto .btn-solid:hover{background:#fff;border-color:#fff;color:var(--ink)}
 
 /* ═══════════ PIE ═══════════
    Marca a un lado, enlaces legales al otro y una línea de cierre. Abajo deja
@@ -622,8 +639,6 @@ a,button{-webkit-tap-highlight-color:transparent}
   .steps{margin-top:28px}
   .index{gap:28px;margin-top:26px}
   .tlist a{padding:14px 10px;font-size:var(--fs-6)}
-  details>summary{padding:16px 0;font-size:var(--fs-d4);gap:12px}
-  details .ans{padding:0 0 16px 24px;font-size:var(--fs-5)}
   .portrait{aspect-ratio:4/3}
   .pull{font-size:var(--fs-d3);margin-top:22px;max-width:none}
   .quote{padding:20px}

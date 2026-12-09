@@ -44,9 +44,9 @@
       <span class="mark-sub">Medical Aesthetics<br>Dr. Bengoa</span>
     </a>
     <nav class="nav" id="nav" aria-label="Secciones de la página">
-      <a href="#resultados">Antes y después</a>
-      <a href="#especialidades">Especialidades</a>
       <button class="drop" type="button" aria-expanded="false" aria-controls="mega">Tratamientos <span class="caret" aria-hidden="true">›</span></button>
+      <a href="#resultados">Antes y después</a>
+      <a href="#testimonios">Reseñas</a>
       <a href="#sobre-mi">Sobre mí</a>
       <a href="#faq">FAQ</a>
     </nav>
@@ -81,61 +81,54 @@
 
 
 
-<!-- ══════════ PROCESO ══════════ -->
-<section class="shell band" id="proceso">
+<!-- ══════════ TRATAMIENTOS Y PRECIOS ══════════ -->
+<section class="shell band" id="tratamientos">
   <div class="grid">
     <div class="rail">
       <svg class="rail-mark" aria-hidden="true"><use href="#goa-a"/></svg>
-      <div class="rail-k">Método</div>
-      <div class="rail-v">Cuatro pasos · en este orden</div>
+      <div class="rail-k">Tratamientos</div>
+      <div class="rail-v">Qué se trata · y a qué precio</div>
     </div>
     <div class="flow">
-      <h2>Analizar, diagnosticar, planificar y tratar</h2>
-      <p class="copy">Entiendo la estética desde una base médica. Cada rostro, cada patrón de alopecia y cada paciente requieren una estrategia distinta, y el orden importa: sin diagnóstico no hay plan, y sin plan no hay tratamiento que se sostenga en el tiempo.</p>
-      <div class="steps">
-        <div class="step">
-          <div class="step-n">Paso 01</div>
-          <h3>Analizar</h3>
-          <p>Valoración del rostro en conjunto o del patrón capilar completo, no de la zona que preocupa aislada.</p>
+      <h2>Tratamientos y precios</h2>
+      <p class="copy">Cada tratamiento tiene su propia página: qué es, para quién está indicado, cómo se realiza, cuánto dura y cuánto cuesta. Los importes marcados como «desde» dependen del número de sesiones, de la cantidad de producto o de la extensión de la zona a tratar, y se cierran en consulta antes de empezar.</p>
+      <!-- El índice se genera desde content/tratamientos.json: el precio vive en
+           un solo sitio y no hay dos listas que se contradigan. -->
+      <div class="index" id="index-tratamientos">
+        <div>
+          <h4>Medicina estética</h4>
+          <ul class="tlist">
+            <li><a href="/tratamientos/primera-valoracion-estetica">Primera valoración estética <span class="tprice">60 €</span><span class="arw" aria-hidden="true">→</span></a></li>
+            <li><a href="/tratamientos/tratamiento-anti-arrugas">Tratamiento anti arrugas <span class="tprice">350 €</span><span class="arw" aria-hidden="true">→</span></a></li>
+            <li><a href="/tratamientos/acido-hialuronico">Ácido hialurónico <span class="tprice">350 € / vial</span><span class="arw" aria-hidden="true">→</span></a></li>
+            <li><a href="/tratamientos/armonizacion-facial">Armonización facial <span class="tprice">Desde 1.900 €</span><span class="arw" aria-hidden="true">→</span></a></li>
+            <li><a href="/tratamientos/ojeras">Tratamiento de ojeras <span class="tprice">390 €</span><span class="arw" aria-hidden="true">→</span></a></li>
+            <li><a href="/tratamientos/labios">Aumento y definición de labios <span class="tprice">390 €</span><span class="arw" aria-hidden="true">→</span></a></li>
+            <li><a href="/tratamientos/bioestimulacion-calidad-piel">Bioestimulación y calidad de la piel <span class="tprice">450 €</span><span class="arw" aria-hidden="true">→</span></a></li>
+            <li><a href="/tratamientos/rinomodelacion">Rinomodelación <span class="tprice">450 €</span><span class="arw" aria-hidden="true">→</span></a></li>
+            <li><a href="/tratamientos/marcacion-mandibular">Marcación mandibular <span class="tprice">A determinar</span><span class="arw" aria-hidden="true">→</span></a></li>
+            <li><a href="/tratamientos/reposicionamiento-pomulo">Reposicionamiento de pómulo <span class="tprice">650 €</span><span class="arw" aria-hidden="true">→</span></a></li>
+            <li><a href="/tratamientos/aumento-menton">Aumento de mentón <span class="tprice">A determinar</span><span class="arw" aria-hidden="true">→</span></a></li>
+            <li><a href="/tratamientos/bruxismo">Tratamiento del bruxismo <span class="tprice">Según valoración</span><span class="arw" aria-hidden="true">→</span></a></li>
+            <li><a href="/tratamientos/pack-fresh-face">Pack Fresh Face <span class="tprice">490 €</span><span class="arw" aria-hidden="true">→</span></a></li>
+          </ul>
         </div>
-        <div class="step">
-          <div class="step-n">Paso 02</div>
-          <h3>Diagnosticar</h3>
-          <p>Evaluar las necesidades del paciente, su anatomía, antecedentes, evolución y tratamientos previos para establecer un diagnóstico preciso y personalizado.</p>
+        <div>
+          <h4>Medicina capilar</h4>
+          <ul class="tlist">
+            <li><a href="/tratamientos/primera-valoracion-capilar">Primera valoración capilar <span class="tprice">90 €</span><span class="arw" aria-hidden="true">→</span></a></li>
+            <li><a href="/tratamientos/mesoterapia-capilar">Mesoterapia capilar <span class="tprice">250 € / sesión</span><span class="arw" aria-hidden="true">→</span></a></li>
+            <li><a href="/tratamientos/tratamiento-medico-alopecia">Tratamiento médico de la alopecia <span class="tprice">A valorar</span><span class="arw" aria-hidden="true">→</span></a></li>
+          </ul>
         </div>
-        <div class="step">
-          <div class="step-n">Paso 03</div>
-          <h3>Planificar</h3>
-          <p>Qué tratamiento o combinación tiene sentido, en qué orden y con qué expectativa realista.</p>
-        </div>
-        <div class="step">
-          <div class="step-n">Paso 04</div>
-          <h3>Tratar y seguir</h3>
-          <p>Ejecución y seguimiento cercano: la evolución a medio plazo forma parte del tratamiento.</p>
+        <div>
+          <h4>Cirugía capilar</h4>
+          <ul class="tlist">
+            <li><a href="/tratamientos/injerto-capilar-fue">Injerto capilar FUE <span class="tprice">Desde 4.500 €</span><span class="arw" aria-hidden="true">→</span></a></li>
+          </ul>
         </div>
       </div>
-    </div>
-  </div>
-</section>
-
-<!-- ══════════ ENFOQUE ══════════ -->
-<section class="shell band" id="enfoque">
-  <div class="grid">
-    <div class="rail">
-      <svg class="rail-mark" aria-hidden="true"><use href="#goa-a"/></svg>
-      <div class="rail-k">Enfoque</div>
-      <div class="rail-v">Qué guía cada indicación</div>
-    </div>
-    <div class="flow">
-      <h2>Un enfoque médico, natural y personalizado</h2>
-      <p class="copy">No todos los pacientes necesitan lo mismo. Mi forma de trabajar parte de una valoración médica completa para indicarte solo lo que tiene sentido en tu caso.</p>
-      <div class="principles">
-        <div class="principle"><i></i><span>Diagnóstico individualizado</span></div>
-        <div class="principle"><i></i><span>Naturalidad por encima del exceso</span></div>
-        <div class="principle"><i></i><span>Planes combinados faciales y capilares</span></div>
-        <div class="principle"><i></i><span>Seguimiento cercano</span></div>
-        <div class="principle"><i></i><span>Resultados pensados a medio y largo plazo</span></div>
-      </div>
+      <p class="micro">La primera valoración capilar tiene un coste de 90 €. En medicina estética, la valoración se realiza junto al tratamiento.</p>
     </div>
   </div>
 </section>
@@ -256,127 +249,6 @@
     </div>
   </div>
 </section>
-<!-- ══════════ ESPECIALIDADES ══════════ -->
-<section class="shell band" id="especialidades">
-  <div class="grid">
-    <div class="rail">
-      <svg class="rail-mark" aria-hidden="true"><use href="#goa-a"/></svg>
-      <div class="rail-k">Especialidades</div>
-      <div class="rail-v">Tres áreas · un mismo criterio</div>
-    </div>
-    <div class="flow">
-      <h2>Medicina estética, medicina capilar y cirugía capilar con enfoque médico y resultados naturales</h2>
-      <div class="areas">
-
-        <a class="area" href="#tratamientos">
-          <div class="area-tag"><i class="area-dot"></i><span class="eyebrow">Facial</span></div>
-          <h3>Medicina estética</h3>
-          <p>Mejoramos calidad de piel, proporciones y signos de envejecimiento con tratamientos personalizados y criterio médico.</p>
-          <span class="link">Ver el área <span class="arw" aria-hidden="true">→</span></span>
-        </a>
-
-        <a class="area" href="#tratamientos">
-          <div class="area-tag"><i class="area-dot"></i><span class="eyebrow">Capilar médico</span></div>
-          <h3>Medicina capilar</h3>
-          <p>Estudio de la causa de la caída o pérdida de densidad y planteamiento de un plan médico realista para frenar, mejorar y mantener.</p>
-          <span class="link">Ver el área <span class="arw" aria-hidden="true">→</span></span>
-        </a>
-
-        <a class="area" href="#tratamientos">
-          <div class="area-tag"><i class="area-dot"></i><span class="eyebrow">Quirúrgico</span></div>
-          <h3>Cirugía capilar</h3>
-          <p>Injerto capilar con diseño estratégico, naturalidad en la línea frontal y planificación de largo plazo.</p>
-          <span class="link">Ver el área <span class="arw" aria-hidden="true">→</span></span>
-        </a>
-
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ══════════ TRATAMIENTOS Y PRECIOS ══════════ -->
-<section class="shell band" id="tratamientos">
-  <div class="grid">
-    <div class="rail">
-      <svg class="rail-mark" aria-hidden="true"><use href="#goa-a"/></svg>
-      <div class="rail-k">Tratamientos</div>
-      <div class="rail-v">Qué se trata · y a qué precio</div>
-    </div>
-    <div class="flow">
-      <h2>Tratamientos y precios</h2>
-      <p class="copy">Cada tratamiento tiene su propia página: qué es, para quién está indicado, cómo se realiza, cuánto dura y cuánto cuesta. Los importes marcados como «desde» dependen del número de sesiones, de la cantidad de producto o de la extensión de la zona a tratar, y se cierran en consulta antes de empezar.</p>
-      <!-- El índice se genera desde content/tratamientos.json: el precio vive en
-           un solo sitio y no hay dos listas que se contradigan. -->
-      <div class="index" id="index-tratamientos">
-        <div>
-          <h4>Medicina estética</h4>
-          <ul class="tlist">
-            <li><a href="/tratamientos/primera-valoracion-estetica">Primera valoración estética <span class="tprice">60 €</span><span class="arw" aria-hidden="true">→</span></a></li>
-            <li><a href="/tratamientos/tratamiento-anti-arrugas">Tratamiento anti arrugas <span class="tprice">350 €</span><span class="arw" aria-hidden="true">→</span></a></li>
-            <li><a href="/tratamientos/acido-hialuronico">Ácido hialurónico <span class="tprice">350 € / vial</span><span class="arw" aria-hidden="true">→</span></a></li>
-            <li><a href="/tratamientos/armonizacion-facial">Armonización facial <span class="tprice">Desde 1.900 €</span><span class="arw" aria-hidden="true">→</span></a></li>
-            <li><a href="/tratamientos/ojeras">Tratamiento de ojeras <span class="tprice">390 €</span><span class="arw" aria-hidden="true">→</span></a></li>
-            <li><a href="/tratamientos/labios">Aumento y definición de labios <span class="tprice">390 €</span><span class="arw" aria-hidden="true">→</span></a></li>
-            <li><a href="/tratamientos/bioestimulacion-calidad-piel">Bioestimulación y calidad de la piel <span class="tprice">450 €</span><span class="arw" aria-hidden="true">→</span></a></li>
-            <li><a href="/tratamientos/rinomodelacion">Rinomodelación <span class="tprice">450 €</span><span class="arw" aria-hidden="true">→</span></a></li>
-            <li><a href="/tratamientos/marcacion-mandibular">Marcación mandibular <span class="tprice">A determinar</span><span class="arw" aria-hidden="true">→</span></a></li>
-            <li><a href="/tratamientos/reposicionamiento-pomulo">Reposicionamiento de pómulo <span class="tprice">650 €</span><span class="arw" aria-hidden="true">→</span></a></li>
-            <li><a href="/tratamientos/aumento-menton">Aumento de mentón <span class="tprice">A determinar</span><span class="arw" aria-hidden="true">→</span></a></li>
-            <li><a href="/tratamientos/bruxismo">Tratamiento del bruxismo <span class="tprice">Según valoración</span><span class="arw" aria-hidden="true">→</span></a></li>
-            <li><a href="/tratamientos/pack-fresh-face">Pack Fresh Face <span class="tprice">490 €</span><span class="arw" aria-hidden="true">→</span></a></li>
-          </ul>
-        </div>
-        <div>
-          <h4>Medicina capilar</h4>
-          <ul class="tlist">
-            <li><a href="/tratamientos/primera-valoracion-capilar">Primera valoración capilar <span class="tprice">90 €</span><span class="arw" aria-hidden="true">→</span></a></li>
-            <li><a href="/tratamientos/mesoterapia-capilar">Mesoterapia capilar <span class="tprice">250 € / sesión</span><span class="arw" aria-hidden="true">→</span></a></li>
-            <li><a href="/tratamientos/tratamiento-medico-alopecia">Tratamiento médico de la alopecia <span class="tprice">A valorar</span><span class="arw" aria-hidden="true">→</span></a></li>
-          </ul>
-        </div>
-        <div>
-          <h4>Cirugía capilar</h4>
-          <ul class="tlist">
-            <li><a href="/tratamientos/injerto-capilar-fue">Injerto capilar FUE <span class="tprice">Desde 4.500 €</span><span class="arw" aria-hidden="true">→</span></a></li>
-          </ul>
-        </div>
-      </div>
-      <p class="micro">La primera valoración capilar tiene un coste de 90 €. En medicina estética, la valoración se realiza junto al tratamiento.</p>
-    </div>
-  </div>
-</section>
-
-<!-- ══════════ SOBRE MÍ ══════════ -->
-<section class="shell band" id="sobre-mi">
-  <div class="grid">
-    <div class="rail">
-      <svg class="rail-mark" aria-hidden="true"><use href="#goa-a"/></svg>
-      <div class="rail-k">Sobre mí</div>
-      <div class="rail-v">Dr. Bengoa</div>
-    </div>
-    <div class="about">
-      <div>
-        <h2>Una base quirúrgica detrás de cada decisión estética</h2>
-        <p class="copy">Soy médico estético y cirujano capilar. Mi objetivo no es cambiar caras ni vender tratamientos de forma indiscriminada, sino ayudarte a verte mejor con resultados armónicos, naturales y médicamente bien indicados.</p>
-        <p class="copy">Mi formación incluye rotatorios de cirugía general en el Hospital Hialeah de Miami (Estados Unidos) y dos años de cirugía ortopédica y traumatología en el Hospital Riviera Chablais y el Hospital de Saint-Loup, en Suiza. Esa base me permite tratar la estética facial y la cirugía capilar con una visión más precisa y exigente.</p>
-        <p class="pull">La mejor medicina estética es la que te hace verte bien sin que parezca que te has hecho <em>demasiado</em>.</p>
-        <div class="actions">
-          <a class="link" href="#contacto">Leer la página completa <span class="arw" aria-hidden="true">→</span></a>
-        </div>
-      </div>
-      <div>
-        <div class="portrait"></div>
-        <div class="principles" style="margin-top:18px;max-width:none">
-          <div class="principle"><i></i><span>Escucharte bien</span></div>
-          <div class="principle"><i></i><span>Ser honesto con lo que puede conseguirse</span></div>
-          <div class="principle"><i></i><span>Priorizar resultados naturales</span></div>
-          <div class="principle"><i></i><span>Acompañarte en el seguimiento</span></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- ══════════ TESTIMONIOS ══════════ -->
 <section class="shell band" id="testimonios">
   <div class="grid">
@@ -512,6 +384,37 @@
         </figure>
       </div>
       <div class="qnav"><button type="button" id="q-prev" aria-label="Reseñas anteriores">←</button><button type="button" id="q-next" aria-label="Reseñas siguientes">→</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ SOBRE MÍ ══════════ -->
+<section class="shell band" id="sobre-mi">
+  <div class="grid">
+    <div class="rail">
+      <svg class="rail-mark" aria-hidden="true"><use href="#goa-a"/></svg>
+      <div class="rail-k">Sobre mí</div>
+      <div class="rail-v">Dr. Bengoa</div>
+    </div>
+    <div class="about">
+      <div>
+        <h2>Una base quirúrgica detrás de cada decisión estética</h2>
+        <p class="copy">Soy médico estético y cirujano capilar. Mi objetivo no es cambiar caras ni vender tratamientos de forma indiscriminada, sino ayudarte a verte mejor con resultados armónicos, naturales y médicamente bien indicados.</p>
+        <p class="copy">Mi formación incluye rotatorios de cirugía general en el Hospital Hialeah de Miami (Estados Unidos) y dos años de cirugía ortopédica y traumatología en el Hospital Riviera Chablais y el Hospital de Saint-Loup, en Suiza. Esa base me permite tratar la estética facial y la cirugía capilar con una visión más precisa y exigente.</p>
+        <p class="pull">La mejor medicina estética es la que te hace verte bien sin que parezca que te has hecho <em>demasiado</em>.</p>
+        <div class="actions">
+          <a class="link" href="#contacto">Leer la página completa <span class="arw" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <div>
+        <div class="portrait"></div>
+        <div class="principles" style="margin-top:18px;max-width:none">
+          <div class="principle"><i></i><span>Escucharte bien</span></div>
+          <div class="principle"><i></i><span>Ser honesto con lo que puede conseguirse</span></div>
+          <div class="principle"><i></i><span>Priorizar resultados naturales</span></div>
+          <div class="principle"><i></i><span>Acompañarte en el seguimiento</span></div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -655,7 +558,7 @@
 <div class="dock" id="dock">
   <nav class="nav" id="navd" aria-label="Secciones de la página">
       <a href="#resultados">Antes y después</a>
-      <a href="#especialidades">Especialidades</a>
+      <a href="#testimonios">Reseñas</a>
       <a href="#sobre-mi">Sobre mí</a>
       <a href="#faq">FAQ</a>
   </nav>

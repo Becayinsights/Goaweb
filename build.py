@@ -197,14 +197,14 @@ def cabeza(titulo, descripcion, canonica=None):
 # salto a una sección sino un desplegable, y por eso es lo único que en móvil se
 # queda arriba, en la isla: la barra de abajo es para saltar de sección.
 SECCIONES = """      <a href="/#resultados">Antes y después</a>
-      <a href="/#especialidades">Especialidades</a>
+      <a href="/#testimonios">Reseñas</a>
       <a href="/#sobre-mi">Sobre mí</a>
       <a href="/#faq">FAQ</a>"""
 DROP = ('      <button class="drop" type="button" aria-expanded="false" aria-controls="mega">'
         'Tratamientos <span class="caret" aria-hidden="true">›</span></button>')
-# En la isla el desplegable ocupa su sitio por orden de scroll, entre
-# especialidades y sobre mí.
-LINKS = "\n".join(SECCIONES.split("\n")[:2] + [DROP] + SECCIONES.split("\n")[2:])
+# En la isla el desplegable va el primero: tratamientos es la primera sección
+# de la página y lo que más se busca.
+LINKS = "\n".join([DROP] + SECCIONES.split("\n"))
 
 
 def isla(volver=False):
