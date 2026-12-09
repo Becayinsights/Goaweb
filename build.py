@@ -50,7 +50,7 @@ img{max-width:100%}
 .trat h1{font-size:clamp(34px,5.2vw,62px);margin:18px 0 0}
 /* Hueco de la foto del tratamiento: encabeza la columna de datos */
 .trat-foto{
-  aspect-ratio:3/4;border:1px solid var(--rule);margin-bottom:24px;
+  aspect-ratio:3/4;border:1px solid var(--rule);margin-bottom:24px;border-radius:var(--r-lg);overflow:hidden;
   background:repeating-linear-gradient(-45deg,var(--hatch) 0 1px,transparent 1px 9px);
 }
 /* Sin foto ni vídeo no se enseña el hueco rayado: parece una página a medias. */
@@ -64,7 +64,7 @@ img{max-width:100%}
    estrecharse: en una sola columna dejarían de leerse como un conjunto. */
 .rasgos{
   display:grid;grid-template-columns:repeat(4,1fr);gap:1px;margin:30px 0 0;
-  background:var(--rule);border:1px solid var(--rule);
+  background:var(--rule);border:1px solid var(--rule);border-radius:var(--r-md);overflow:hidden;
 }
 .rasgos > div{background:var(--paper);padding:12px 13px 13px}
 .rasgos dt{
@@ -99,33 +99,31 @@ img{max-width:100%}
 
 
 def fondo():
-    """Prepara la fotografía de fondo de la banda de cierre.
+    """La fotografía del hero: nítida, en vertical 4:5 y a 1100 px de ancho.
 
-    Tiene que llamarse cierre.*; antes valía cualquier imagen suelta de assets/
-    y en cuanto entró una segunda foto el fondo del hero pasó a ser el retrato
-    del doctor desenfocado. Los ficheros se reconocen por el nombre, siempre. Se
-    guarda ya desenfocada y reducida: el desenfoque por CSS lo recalcula el
-    navegador en cada pintado y en un móvil se nota, y una foto de cinco mil
-    píxeles para verse borrosa es peso tirado. De 1,2 MB a unos 30 KB.
+    Sale de assets/hero.* si existe y, si no, de assets/cierre.*. Antes esta
+    función la guardaba desenfocada para usarla de fondo; ahora el hero es
+    papel liso con la foto a la vista. El recorte se ancla a la derecha, que en
+    la foto actual es donde está la fachada: centrado, medio marco sería cielo.
     """
-    fotos = [f for f in (RAIZ / "assets").glob("cierre.*")
+    fotos = [f for patron in ("hero.*", "cierre.*") for f in sorted((RAIZ / "assets").glob(patron))
              if f.suffix.lower() in (".jpg", ".jpeg", ".png", ".webp")]
+    viejo = SITE / "cierre.jpg"
+    if viejo.exists():
+        viejo.unlink()               # la versión desenfocada ya no se publica
     if not fotos:
-        return ""
-    foto = fotos[0]
-    destino = SITE / "cierre.jpg"
-    try:
-        from PIL import Image, ImageFilter
-        im = Image.open(foto).convert("RGB")
-        ancho = 1400
-        im = im.resize((ancho, round(im.height * ancho / im.width)), Image.LANCZOS)
-        im.filter(ImageFilter.GaussianBlur(22)).save(
-            destino, quality=76, optimize=True, progressive=True)
-        print(f"{'fondo de cierre':20} {foto.name} -> {destino.stat().st_size:>7,} bytes")
-    except ImportError:
-        destino.write_bytes(foto.read_bytes())
-        print(f"{'fondo de cierre':20} {foto.name} sin procesar (falta Pillow: pip install Pillow)")
-    return '\n:root{--band-img:url("/cierre.jpg")}\n'
+        return "\n.hero-img{display:none}\n.hero-in{grid-template-columns:1fr}\n"
+    foto, destino = fotos[0], SITE / "hero.jpg"
+    from PIL import Image
+    im = Image.open(foto).convert("RGB")
+    ancho = min(im.width, round(im.height * 4 / 5))
+    alto = round(ancho * 5 / 4)
+    izq = im.width - ancho if foto.stem == "cierre" else (im.width - ancho) // 2
+    arriba = (im.height - alto) // 2
+    im = im.crop((izq, arriba, izq + ancho, arriba + alto)).resize((1100, 1375), Image.LANCZOS)
+    im.save(destino, quality=72, optimize=True, progressive=True)
+    print(f"{'foto del hero':20} {foto.name} -> {destino.stat().st_size:>7,} bytes")
+    return ""
 
 
 def retrato():
