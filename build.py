@@ -376,7 +376,7 @@ def perfiles():
     fichas = []
     for i, t in enumerate(json.loads(
             (RAIZ / "content" / "testimonios.json").read_text(encoding="utf-8"))):
-        oculto = " hidden" if i >= 6 else ""
+        oculto = ""          # todas a la vista: ahora se deslizan de lado
         nombre = t.get("nombre") or "Paciente"
         foto = (f'<img src="{E(t["foto"])}" alt="{E(nombre)}" width="38" height="38">'
                 if t.get("foto") else

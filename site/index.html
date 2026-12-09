@@ -450,7 +450,7 @@
           </div>
           <blockquote class="quote-body">¡Buenos días, doctor! Hace ya unos días que me trataste lo del bruxismo. He estado comparando fotos del antes y el después y la diferencia es brutal. Estoy súper contenta con el resultado. Gracias por transmitirme tanta confianza ❤</blockquote>
         </figure>
-        <figure class="quote" hidden>
+        <figure class="quote">
           <div class="quote-perfil">
             <span class="avatar"><svg aria-hidden="true"><use href="#goa-a"/></svg></span>
             <span>
@@ -460,7 +460,7 @@
           </div>
           <blockquote class="quote-body">No puedo estar más feliz con los resultados del doctor Bengoa. Desde el primer día me transmitió muchísima confianza y tranquilidad, y eso para mí fue muy importante. El resultado ha sido espectacular, incluso mejor de lo que imaginaba. Me siento increíble, me veo fenomenal.</blockquote>
         </figure>
-        <figure class="quote" hidden>
+        <figure class="quote">
           <div class="quote-perfil">
             <span class="avatar"><svg aria-hidden="true"><use href="#goa-a"/></svg></span>
             <span>
@@ -470,7 +470,7 @@
           </div>
           <blockquote class="quote-body">Hace unos días estuve en la clínica para hacerme un tratamiento con el doctor Bengoa. No puedo estar más contenta, no solo por el resultado, que es espectacular, sino, sobre todo, por el trato tan humano, la confianza que me transmitió y la delicadeza al realizarme el tratamiento. Sin duda, volveré a ponerme en sus manos. ¡Gracias! 💕</blockquote>
         </figure>
-        <figure class="quote" hidden>
+        <figure class="quote">
           <div class="quote-perfil">
             <span class="avatar"><svg aria-hidden="true"><use href="#goa-a"/></svg></span>
             <span>
@@ -480,7 +480,7 @@
           </div>
           <blockquote class="quote-body">¡Hola, doctor! Estoy súper contenta con la rinomodelación. La verdad es que el trato ha sido súper agradable y atento en todo momento. Muchas gracias por transmitirme confianza durante el proceso 😁</blockquote>
         </figure>
-        <figure class="quote" hidden>
+        <figure class="quote">
           <div class="quote-perfil">
             <span class="avatar"><svg aria-hidden="true"><use href="#goa-a"/></svg></span>
             <span>
@@ -490,7 +490,7 @@
           </div>
           <blockquote class="quote-body">Cada día tengo más claro que la mejor decisión fue ponerme en manos del doctor Bengoa. Destaco su gran profesionalidad, asesoramiento y seguimiento. Y, por supuesto, sus resultados, que hablan por sí solos. Sin duda, se ha convertido en mi doctor de confianza. Tengo clarísimo que los siguientes tratamientos que me haga serán con el Dr. Bengoa. ¡Muchas gracias, Manuel!</blockquote>
         </figure>
-        <figure class="quote" hidden>
+        <figure class="quote">
           <div class="quote-perfil">
             <span class="avatar"><svg aria-hidden="true"><use href="#goa-a"/></svg></span>
             <span>
@@ -500,7 +500,7 @@
           </div>
           <blockquote class="quote-body">El cambio ha sido increíble. En solo tres meses he notado una diferencia enorme. Lo que más me preocupaba era el aclaramiento en la zona de la coronilla, pero gracias a la mesoterapia y al minoxidil he mejorado muchísimo. Ahora, con el nuevo tratamiento de dutasterida, estoy convencido de que seguiré fortaleciendo aún más el cabello. Muchas gracias, Manuel, por este gran cambio y por tu profesionalidad. ¡Seguimos adelante!</blockquote>
         </figure>
-        <figure class="quote" hidden>
+        <figure class="quote">
           <div class="quote-perfil">
             <span class="avatar"><svg aria-hidden="true"><use href="#goa-a"/></svg></span>
             <span>
@@ -511,7 +511,7 @@
           <blockquote class="quote-body">¡No puedo estar más feliz con el resultado! Llevaba mucho tiempo queriendo realizarme un tratamiento con neuromoduladores, pero, debido a que tengo la piel súper sensible, quería esperar y escoger al mejor doctor para hacerlo. Este año me caso y no he podido tomar mejor decisión que ponerme en tus manos porque el resultado es increíble. Muchísimas gracias por todo 💕</blockquote>
         </figure>
       </div>
-      <button class="btn btn-line" id="more-quotes" type="button">Ver las 12 reseñas</button>
+      <div class="qnav"><button type="button" id="q-prev" aria-label="Reseñas anteriores">←</button><button type="button" id="q-next" aria-label="Reseñas siguientes">→</button></div>
     </div>
   </div>
 </section>
@@ -856,20 +856,14 @@
     cards.forEach(function(c){ c.classList.add("seen"); });
   }
 
-  /* Reseñas: seis a la vista, el resto a un clic */
-  var moreBtn=document.getElementById("more-quotes");
-  if(moreBtn){
-    moreBtn.addEventListener("click",function(){
-      var ocultas=document.querySelectorAll("#quotes .quote[hidden]");
-      if(ocultas.length){
-        Array.prototype.forEach.call(ocultas,function(q){ q.hidden=false; });
-        moreBtn.textContent="Ver menos";
-      } else {
-        Array.prototype.slice.call(document.querySelectorAll("#quotes .quote")).forEach(function(q,i){ if(i>=6) q.hidden=true; });
-        moreBtn.textContent="Ver las "+document.querySelectorAll("#quotes .quote").length+" reseñas";
-        document.getElementById("testimonios").scrollIntoView();
-      }
-    });
+  /* Reseñas: las flechas avanzan una tarjeta y se apagan en los extremos */
+  var tira=document.getElementById("quotes"), qp=document.getElementById("q-prev"), qn=document.getElementById("q-next");
+  if(tira && qp && qn){
+    var paso=function(){ var c=tira.querySelector(".quote"); return c ? c.getBoundingClientRect().width+14 : 300; };
+    var topes=function(){ qp.disabled=tira.scrollLeft<4; qn.disabled=tira.scrollLeft>tira.scrollWidth-tira.clientWidth-4; };
+    qp.addEventListener("click",function(){ tira.scrollBy({left:-paso(),behavior:"smooth"}); });
+    qn.addEventListener("click",function(){ tira.scrollBy({left:paso(),behavior:"smooth"}); });
+    tira.addEventListener("scroll",topes,{passive:true}); addEventListener("resize",topes); topes();
   }
 
   /* Los casos, con filtro y con tope. Treinta y dos parejas seguidas son tres
