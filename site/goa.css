@@ -1,732 +1,514 @@
-
-/* ═══════════ TOKENS ═══════════
-   Paleta v5: el mismo hueso, con más luz dentro. Sube unos puntos y no llega
-   al blanco a propósito —el blanco puro abarata y mata la calidez—, pero el
-   contraste con la tinta gana y la página respira mejor.
-   Paleta v4. Un solo tema, el claro: el hueso mineral es la marca y en oscuro
-  la web parecía otra. Mantener dos temas obligaba además a validar dos veces
-  cada foto, cada velo y cada sombra, y de ahí salieron la mitad de los saltos
-  visuales que hemos ido corrigiendo.
-  El verde va más hondo que el de la v3: en piezas pequeñas —filetes, chips,
-  el estado activo— un verde claro se lee como decoración; oscuro se lee como
-  marca. Ningún color literal fuera de este bloque.
-   Ningún color literal fuera de este bloque. */
 :root{
-  --paper:#F8F6F0; --paper-2:#F2EFE7; --paper-3:#ECE9E0;
-  --ink:#0C1413; --ink-2:#3B4A47; --ink-3:#7B837D;
-  --accent:#143F36; --accent-text:#123930; --accent-dim:rgba(20,63,54,.08);
-  --rule:rgba(12,20,19,.11); --rule-2:rgba(12,20,19,.24);
-  --btn-ink:#F8F6F0;
-  --glass:rgba(252,250,246,.74); --glass-solid:#FAF8F3; --glass-bd:rgba(12,20,19,.09); --glass-hi:rgba(255,255,255,.8);
-  --glass-shadow:0 12px 40px rgba(12,20,19,.06); --glass-shadow-on:0 18px 52px rgba(12,20,19,.11);
-  --hatch:rgba(12,20,19,.05);
-  --quote-bg:#FDFCFA;   /* la reseña se levanta del papel, no se hunde */
-  --shadow:0 1px 0 rgba(255,255,255,.8) inset, 0 24px 56px rgba(12,20,19,.06);
-  --hero-a:rgba(20,63,54,.12); --hero-b:rgba(12,20,19,.06); --hero-c:#F3F0E8;
-  /* Redondeos: píldora para lo que se pulsa, medio para tarjetas y fotos. */
-  --r-pill:999px; --r-lg:20px; --r-md:14px;
+  --bg:#F3F1EC;                    
+  --card:#FFFFFF;                  
+  --fill:rgba(12,20,19,.055);      
+  --fill-2:rgba(12,20,19,.1);      
+  --sep:rgba(12,20,19,.1);         
+  --hair:1px;                      
+  --ink:#0C1413; --ink-2:#3C4744; --ink-3:#646D69; --ink-4:#A9AFAB;
+  --tint:#143F36;                  
+  --tint-soft:rgba(20,63,54,.1);
+  --on-ink:#FFFFFF; --on-ink-2:rgba(255,255,255,.76); --on-ink-3:rgba(255,255,255,.58);
+  --on-ink-fill:rgba(255,255,255,.08); --on-ink-sep:rgba(255,255,255,.13);
+  --glass:rgba(255,255,255,.8); --glass-solid:#FCFBF9; --glass-edge:rgba(255,255,255,.72);
+  --shadow-bar:0 0 0 .5px rgba(12,20,19,.08),0 8px 30px rgba(12,20,19,.09),0 1px 2px rgba(12,20,19,.04);
+  --shadow-bar-on:0 0 0 .5px rgba(12,20,19,.1),0 12px 38px rgba(12,20,19,.14),0 1px 2px rgba(12,20,19,.05);
+  --shadow-pop:0 0 0 .5px rgba(12,20,19,.1),0 28px 70px rgba(12,20,19,.2),0 2px 8px rgba(12,20,19,.06);
+  --veil:rgba(12,20,19,.36);       
+  --photo-tag:rgba(12,20,19,.55);  
+  --r-pill:999px; --r-xl:28px; --r-card:22px; --r-md:14px;
+  --gut:max(clamp(16px,5vw,64px),env(safe-area-inset-left),env(safe-area-inset-right));
+  --band:clamp(34px,4.6vw,60px);
+  --sans:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --serif:"Instrument Serif",Georgia,"Times New Roman",serif;
+  --ease:cubic-bezier(.22,.61,.18,1);
+  --chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 14'%3E%3Cpath d='M1.5 1.5 6.5 7l-5 5.5' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --cruz:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 2l8 8M10 2l-8 8' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round'/%3E%3C/svg%3E");
   color-scheme:light;
 }
-/* ═══════════ BANDA DE CIERRE ═══════════
-   La fotografía a la vista, con un velo de hueso que la aclara lo justo para
-   que el texto se lea en tinta. El cierre destaca por la imagen, no por
-   oscurecerse: un bloque negro en una página de hueso es un parche. */
-:root{
-  --band-bg:#F4F1E9;
-  --band-fg:#0C1413;
-  --band-fg2:rgba(12,20,19,.74);
-  --band-bd:rgba(12,20,19,.2);
-  --band-accent:#143F36;
+@media (-webkit-min-device-pixel-ratio:2),(min-resolution:2dppx){
+  :root{--hair:.5px;--sep:rgba(12,20,19,.2);--on-ink-sep:rgba(255,255,255,.24)}
 }
-
-/* ═══════════ ESCALA TIPOGRÁFICA ═══════════
-   Dos escalas y nada más: la de texto, de seis escalones, y la de la serif,
-   que es la que hace de display. Antes había veintidós cuerpos distintos
-   puestos a ojo y el conjunto bailaba; ninguna medida nueva entra fuera de
-   este bloque. La marca es la única excepción: tiene su propio tamaño. */
-:root{
-  --fs-1:9.5px;   /* mono menor: etiquetas dentro de una pieza */
-  --fs-2:10.5px;  /* mono: rótulos de sección, precios, migas */
-  --fs-3:13px;    /* interfaz: menú, chips, botón pequeño */
-  --fs-4:14px;    /* acción: botones y enlaces */
-  --fs-5:15px;    /* texto secundario */
-  --fs-6:16.5px;  /* cuerpo */
-  --fs-d4:18px;   /* serif menor: citas */
-  --fs-d3:20px;   /* serif: h3 y desplegables */
-}
-
-/* ═══════════ BASE ═══════════ */
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scrollbar-gutter:stable;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{
-  margin:0; background:var(--paper); color:var(--ink);
-  font-family:"Instrument Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
-  font-size:var(--fs-6); line-height:1.62; font-weight:400;
-  -webkit-font-smoothing:antialiased;
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:var(--sans);font-size:17px;line-height:1.5;font-weight:400;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
 }
-::selection{background:var(--accent-dim);color:var(--ink)}
+img,video{max-width:100%}
+[hidden]{display:none!important}   
+::selection{background:var(--tint-soft)}
 a{color:inherit}
-:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
-
-/* ═══════════ REJILLA ═══════════ */
-.shell{max-width:1240px;margin:0 auto;padding:0 clamp(20px,5vw,64px)}
-.band{padding-top:clamp(44px,5.4vw,76px);padding-bottom:clamp(44px,5.4vw,76px);scroll-margin-top:96px}
-/* Una columna: la etiqueta de sección va encima del titular, como en móvil.
-   La columna lateral de 150 px le quitaba ancho al contenido para repetir un
-   nombre que el menú ya dice. */
-.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
-.grid>*{min-width:0}   /* sin esto, la tira de filtros ensancha su columna y recorta por la derecha */
-.rail{display:flex;flex-direction:row;align-items:center;gap:10px}
-.rail-mark{
-  width:10px;height:11px;margin-bottom:10px;color:var(--accent);
-  opacity:.3;transform:translateY(3px);
-  transition:opacity .55s cubic-bezier(.22,.61,.18,1),transform .55s cubic-bezier(.22,.61,.18,1);
-}
-.rail.here .rail-mark{opacity:1;transform:none}
-.rail-k{font-family:"IBM Plex Mono",monospace;font-size:var(--fs-2);font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--accent-text)}
-/* El raíl se queda en una sola etiqueta: la segunda línea y la marca repetían
-   en pequeño lo que el titular ya dice en grande. */
-.rail-v,.rail-mark{display:none!important}
-.rail-v{font-family:"IBM Plex Mono",monospace;font-size:var(--fs-2);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);line-height:1.7}
-@media (max-width:900px){
-  .grid{grid-template-columns:minmax(0,1fr);gap:20px}
-  .rail{position:static;flex-direction:row;flex-wrap:wrap;align-items:center;gap:10px}
-  .rail-mark{display:none}
-  .rail-v::before{content:"·";margin-right:10px;color:var(--rule-2)}
-}
-
-/* ═══════════ TIPOGRAFÍA ═══════════
-   Instrument Serif dibuja, Instrument Sans explica, Plex Mono etiqueta. */
-h1,h2,h3{font-family:"Instrument Serif",Georgia,"Times New Roman",serif;font-weight:400;margin:0;text-wrap:balance}
-h1{font-size:clamp(44px,7vw,88px);line-height:1.0;letter-spacing:-.019em}
-h2{font-size:clamp(30px,3.9vw,48px);line-height:1.08;letter-spacing:-.013em}
-h3{font-size:var(--fs-d3);line-height:1.2}
-h4{
-  font-family:"IBM Plex Mono",monospace;font-size:var(--fs-2);font-weight:500;margin:0;
-  letter-spacing:.18em;text-transform:uppercase;color:var(--ink-2);
-}
-p{margin:0}
+a,button,summary{-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit}
+p,figure{margin:0}
+:focus-visible{outline:2px solid var(--tint);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.shell{max-width:1240px;margin:0 auto;padding:0 var(--gut)}
+.band{padding-top:var(--band);padding-bottom:var(--band);scroll-margin-top:84px}
+.sec-h{margin-bottom:clamp(18px,2.2vw,26px)}
+.sec-h-row{display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
+h1,h2{font-family:var(--serif);font-weight:400;margin:0;letter-spacing:-.012em;text-wrap:balance}
+h1{font-size:clamp(42px,6vw,80px);line-height:1}
+h2{font-size:clamp(30px,3.6vw,46px);line-height:1.06}
+h3{font-family:var(--sans);font-size:17px;font-weight:600;line-height:1.3;letter-spacing:-.01em;margin:0}
 em{font-style:italic}
-/* La entradilla va en la serif de los titulares y no en la sans: es el texto
-   que sigue al h1 y en la misma letra el bloque se lee como una pieza. La sans
-   se queda para lo que se lee de corrido y para la interfaz. */
-.lead{font-family:"Instrument Serif",Georgia,serif;font-size:clamp(19px,1.9vw,23px);
-  line-height:1.4;color:var(--ink-2);max-width:40ch;font-weight:400}
-.copy{max-width:60ch;color:var(--ink-2)}
-.copy + .copy{margin-top:14px}
-.eyebrow{
-  font-family:"IBM Plex Mono",monospace;font-size:var(--fs-2);font-weight:500;
-  text-transform:uppercase;letter-spacing:.2em;color:var(--accent-text);
+.kicker{font-size:13px;font-weight:600;line-height:1.3;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);margin-bottom:8px}
+.eyebrow{font-size:14px;font-weight:600;line-height:1.35;color:var(--tint)}
+.lead{font-size:clamp(18px,1.6vw,21px);line-height:1.42;color:var(--ink-2);max-width:36ch;text-wrap:pretty}
+.copy{color:var(--ink-2);max-width:62ch;text-wrap:pretty}
+.copy + .copy{margin-top:12px}
+h2 + .copy{margin-top:12px}
+.note{font-size:13px;line-height:1.5;color:var(--ink-3);max-width:76ch;margin-top:12px}
+.note-in{padding:0 16px}          
+.ico{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.tlist a::after,.faq summary::after,.drop::after,.back::before,.qnav button::before,.mega-todos::after{
+  content:"";flex:none;width:7px;height:12px;background:currentColor;
+  -webkit-mask:var(--chev) center/contain no-repeat;mask:var(--chev) center/contain no-repeat;
 }
-.micro{font-family:"IBM Plex Mono",monospace;font-size:var(--fs-2);letter-spacing:.06em;color:var(--ink-3);line-height:1.7}
-
-/* ═══════════ CABECERA — isla flotante ═══════════
-   Una sola página: la isla es la única navegación y no tiene submenús. */
-.hbar{position:sticky;top:0;z-index:50;padding:14px clamp(12px,3vw,28px) 0;pointer-events:none}
+.group{background:var(--card);border-radius:var(--r-card);overflow:hidden}
+.island,.tabs,.mega{
+  background:var(--glass);border:1px solid var(--glass-edge);
+  -webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .island,.tabs,.mega{background:var(--glass-solid)}
+}
+@media (prefers-reduced-transparency:reduce){
+  .island,.tabs,.mega{background:var(--glass-solid);-webkit-backdrop-filter:none;backdrop-filter:none}
+}
+.hbar{position:sticky;top:0;z-index:50;padding:10px clamp(10px,3vw,28px) 0;pointer-events:none}
 .island{
-  pointer-events:auto;position:relative;max-width:1180px;margin:0 auto;
-  display:flex;align-items:center;gap:clamp(12px,2vw,26px);
-  padding:5px 5px 5px 18px;border-radius:var(--r-pill);
-  border:1px solid transparent;background:var(--glass);
-  backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);
-  box-shadow:inset 0 1px 0 var(--glass-hi), var(--glass-shadow);
-  transition:box-shadow .35s ease, border-color .35s ease;
+  pointer-events:auto;position:relative;max-width:1152px;margin:0 auto;
+  display:flex;align-items:center;gap:8px;min-height:54px;padding:6px 6px 6px 20px;
+  border-radius:var(--r-pill);box-shadow:var(--shadow-bar);transition:box-shadow .3s ease;
 }
-.island.on{box-shadow:inset 0 1px 0 var(--glass-hi), var(--glass-shadow-on)}
+.island.on{box-shadow:var(--shadow-bar-on)}
+.nav{display:flex;align-items:center;gap:2px;margin-left:auto}
+.nav a,.nav .drop{
+  display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:0 13px;
+  border:0;border-radius:var(--r-pill);background:transparent;cursor:pointer;
+  font-family:inherit;font-size:14px;font-weight:500;line-height:1;color:var(--ink-2);
+  text-decoration:none;white-space:nowrap;transition:background .2s ease,color .2s ease;
+}
+.nav a.here,.nav .drop.here,.nav .drop[aria-expanded="true"]{background:var(--fill);color:var(--ink)}
+.nav a:active,.nav .drop:active{background:var(--fill-2)}
+@media (hover:hover) and (pointer:fine){
+  .nav a:hover,.nav .drop:hover{background:var(--fill);color:var(--ink)}
+}
+.drop::after{width:6px;height:10px;opacity:.6;transform:rotate(90deg);transition:transform .25s var(--ease)}
+.drop[aria-expanded="true"]::after{transform:rotate(-90deg)}
+.cta-top .cta-corta{display:none}
+.mark{display:flex;align-items:center;gap:12px;text-decoration:none;flex-shrink:0}
+.mark svg{display:block;flex-shrink:0}
+.mark-w{
+  font-family:var(--serif);font-size:23px;line-height:1;letter-spacing:.11em;
+  color:var(--ink);padding-left:1px;display:inline-flex;align-items:baseline;
+}
+.mark-a{height:.70em;width:.66em;flex-shrink:0}
+.mark-sub{font-size:11px;font-weight:500;line-height:1.35;color:var(--ink-3);border-left:var(--hair) solid var(--sep);padding-left:12px}
+@media (max-width:1180px){.mark-sub{display:none}}
 .mark-fill{position:relative;display:inline-flex;flex-shrink:0}
-/* La marca hace una sola cosa: pasar de A a GOA. La A arranca centrada en el
-   sitio que ocupará la palabra entera, y desde ahí se coloca mientras la G y
-   la O aparecen. Sin círculo y sin trazados: solo las letras. */
 .mark-go{display:inline-flex}
-.island.intro .mark-fill{animation:aCenter .55s .5s cubic-bezier(.22,.61,.18,1) both}
+.island.intro .mark-fill{animation:aCenter .55s .5s var(--ease) both}
 .island.intro .mark-go{animation:goIn .45s .6s ease both}
 @keyframes aCenter{from{transform:translateX(-.62em)}to{transform:none}}
 @keyframes goIn{from{opacity:0}to{opacity:1}}
-/* Con la página quieta la marca se pliega en el isologo —la G y la O se apagan
-   y la A se queda centrada— y al volver a moverse se abre otra vez en GOA.
-   Va por transición y no por keyframes justamente para poder deshacerse a
-   medias: si vuelves a mover la página mientras se pliega, se abre desde donde
-   esté en vez de dar un salto. Por eso también se retira la clase .intro en
-   cuanto su animación termina; si se queda puesta, su fill both congela el
-   transform y la transición no tiene nada que animar. */
 .mark-go{transition:opacity .5s ease}
-.mark-fill{transition:transform .6s cubic-bezier(.22,.61,.18,1)}
+.mark-fill{transition:transform .6s var(--ease)}
 .island.reposo .mark-go{opacity:0}
 .island.reposo .mark-fill{transform:translateX(-.62em)}
-.nav{display:flex;gap:clamp(12px,1.4vw,18px);margin-left:auto;align-items:center}
-.nav a:not(.btn),.nav .drop{
-  font-family:inherit;font-size:var(--fs-3);font-weight:400;color:var(--ink-2);text-decoration:none;
-  padding:6px 0;position:relative;white-space:nowrap;transition:color .22s ease;
-  background:none;border:0;cursor:pointer;display:inline-flex;align-items:center;gap:6px;
+@media (prefers-reduced-motion:reduce){
+  .island.intro .mark-fill,.island.intro .mark-go{animation:none}
 }
-.nav a:not(.btn)::after,.nav .drop::after{
-  content:"";position:absolute;left:0;right:100%;bottom:0;height:1px;background:var(--accent);
-  transition:right .3s cubic-bezier(.22,.61,.18,1);
-}
-.nav a:not(.btn):hover,.nav .drop:hover{color:var(--ink)}
-.nav a:not(.btn):hover::after,.nav .drop:hover::after,
-.nav a.here::after,.nav .drop.here::after,.nav .drop[aria-expanded="true"]::after{right:0}
-.nav a.here,.nav .drop.here,.nav .drop[aria-expanded="true"]{color:var(--ink)}
-/* El chevrón mira hacia abajo y gira al abrirse: el mismo signo que en la tira
-   de secciones de móvil, para no meter un icono nuevo en el sistema. */
-.drop .caret{font-size:var(--fs-3);line-height:1;transform:rotate(90deg);transition:transform .3s cubic-bezier(.22,.61,.18,1)}
-.drop[aria-expanded="true"] .caret{transform:rotate(-90deg)}
-
-/* ═══════════ DESPLEGABLE DE TRATAMIENTOS ═══════════
-   La misma lista que la sección, al alcance del header. En escritorio se
-   coloca bajo la isla —el JS lee su posición—; en móvil sube desde la barra
-   inferior. Fixed en los dos casos: no depende de ningún ancestro. */
-.mega{
-  position:fixed;z-index:70;overflow:auto;-webkit-overflow-scrolling:touch;
-  border:1px solid var(--rule);border-radius:var(--r-lg);background:var(--glass-solid);
-  box-shadow:inset 0 1px 0 var(--glass-hi), var(--glass-shadow-on);
-  animation:megaIn .22s cubic-bezier(.22,.61,.18,1) both;
-}
-@keyframes megaIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
-.mega-in{padding:clamp(14px,1.6vw,20px)}
-.mega .index{margin-top:0}
-.mega .tlist a{padding:7px 10px;font-size:var(--fs-5)}
-.mega .index{gap:clamp(14px,2vw,28px)}
-.mega .index h4{margin-bottom:6px;padding-bottom:8px}
-.mega .mega-todos{margin-top:12px}
-.mega-todos{margin-top:20px;padding-top:16px;border-top:1px solid var(--rule);width:100%}
-@media (max-width:980px){
-  /* Cuelga de la isla igual que en escritorio —el JS le da el alto— porque el
-     botón que lo abre está arriba: un panel que subiera desde abajo no tendría
-     de dónde salir. */
-  .mega{left:12px;right:12px;width:auto;bottom:auto;max-height:70vh}
-  .mega .index{grid-template-columns:1fr;gap:14px}
-}
-.hact{display:flex;align-items:center;gap:8px;flex-shrink:0}
-/* ═══════════ BARRA DE SECCIONES — solo móvil ═══════════
-   En móvil la cabecera se queda con lo imprescindible —marca, tema y la
-   llamada— y las secciones bajan a una barra flotante, al alcance del pulgar. */
-.dock{display:none}
-.navx{display:none}
-@media (max-width:980px){
-  .island{
-    padding:7px 7px 7px 13px;column-gap:12px;
-    background:var(--glass-solid);
-    backdrop-filter:none;-webkit-backdrop-filter:none;
-  }
-  /* En móvil la isla se queda con la marca, tratamientos y la llamada: el
-     desplegable es lo único que no es un salto a una sección, así que es lo
-     único que no tiene sentido en la barra de abajo. Los enlaces de sección
-     se ocultan aquí y viven en el dock. */
-  .island .nav{display:flex;margin-left:auto;gap:0}
-  .island .nav a:not(.btn){display:none}
-  .island .nav .drop{padding:10px 0}
-  .hact{margin-left:0}
-  .dock{
-    display:flex;position:fixed;z-index:60;align-items:stretch;
-    left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));
-    border-radius:var(--r-lg);overflow:hidden;
-    border:1px solid var(--rule);background:var(--glass-solid);
-    box-shadow:inset 0 1px 0 var(--glass-hi), var(--glass-shadow-on);
-  }
-  .dock .nav{
-    width:100%;margin:0;gap:0;padding:0 28px 0 4px;
-    overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;
-  }
-  .dock .nav::-webkit-scrollbar{display:none}
-  .dock .nav a:not(.btn){padding:13px 11px;font-size:var(--fs-3);flex-shrink:0;scroll-snap-align:center}
-  /* Que se entienda que la tira sigue: un chevrón diminuto */
-  .dock .navx{
-    display:flex;position:absolute;top:0;bottom:0;right:0;width:26px;padding:0;
-    align-items:center;justify-content:center;border:none;
-    background:var(--glass-solid);
-    color:var(--ink-3);font-size:var(--fs-5);line-height:1;cursor:pointer;
-    opacity:0;pointer-events:none;transition:opacity .3s ease,color .2s ease;
-  }
-  .dock .navx.on{opacity:1;pointer-events:auto}
-  .dock .navx:hover{color:var(--ink)}
-  /* Para que la barra no se coma el final de la página */
-  body{padding-bottom:calc(62px + env(safe-area-inset-bottom))}
-}
-@media (max-width:420px){
-  .island{column-gap:8px;padding-left:11px}
-  .dock .nav a:not(.btn){padding:13px 9px;font-size:var(--fs-3)}
-  .btn-sm{padding:9px 13px;font-size:var(--fs-3)}
-}
-/* En 320 px la marca, tratamientos y la llamada no caben con las medidas de
-   siempre. Antes de quitar nada se aprieta: la marca baja un punto y los aires
-   se estrechan. El chevrón se queda, que es la única señal de que despliega. */
-@media (max-width:360px){
-  .island{column-gap:6px;padding:7px 6px 7px 10px}
-  .mark-w{font-size:19px}
-  .btn-sm{padding:9px 11px}
-  /* Y la llamada se queda en el sustantivo: se dice lo mismo con una palabra
-     menos, que es mejor que encoger la letra hasta que no se lea. */
-  .cta-top .cta-larga{display:none}
-  .cta-top .cta-corta{display:inline}
-}
-.cta-top .cta-corta{display:none}
-
-/* ═══════════ MARCA ═══════════ */
-.mark{display:flex;align-items:center;gap:11px;text-decoration:none;flex-shrink:0}
-.mark svg{display:block;flex-shrink:0}
-.mark-w{
-  font-family:"Instrument Serif",serif;font-size:22px;line-height:1;letter-spacing:.11em;
-  color:var(--ink);padding-left:1px;display:inline-flex;align-items:baseline;
-}
-/* El símbolo hace de A: se apoya en la línea base y desborda un pelo por arriba
-   y por abajo, como cualquier letra redonda junto a una recta. */
-.mark-a{height:.70em;width:.66em;flex-shrink:0}   /* altura de mayúscula, apoyada en la línea base */
-.mark-sub{
-  font-family:"IBM Plex Mono",monospace;font-size:var(--fs-1);letter-spacing:.22em;text-transform:uppercase;
-  color:var(--ink-3);border-left:1px solid var(--rule-2);padding-left:11px;line-height:1.5;
-}
-@media (max-width:1300px){.mark-sub{display:none}}
-
-/* ═══════════ BOTONES ═══════════ */
 .btn{
-  display:inline-flex;align-items:center;gap:9px;flex-shrink:0;
-  font-size:var(--fs-4);font-weight:500;letter-spacing:.01em;
-  padding:12px 24px;border-radius:var(--r-pill);border:1px solid transparent;cursor:pointer;
-  text-decoration:none;white-space:nowrap;
-  transition:background .25s ease,color .25s ease,border-color .25s ease,transform .16s ease;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;flex-shrink:0;
+  min-height:46px;padding:0 22px;border:0;border-radius:var(--r-pill);cursor:pointer;
+  font-family:inherit;font-size:15px;font-weight:600;line-height:1;letter-spacing:-.005em;
+  text-decoration:none;white-space:nowrap;-webkit-user-select:none;user-select:none;
+  transition:background .2s ease,color .2s ease,transform .18s var(--ease);
 }
-.btn-solid{background:var(--ink);color:var(--btn-ink);border-color:var(--ink)}
-.btn-solid:hover{background:var(--accent);border-color:var(--accent);color:var(--btn-ink)}
-.btn-line{background:transparent;color:var(--ink);border-color:var(--rule-2)}
-.btn-line:hover{border-color:var(--accent);color:var(--accent-text)}
-.btn:active{transform:translateY(1px)}
-.btn-sm{padding:9px 16px;font-size:var(--fs-3);font-weight:500;letter-spacing:.02em}
-.link{font-size:var(--fs-4);color:var(--ink-2);text-decoration:none;display:inline-flex;align-items:center;gap:8px}
-.link:hover{color:var(--accent-text)}
-.link .arw{transition:transform .25s cubic-bezier(.22,.61,.18,1)}
-.link:hover .arw{transform:translateX(4px)}
-.actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-
-/* ═══════════ HERO ═══════════
-   Bajo el titular, la fotografía muy lavada sobre las manchas de la paleta:
-   textura, no protagonismo. El titular sigue siendo lo único que manda. */
-.hero-wrap{position:relative;isolation:isolate}
-/* El hero es papel liso y una fotografía nítida. Llevaba la misma foto
-   desenfocada de fondo bajo tres degradados y un velo: mucha maquinaria para
-   un efecto que ensuciaba el titular. */
-.hero-bg{display:none}
-.hero{padding-top:clamp(28px,4vw,56px);padding-bottom:clamp(36px,4.5vw,60px)}
-.hero-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,440px);gap:clamp(28px,5vw,80px);align-items:center}
-@media (max-width:980px){.hero-in{grid-template-columns:1fr;gap:34px;align-items:start}}
-.hero h1{margin:20px 0 0}
-.hero h1 em{color:var(--accent-text)}
-.hero .lead{margin-top:24px}
-.hero .actions{margin-top:32px}
-/* La foto reserva su sitio con aspect-ratio y trae width/height: no hay salto
-   al cargar. En móvil pasa a apaisada, debajo del texto, para que el titular
-   y el botón sigan en la primera pantalla. */
-.hero-img{margin:0;aspect-ratio:4/5;border-radius:var(--r-lg);overflow:hidden;background:var(--paper-3)}
+.btn:active{transform:scale(.97)}
+.btn-solid{background:var(--ink);color:var(--on-ink)}
+.btn-gray{background:var(--fill);color:var(--ink)}
+.btn-gray:active{background:var(--fill-2)}
+@media (hover:hover) and (pointer:fine){
+  .btn-solid:hover{background:var(--tint)}
+  .btn-gray:hover{background:var(--fill-2)}
+}
+.btn-lg{min-height:52px;padding:0 26px;font-size:16px}
+.btn-sm{min-height:42px;padding:0 18px;font-size:14px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.hero{padding-top:clamp(18px,3.6vw,52px);padding-bottom:clamp(26px,4vw,52px)}
+.hero-in{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,76px);align-items:center}
+.hero h1{margin-top:14px}
+.hero h1 em{color:var(--tint)}
+.hero .lead{margin-top:20px}
+.hero .actions{margin-top:28px}
+.hero-img{width:100%;max-width:430px;justify-self:end;aspect-ratio:4/5;border-radius:var(--r-xl);overflow:hidden;background:var(--fill)}
 .hero-img img{width:100%;height:100%;object-fit:cover;display:block}
-@media (max-width:980px){.hero-img{aspect-ratio:4/3}}
-
-/* ═══════════ ESPECIALIDADES ═══════════ */
-.areas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--rule);margin-top:36px}
-.areas>*{min-width:0}
-@media (max-width:900px){.areas{grid-template-columns:1fr}}
-.area{
-  padding:28px clamp(18px,2.4vw,32px) 32px;border-right:1px solid var(--rule);
-  display:flex;flex-direction:column;gap:13px;text-decoration:none;transition:background .3s ease;
-}
-.area:last-child{border-right:none}
-@media (max-width:900px){.area{border-right:none;border-bottom:1px solid var(--rule)}.area:last-child{border-bottom:none}}
-.area:hover{background:var(--paper-2)}
-.area-tag{display:flex;align-items:center;gap:9px}
-.area-dot{width:5px;height:5px;background:var(--accent);flex-shrink:0}
-.area p{font-size:var(--fs-5);line-height:1.58;color:var(--ink-2)}
-.area .link{margin-top:auto;padding-top:6px}
-
-/* ═══════════ PROCESO — esto sí es una secuencia, por eso va numerado ═══════════ */
-.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2.4vw,32px);margin-top:38px}
-.steps>*{min-width:0}
-@media (max-width:820px){.steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}}
-@media (max-width:520px){.steps{grid-template-columns:1fr}}
-.step{padding-top:16px;border-top:1px solid var(--rule-2);display:flex;flex-direction:column;gap:8px}
-.step-n{font-family:"IBM Plex Mono",monospace;font-size:var(--fs-2);letter-spacing:.14em;color:var(--accent-text)}
-.step h3{font-size:var(--fs-d3)}
-.step p{font-size:var(--fs-5);line-height:1.55;color:var(--ink-2)}
-
-/* ═══════════ PRINCIPIOS ═══════════ */
-.principles{display:grid;grid-template-columns:1fr;margin-top:20px;max-width:52ch;background:var(--paper-2);border-radius:var(--r-lg);padding:2px 18px}
-.principle:first-child{border-top:0}
-.principle{padding:15px 0;border-top:1px solid var(--rule);display:flex;gap:13px;align-items:baseline}
-.principle span{font-size:var(--fs-6);color:var(--ink);line-height:1.35}
-.principle i{width:9px;height:1px;background:var(--accent);flex-shrink:0;transform:translateY(-5px)}
-
-/* ═══════════ ANTES Y DESPUÉS ═══════════ */
-.filters{display:flex;flex-wrap:wrap;gap:7px;margin:24px 0 22px}
-.chip{
-  font-family:inherit;font-size:var(--fs-3);font-weight:500;
-  padding:8px 15px;border:0;background:var(--paper-2);color:var(--ink-2);
-  border-radius:var(--r-pill);cursor:pointer;transition:color .2s ease,background .2s ease;
-}
-.chip:hover{background:var(--paper-3);color:var(--ink)}
-.chip[aria-pressed="true"]{background:var(--ink);color:var(--btn-ink)}
-.cases{display:grid;grid-template-columns:repeat(auto-fill,minmax(228px,1fr));gap:clamp(12px,1.6vw,20px)}
-.case{display:flex;flex-direction:column;gap:10px;margin:0}
-.slot{aspect-ratio:4/5;display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--rule);position:relative;border-radius:var(--r-md);overflow:hidden}
-.slot::after{
-  content:"";position:absolute;top:0;bottom:0;left:50%;width:1.5px;background:var(--accent);
-  transform:scaleY(0);transform-origin:center;
-  transition:transform .55s cubic-bezier(.22,.61,.18,1);transition-delay:var(--d,0s);
-}
-/* El eje antes/después se traza al entrar la ficha en pantalla, en cascada,
-   y también al pasar el ratón: en el móvil no hay hover que valga. */
-.case.seen .slot::after,.case:hover .slot::after{transform:scaleY(1)}
-.case:hover .slot{border-color:var(--rule-2)}
-.slot-half{
-  display:flex;align-items:flex-end;justify-content:center;padding:12px 0;
-  background:repeating-linear-gradient(-45deg,var(--hatch) 0 1px,transparent 1px 9px);
-}
-/* Con fotografía el hueco se ensancha: dos retratos 4:5 uno al lado del otro
-   son 8:5, y con la proporción de antes cada mitad salía estrecha y recortaba
-   la cabeza por los lados. */
-.slot.con-foto{aspect-ratio:8/5;gap:0}
-.slot.con-foto img{width:100%;height:100%;object-fit:cover;display:block}
-.slot.con-foto img + img{border-left:1px solid var(--rule)}
-.slot.con-foto .slot-lbl{
-  position:absolute;bottom:9px;padding:3px 8px;border-radius:2px;
-  background:rgba(248,246,240,.88);color:var(--ink-2);
-}
-.slot.con-foto .izq{left:9px}
-.slot.con-foto .der{left:calc(50% + 9px)}
-/* Lo único que se lee bajo la foto desde que el doctor retiró el «Caso N»: la
-   zona, que en anti arrugas es justo lo que distingue una foto de la siguiente.
-   Por eso ya no es un pie apagado a la derecha sino la etiqueta de la foto. */
-.case-det{font-family:"IBM Plex Mono",monospace;font-size:var(--fs-2);letter-spacing:.12em;
-  text-transform:uppercase;color:var(--ink-2);line-height:1.5}
-.slot-half + .slot-half{border-left:1px solid var(--rule)}
-.slot-lbl{font-family:"IBM Plex Mono",monospace;font-size:var(--fs-1);letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3)}
-.case-meta{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
-#mas-casos{margin-top:26px}
-/* Nota al pie de los casos: una línea de texto pequeño. Ni caja, ni fondo, ni
-   barra a la izquierda: ese recuadro es el tic más reconocible de una web
-   hecha por una máquina y aquí está vetado (Luis, 09.12.2026). */
-.notice{
-  margin-top:22px;padding:0;background:none;border:0;
-  font-size:var(--fs-3);line-height:1.6;color:var(--ink-3);max-width:64ch;
-}
-
-/* ═══════════ ÍNDICE DE TRATAMIENTOS ═══════════ */
-.index{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(22px,3vw,44px);margin-top:34px}
+.index{display:grid;grid-template-columns:minmax(0,1fr);gap:22px 16px;align-items:start}
 .index>*{min-width:0}
-@media (max-width:900px){.index{grid-template-columns:1fr;gap:32px}}
-/* Trece, tres y uno en tres columnas iguales eran una columna larguísima y dos
-   casi vacías. La primera área ocupa dos columnas y parte su lista en dos; las
-   otras dos se apilan en la tercera. Si un día las áreas se equilibran, basta
-   con quitar este bloque. */
-@media (min-width:901px){
-  .index>div:nth-child(1){grid-column:1 / 3;grid-row:1 / 3}
-  .index>div:nth-child(1) .tlist{columns:2;column-gap:clamp(22px,3vw,44px)}
-  .index>div:nth-child(1) .tlist li{break-inside:avoid}
-  .index>div:nth-child(2){grid-column:3;grid-row:1}
-  .index>div:nth-child(3){grid-column:3;grid-row:2;align-self:start}
-}
-.index h4{margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--rule-2)}
-.tlist{list-style:none;margin:0;padding:0}
-/* El filete va en el <li> y el redondeo en el enlace: juntos en el mismo
-   elemento, el filete se curvaba en las esquinas. */
-.tlist li{border-bottom:1px solid var(--rule)}
-/* En la página, cada área es una lista agrupada: las filas viven dentro de una
-   tarjeta de un tono de papel y solo las separa un filete interior. En el
-   desplegable no, que ya es él mismo la tarjeta. */
-.flow .index .tlist{background:var(--paper-2);border-radius:var(--r-lg);padding:4px 14px}
-/* La tarjeta se come 28 px por columna: se recuperan del hueco entre ellas
-   para que los nombres no partan en dos líneas. */
-.flow .index{gap:14px}
-@media (min-width:901px){.flow .index>div:nth-child(1) .tlist{column-gap:26px}.flow .index .tlist a{font-size:var(--fs-d4)}}
-.flow .index h4{border-bottom:0;padding-bottom:0;margin-bottom:10px;padding-left:14px}
-.flow .index .tlist li:last-child{border-bottom:0}
-@media (min-width:901px){
-  /* partida en dos columnas, la última de la primera también cierra sin filete */
-  .flow .index>div:nth-child(1) .tlist{padding-bottom:8px}
-}
-/* Cada fila es un enlace a la página del tratamiento y tiene que parecerlo:
-   la flecha está siempre a la vista (antes solo salía al pasar el ratón, y en
-   un móvil no hay ratón) y la fila entera responde. */
+.g-title{font-size:15px;font-weight:600;line-height:1.3;color:var(--ink);margin:0 0 8px;padding:0 16px}
+.tlist{list-style:none;margin:-1px 0 0;padding:0}
+.tlist li{position:relative;break-inside:avoid}
+.tlist li::before{content:"";position:absolute;left:16px;right:0;top:0;height:var(--hair);background:var(--sep)}
 .tlist a{
-  display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:baseline;column-gap:14px;
-  padding:13px 10px;margin:0 -10px;border-radius:var(--r-md);
-  text-decoration:none;font-family:"Instrument Serif",Georgia,serif;font-size:var(--fs-d3);color:var(--ink);
+  display:flex;align-items:center;gap:10px;min-height:46px;padding:8px 15px 8px 16px;
+  text-decoration:none;color:var(--ink);font-size:15px;font-weight:500;line-height:1.25;
+  transition:background .15s ease;
+}
+.tlist a::after{color:var(--ink-4)}
+.tlist a:active{background:var(--fill-2)}
+@media (hover:hover) and (pointer:fine){.tlist a:hover{background:var(--fill)}}
+.t-n{flex:1 1 auto;min-width:0}
+.tprice{flex:none;font-size:14px;font-weight:400;color:var(--ink-3);white-space:nowrap;font-variant-numeric:tabular-nums}
+@media (min-width:901px){
+  .index{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .index>.tgroup:nth-child(1){grid-column:1 / -1}
+  .index>.tgroup:nth-child(1) .tlist{columns:2;column-gap:0;column-rule:var(--hair) solid var(--sep)}
+}
+@media (min-width:1280px){
+  .index{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.07fr);grid-template-rows:auto 1fr}
+  .index>.tgroup:nth-child(1){grid-column:1 / 3;grid-row:1 / 3}
+  .index>.tgroup:nth-child(2){grid-column:3;grid-row:1}
+  .index>.tgroup:nth-child(3){grid-column:3;grid-row:2}
+}
+.mega{
+  position:fixed;z-index:70;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+  border-radius:26px;background:rgba(255,255,255,.86);box-shadow:var(--shadow-pop);
+  transform-origin:50% 0;animation:megaIn .24s var(--ease) both;
+}
+@keyframes megaIn{from{opacity:0;transform:translateY(-8px) scale(.985)}to{opacity:1;transform:none}}
+.mega-in{padding:12px}
+.mega .index{gap:6px 12px}
+.mega .group{background:none;border-radius:0;overflow:visible}
+.mega .g-title{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);margin:0;padding:8px 12px 4px}
+.mega .tlist{margin:0;column-rule:0!important}
+.mega .tlist li::before{display:none}
+.mega .tlist a{min-height:40px;padding:7px 12px;border-radius:12px;font-size:15px}
+.mega .tlist a::after{display:none}
+.mega .tprice{font-size:14px}
+.mega-todos{
+  display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;margin-top:8px;
+  border-radius:var(--r-md);background:var(--fill);color:var(--ink);
+  font-size:15px;font-weight:600;text-decoration:none;transition:background .2s ease;
+}
+.mega-todos::after{width:6px;height:10px;opacity:.6}
+.mega-todos:active{background:var(--fill-2)}
+@media (hover:hover) and (pointer:fine){.mega-todos:hover{background:var(--fill-2)}}
+@media (prefers-reduced-motion:reduce){.mega{animation:none}}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.chip{
+  min-height:36px;padding:0 15px;border:0;border-radius:var(--r-pill);cursor:pointer;
+  background:var(--card);color:var(--ink-2);font-size:14px;font-weight:500;line-height:1;white-space:nowrap;
   transition:background .2s ease,color .2s ease;
 }
-.tlist a:hover{background:var(--paper-2);color:var(--accent-text)}
-.tlist .arw{font-family:"Instrument Sans",sans-serif;font-size:var(--fs-4);color:var(--accent);
-  transition:transform .25s cubic-bezier(.22,.61,.18,1)}
-.tlist a:hover .arw{transform:translateX(4px)}
-/* El precio viaja con el nombre desde el índice: no hay que entrar para saberlo */
-.tprice{
-  font-family:"IBM Plex Mono",monospace;font-size:var(--fs-2);letter-spacing:.06em;
-  color:var(--ink-2);white-space:nowrap;transition:color .22s ease;
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--on-ink)}
+@media (hover:hover) and (pointer:fine){.chip[aria-pressed="false"]:hover{color:var(--ink)}}
+.cases{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px 14px}
+.case{display:flex;flex-direction:column;gap:8px;min-width:0}
+.slot{
+  position:relative;display:grid;grid-template-columns:1fr 1fr;gap:2px;width:100%;aspect-ratio:8/5;
+  padding:0;border:0;border-radius:18px;overflow:hidden;background:none;cursor:zoom-in;
 }
-.tlist a:hover .tprice{color:var(--accent-text)}
-
-/* ═══════════ SOBRE MÍ ═══════════ */
-.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:clamp(26px,4vw,56px);align-items:start}
-@media (max-width:900px){.about{grid-template-columns:1fr}}
-.portrait{
-  aspect-ratio:3/4;border:1px solid var(--rule);border-radius:var(--r-lg);overflow:hidden;
-  background:repeating-linear-gradient(-45deg,var(--hatch) 0 1px,transparent 1px 9px);
-  display:flex;align-items:center;justify-content:center;
+.slot img{width:100%;height:100%;object-fit:cover;display:block;background:var(--fill)}
+.slot-lbl,.zoom figcaption{
+  position:absolute;bottom:8px;padding:5px 9px;border-radius:var(--r-pill);
+  background:var(--photo-tag);color:var(--on-ink);font-size:11px;font-weight:600;line-height:1;
 }
-.pull{
-  font-family:"Instrument Serif",serif;font-size:clamp(21px,2.4vw,27px);line-height:1.3;color:var(--ink);
-  margin-top:30px;max-width:30ch;
+.slot .izq{left:8px}
+.slot .der{left:calc(50% + 9px)}
+.slot-zoom{
+  position:absolute;top:8px;right:8px;width:26px;height:26px;padding:6px;border-radius:50%;
+  background:var(--photo-tag);color:var(--on-ink);stroke-width:2.2;
 }
-.pull em{color:var(--accent-text)}
-
-/* ═══════════ TESTIMONIOS ═══════════ */
-/* En rejilla, todas las tarjetas de una fila crecían hasta la altura de la
-   más larga y dejaban medio bloque vacío. En columnas cada una mide lo que
-   mide su texto y el conjunto se ordena solo. */
-/* Una tira horizontal con imán: doce reseñas en columna eran cuatro pantallas
-   de móvil. Cada tarjeta se detiene alineada (scroll-snap) y la siguiente
-   asoma por la derecha, que es lo que dice «hay más» sin escribirlo. Es scroll
-   nativo, sin librería: el dedo, el trackpad y el teclado funcionan solos. */
+.slot:active{opacity:.85}
+.case-det{font-size:14px;font-weight:500;line-height:1.3;color:var(--ink-2);padding:0 4px}
+#mas-casos{margin-top:18px}
 .quotes{
-  display:flex;gap:14px;margin-top:28px;overflow-x:auto;overscroll-behavior-x:contain;
+  display:flex;gap:12px;align-items:stretch;overflow-x:auto;overscroll-behavior-x:contain;
   scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;
-  align-items:flex-start;padding-bottom:4px;
+  margin:0 calc(-1*var(--gut));padding:0 var(--gut) 2px;scroll-padding-left:var(--gut);
 }
 .quotes::-webkit-scrollbar{display:none}
-.quotes .quote{flex:0 0 min(84%,360px);margin:0;scroll-snap-align:start}
-/* En móvil la tira llega a los dos bordes de la pantalla; el relleno mantiene
-   la primera tarjeta alineada con el titular. */
-@media (max-width:760px){
-  .quotes{margin-left:calc(-1 * clamp(20px,5vw,64px));margin-right:calc(-1 * clamp(20px,5vw,64px));
-    padding-left:clamp(20px,5vw,64px);padding-right:clamp(20px,5vw,64px);
-    scroll-padding-left:clamp(20px,5vw,64px)}
-}
-/* Flechas para quien llega con ratón, que no puede deslizar. */
-.qnav{display:flex;gap:8px;margin-top:14px}
-.qnav button{width:38px;height:38px;border-radius:50%;border:1px solid var(--rule-2);background:transparent;
-  color:var(--ink);font-size:var(--fs-5);cursor:pointer;transition:background .2s ease,opacity .2s ease}
-.qnav button:hover{background:var(--paper-2)}
-.qnav button:disabled{opacity:.3;cursor:default}
-@media (hover:none){.qnav{display:none}}
 .quote{
-  background:var(--paper-2);border:0;border-radius:var(--r-lg);
-  padding:22px 22px 20px;display:flex;flex-direction:column;gap:15px;
+  flex:0 0 min(86%,348px);scroll-snap-align:start;
+  display:flex;flex-direction:column;gap:12px;padding:18px;
+  background:var(--card);border-radius:var(--r-card);
 }
-.quote-body{font-family:"Instrument Serif",serif;font-size:var(--fs-d4);line-height:1.45;color:var(--ink-2);margin:0}
-/* Cabecera de la reseña: quién la escribe. El círculo es el hueco del retrato
-   y aguanta vacío —con la marca dentro— hasta que haya foto. */
 .quote-perfil{display:flex;align-items:center;gap:11px}
 .avatar{
-  width:38px;height:38px;border-radius:50%;flex-shrink:0;overflow:hidden;
-  border:1px solid var(--rule-2);display:flex;align-items:center;justify-content:center;
-  background:repeating-linear-gradient(-45deg,var(--hatch) 0 1px,transparent 1px 9px);
+  width:40px;height:40px;border-radius:50%;flex:none;overflow:hidden;
+  display:grid;place-items:center;background:var(--tint-soft);color:var(--tint);
+  font-size:16px;font-weight:600;line-height:1;
 }
-.avatar svg{width:13px;height:14px;color:var(--ink-3);opacity:.5}
 .avatar img{width:100%;height:100%;object-fit:cover}
-.perfil-n{font-family:"Instrument Serif",Georgia,serif;font-size:var(--fs-d4);
-  color:var(--ink);line-height:1.2}
-.perfil-t{font-family:"IBM Plex Mono",monospace;font-size:var(--fs-1);letter-spacing:.12em;
-  text-transform:uppercase;color:var(--ink-3);line-height:1.5}
-
-/* ═══════════ FAQ ═══════════ */
-/* Lista agrupada: las preguntas dentro de una tarjeta, con un filete entre
-   ellas y la flecha a la derecha que gira al abrir. */
-.faq{margin-top:24px;max-width:78ch;background:var(--paper-2);border-radius:var(--r-lg);padding:2px 18px}
-.faq details:last-child{border-bottom:0}
-details{border-bottom:1px solid var(--rule)}
-details>summary{
-  list-style:none;cursor:pointer;padding:15px 0;display:flex;gap:14px;align-items:center;justify-content:space-between;
-  font-size:var(--fs-5);font-weight:500;color:var(--ink);
+.avatar svg{width:13px;height:14px}
+.perfil{min-width:0}
+.perfil-n{display:block;font-size:16px;font-weight:600;line-height:1.25;color:var(--ink)}
+.perfil-t{display:block;font-size:13px;line-height:1.3;color:var(--ink-3);margin-top:1px}
+.quote-body{
+  margin:0;font-size:16px;line-height:1.5;color:var(--ink-2);
+  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:9;line-clamp:9;overflow:hidden;
 }
-details>summary::-webkit-details-marker{display:none}
-details>summary::after{content:"›";color:var(--ink-3);font-size:22px;line-height:1;flex-shrink:0;
-  transition:transform .25s cubic-bezier(.22,.61,.18,1)}
-details[open]>summary::after{transform:rotate(90deg)}
-details .ans{padding:0 0 16px 0;color:var(--ink-2);font-size:var(--fs-6);line-height:1.62;max-width:64ch}
-
-/* ═══════════ CTA ═══════════ */
-/* El cierre no es un bloque de tinta plano —eso cortaba la página en seco—:
-   es la fotografía desenfocada bajo un velo que se abre hacia la derecha, así
-   que la imagen respira donde no hay texto y el texto se lee donde sí lo hay. */
-.cta{
-  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.75fr);
-  gap:clamp(24px,4vw,56px);align-items:center;
+.quote.open .quote-body{display:block;-webkit-line-clamp:unset;line-clamp:unset}
+.q-more{
+  align-self:flex-start;margin:auto 0 -6px;padding:6px 0;border:0;background:none;cursor:pointer;
+  font-size:15px;font-weight:500;line-height:1.2;color:var(--tint);
 }
-@media (max-width:820px){.cta{grid-template-columns:1fr}}
-/* Los motivos, con el mismo guion y el mismo filete que el resto de listas de
-   la página; iban con las viñetas del navegador. */
-.reasons-t{font-family:"IBM Plex Mono",monospace;font-size:var(--fs-2);font-weight:500;
-  letter-spacing:.18em;text-transform:uppercase;color:var(--ink-2);margin:0 0 6px}
-.reasons{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule-2)}
-.reasons li{display:flex;align-items:baseline;gap:12px;padding:12px 0;
-  border-bottom:1px solid var(--rule);font-size:var(--fs-5);color:var(--ink-2)}
-.reasons li::before{content:"";width:9px;height:1px;background:var(--accent);
-  flex-shrink:0;transform:translateY(-5px)}
-/* El cierre se sostiene con su propio tono de papel. Llevaba la fotografía
-   desenfocada de fondo y competía con lo único que tiene que hacer esta banda,
-   que es que se pulse el botón. */
-#contacto{
-  max-width:1240px;border-top:none;
-  padding-top:clamp(10px,2vw,24px);padding-bottom:clamp(28px,4vw,56px);
+.qnav{display:none;gap:8px;flex:none}
+.qnav button{
+  width:40px;height:40px;padding:0;border:0;border-radius:50%;cursor:pointer;
+  display:grid;place-items:center;background:var(--card);color:var(--ink);
+  transition:background .2s ease,opacity .2s ease,transform .18s var(--ease);
 }
-#contacto > .shell{
-  background:var(--ink);color:var(--btn-ink);border-radius:28px;
-  padding:clamp(26px,4.4vw,60px);max-width:none;
+.qnav button:first-child::before{transform:scaleX(-1)}
+.qnav button:active{transform:scale(.94)}
+.qnav button:disabled{opacity:.35;cursor:default}
+.dots{display:flex;justify-content:center;gap:6px;margin-top:14px}
+.dots i{width:6px;height:6px;border-radius:50%;background:var(--ink);opacity:.16;transition:opacity .25s ease}
+.dots i.on{opacity:.7}
+@media (hover:hover) and (pointer:fine){
+  .qnav{display:flex}
+  .dots{display:none}
+  .qnav button:not(:disabled):hover{background:var(--fill-2)}
 }
-/* Tarjeta en tinta: el único bloque oscuro de la página es el que pide la cita. */
-#contacto .rail{display:none}   /* dentro ya hay un «Valoración»: dos etiquetas seguidas sobran */
-#contacto h2{color:var(--btn-ink)}
-#contacto .copy,#contacto .reasons li{color:rgba(248,246,240,.74)}
-#contacto .rail-k,#contacto .eyebrow,#contacto .reasons-t{color:rgba(248,246,240,.6)}
-#contacto .reasons,#contacto .reasons li{border-color:rgba(248,246,240,.16)}
-#contacto .reasons li::before{background:rgba(248,246,240,.6)}
-#contacto .btn-solid{background:var(--btn-ink);color:var(--ink);border-color:var(--btn-ink)}
-#contacto .btn-solid:hover{background:#fff;border-color:#fff;color:var(--ink)}
-
-/* ═══════════ PIE ═══════════
-   Marca a un lado, enlaces legales al otro y una línea de cierre. Abajo deja
-   sitio a la barra flotante de móvil, que si no tapa el último enlace. */
-.foot{padding-top:clamp(36px,5vw,60px);padding-bottom:clamp(30px,4vw,48px);border-top:1px solid var(--rule)}
-.foot-in{display:flex;justify-content:space-between;align-items:flex-start;gap:32px;flex-wrap:wrap}
-.foot-links{display:grid;grid-template-columns:repeat(2,auto);gap:10px 34px}
-.foot-links a{font-family:"IBM Plex Mono",monospace;font-size:var(--fs-2);letter-spacing:.1em;
-  text-transform:uppercase;color:var(--ink-2);text-decoration:none;transition:color .2s ease}
-.foot-links a:hover{color:var(--accent-text)}
-@media (max-width:980px){.foot{padding-bottom:104px}}
-@media (max-width:520px){.foot-links{grid-template-columns:1fr}}
-
-/* ═══════════ RITMO VERTICAL ═══════════
-   Una sola distancia entre bloques de una sección, y una mayor antes de las
-   rejillas. Sin esto cada sección respiraba distinto y el conjunto bailaba.
-
-   El aire depende de qué va antes, no de en qué bloque se está: por eso las
-   reglas de abajo van por pares de elementos y no por contenedor. Así un
-   bloque nuevo hereda el ritmo sin que haya que acordarse de dárselo —que es
-   lo que le pasaba a la banda de cierre, con el titular pegado al párrafo. */
-.eyebrow + h1,.eyebrow + h2,.eyebrow + h3{margin-top:12px}
-h1 + p,h1 + .lead,h1 + .copy{margin-top:22px}
-h2 + p,h2 + .lead,h2 + .copy{margin-top:18px}
-h3 + p,h3 + .copy{margin-top:8px}
-p + .actions,.copy + .actions,.lead + .actions{margin-top:28px}
-.actions + .micro{margin-top:16px}
-
-.flow > * + *{margin-top:20px}
-.flow > .areas,.flow > .steps,.flow > .index,.flow > .quotes,
-.flow > .faq,.flow > #mas-casos{margin-top:26px}
-.notice{margin-top:34px}
-.flow > .filters{margin-top:26px}
-.flow > .principles{margin-top:30px}
-.flow > .mt-lg{margin-top:38px}
-.flow > .swatches{margin-top:12px}
-.flow > .micro{margin-top:10px}
-
-/* ═══════════ MÓVIL ═══════════
-   No es el escritorio encogido: cambian los objetivos táctiles, el orden de
-   lectura de la galería y dónde está el CTA. */
-a,button{-webkit-tap-highlight-color:transparent}
-
-@media (max-width:760px){
-  body{font-size:var(--fs-6)}
-  .hbar{padding-top:10px}
-  .band{padding-top:clamp(34px,8vw,48px);padding-bottom:clamp(34px,8vw,48px);scroll-margin-top:100px}
-  h1{font-size:clamp(38px,10.4vw,54px);line-height:1.04}
-  h2{font-size:clamp(26px,7vw,34px)}
-  h3{font-size:var(--fs-d3)}
-  .lead{max-width:none;font-size:var(--fs-6)}
-  .copy{max-width:none}
-  .hero{padding-top:32px;padding-bottom:42px}
-  .hero-side{gap:18px}
-  .hero .actions{gap:10px}
-  .hero .actions .btn{flex:1 1 100%;justify-content:center;padding:14px 20px;font-size:var(--fs-5)}
-  .areas{margin-top:26px}
-  .area{padding:22px 0 24px}
-  .steps{margin-top:28px}
-  .index{gap:28px;margin-top:26px}
-  .tlist a{padding:14px 10px;font-size:var(--fs-6)}
-  .portrait{aspect-ratio:4/3}
-  .pull{font-size:var(--fs-d3);margin-top:22px;max-width:none}
-  .quote{padding:20px}
-  .cta .actions{gap:10px}
-  .cta .actions .btn{flex:1 1 100%;justify-content:center;padding:14px 20px;font-size:var(--fs-5)}
-  #mas-casos{margin-top:26px}
-  .foot-in{gap:22px}
-}
-
-@media (max-width:700px){
-  /* Nueve filtros no caben legibles en tres líneas: se deslizan de lado,
-     sangrando hasta el borde para que se vea que hay más. */
-  .filters{
-    flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;
-    margin:22px calc(-1*clamp(20px,5vw,64px)) 20px;
-    padding:0 clamp(20px,5vw,64px) 8px;
+@media (min-width:901px) and (hover:hover) and (pointer:fine){
+  .quotes{
+    -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 var(--gut),#000 calc(100% - var(--gut)),transparent 100%);
+    mask-image:linear-gradient(90deg,transparent 0,#000 var(--gut),#000 calc(100% - var(--gut)),transparent 100%);
   }
-  .filters::-webkit-scrollbar{display:none}
-  .chip{flex-shrink:0;scroll-snap-align:start;padding:9px 14px}
 }
-
-@media (max-width:600px){
-  /* La galería en dos columnas: ocho fichas en una sola columna son un scroll eterno */
-  .cases{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-  .case-meta{flex-direction:column;align-items:flex-start;gap:1px}
-  .slot-lbl{font-size:var(--fs-1);letter-spacing:.12em}
+.about{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.78fr);column-gap:clamp(28px,5vw,72px);
+  grid-template-areas:"h foto" "txt foto" "pr foto";grid-template-rows:auto auto 1fr;align-items:start;
 }
-
-
-.portrait{background:url("/retrato.jpg") center/cover no-repeat;border-color:var(--rule-2)}
-
-/* Reglas que antes ponía el envoltorio del visor de artifacts y ahora son nuestras */
-img{max-width:100%}
-[hidden]{display:none!important}   /* sin esto, .case{display:flex} gana al hidden */
-
-/* ═══════════ FICHA DE TRATAMIENTO ═══════════ */
-.crumbs{display:flex;gap:10px;align-items:center;font-family:"IBM Plex Mono",monospace;
-  font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}
-.crumbs a{text-decoration:none}
-.crumbs a:hover{color:var(--ink)}
-.trat{padding-top:clamp(40px,6vw,80px);padding-bottom:clamp(40px,6vw,72px)}
-.trat-in{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:clamp(28px,5vw,64px);align-items:start}
-@media (max-width:900px){.trat-in{grid-template-columns:1fr;gap:30px}}
-.trat h1{font-size:clamp(34px,5.2vw,62px);margin:18px 0 0}
-/* Hueco de la foto del tratamiento: encabeza la columna de datos */
-.trat-foto{
-  aspect-ratio:3/4;border:1px solid var(--rule);margin-bottom:24px;border-radius:var(--r-lg);overflow:hidden;
-  background:repeating-linear-gradient(-45deg,var(--hatch) 0 1px,transparent 1px 9px);
+.about-h{grid-area:h;margin-bottom:16px}
+.about-txt{grid-area:txt}
+.portrait{grid-area:foto;position:relative;aspect-ratio:3/4;border-radius:var(--r-xl);overflow:hidden;background:var(--fill)}
+.portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 0;display:block}
+.portrait figcaption{
+  position:absolute;left:12px;bottom:12px;max-width:calc(100% - 24px);padding:9px 14px;border-radius:16px;
+  background:rgba(255,255,255,.9);display:flex;flex-direction:column;gap:1px;
 }
-/* Sin foto ni vídeo no se enseña el hueco rayado: parece una página a medias. */
+.portrait figcaption b{font-size:15px;font-weight:600;line-height:1.25;color:var(--ink)}
+.portrait figcaption span{font-size:13px;line-height:1.3;color:var(--ink-3)}
+.about.sin-foto{grid-template-columns:minmax(0,1fr);grid-template-areas:"h" "txt" "pr"}
+.about.sin-foto .principles{max-width:560px}
+.pull{font-family:var(--serif);font-size:clamp(22px,2.3vw,28px);line-height:1.24;color:var(--ink);margin-top:24px;max-width:28ch;text-wrap:balance}
+.pull em{color:var(--tint)}
+.principles{grid-area:pr;list-style:none;margin:26px 0 0;padding:0}
+.principles li{position:relative;display:flex;align-items:center;gap:12px;min-height:50px;padding:10px 16px;font-size:16px;font-weight:500;line-height:1.3}
+.principles li + li::before{content:"";position:absolute;left:52px;right:0;top:0;height:var(--hair);background:var(--sep)}
+.tick{width:24px;height:24px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--tint-soft);color:var(--tint)}
+.tick .ico{width:15px;height:15px;stroke-width:2.4}
+.faq-wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,64px);align-items:start}
+.faq-wrap .sec-h{margin-bottom:0}
+.faq details{position:relative}
+.faq details + details::before{content:"";position:absolute;left:16px;right:0;top:0;height:var(--hair);background:var(--sep)}
+.faq summary{
+  list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:14px;
+  min-height:54px;padding:12px 16px;font-size:16px;font-weight:500;line-height:1.3;color:var(--ink);
+}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{color:var(--ink-4);transform:rotate(90deg);transition:transform .25s var(--ease)}
+.faq details[open] summary::after{transform:rotate(-90deg)}
+.faq summary:active{background:var(--fill)}
+.faq .ans{padding:0 16px 16px;font-size:16px;line-height:1.55;color:var(--ink-2);max-width:64ch}
+@supports (interpolate-size:allow-keywords){
+  @media (prefers-reduced-motion:no-preference){
+    .faq{interpolate-size:allow-keywords}
+    .faq details::details-content{block-size:0;overflow:hidden;transition:block-size .3s var(--ease),content-visibility .3s allow-discrete}
+    .faq details[open]::details-content{block-size:auto}
+  }
+}
+#contacto{padding-top:clamp(10px,2vw,24px)}
+.cta{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:clamp(24px,4vw,56px);align-items:center;
+  background:var(--ink);color:var(--on-ink);border-radius:32px;padding:clamp(22px,4.4vw,56px);
+}
+.cta .kicker{color:var(--on-ink-3)}
+.cta .copy{color:var(--on-ink-2);margin-top:14px}
+.cta .actions{margin-top:24px}
+.cta .btn-solid{background:var(--on-ink);color:var(--ink)}
+@media (hover:hover) and (pointer:fine){.cta .btn-solid:hover{background:var(--bg)}}
+.reasons-t{font-size:13px;font-weight:600;line-height:1.3;color:var(--on-ink-3);margin:0 0 8px;padding:0 16px}
+.reasons{list-style:none;margin:0;padding:0;background:var(--on-ink-fill);border-radius:18px;overflow:hidden}
+.reasons li{position:relative;padding:13px 16px;font-size:16px;line-height:1.3;color:var(--on-ink)}
+.reasons li + li::before{content:"";position:absolute;left:16px;right:0;top:0;height:var(--hair);background:var(--on-ink-sep)}
+.foot{padding-top:clamp(20px,3vw,36px);padding-bottom:clamp(28px,4vw,44px)}
+.foot-in{display:flex;justify-content:space-between;align-items:flex-start;gap:24px 32px;flex-wrap:wrap;border-top:var(--hair) solid var(--sep);padding-top:clamp(22px,3vw,34px)}
+.foot-sub{font-size:13px;line-height:1.5;color:var(--ink-3);margin-top:10px}
+.foot-links{display:flex;flex-wrap:wrap;gap:6px 22px}
+.foot-links a{display:inline-flex;align-items:center;min-height:32px;font-size:14px;color:var(--ink-2);text-decoration:none}
+@media (hover:hover) and (pointer:fine){.foot-links a:hover{color:var(--tint)}}
+.dock{display:none}
+.back{display:inline-flex;align-items:center;gap:7px;min-height:44px;font-size:16px;font-weight:500;color:var(--tint);text-decoration:none}
+.back::before{width:8px;height:14px;transform:scaleX(-1)}
+.trat{padding-top:clamp(6px,2vw,28px);padding-bottom:var(--band)}
+.trat-in{
+  display:grid;grid-template-columns:minmax(0,1fr) 340px;column-gap:clamp(28px,5vw,64px);
+  grid-template-areas:"head side" "body side";grid-template-rows:auto 1fr;align-items:start;margin-top:8px;
+}
+.trat-head{grid-area:head}
+.trat-side{grid-area:side}
+.trat-body{grid-area:body;margin-top:22px}
+.trat h1{font-size:clamp(36px,5vw,62px);line-height:1.02}
+.trat .kicker + h1{margin-top:0}
+.trat h1 + .copy{margin-top:16px}   
+.claim{font-family:var(--serif);font-size:clamp(22px,2.2vw,27px);line-height:1.22;color:var(--ink);margin-top:14px;max-width:30ch;text-wrap:balance}
+.prose{max-width:62ch;color:var(--ink-2)}
+.prose p + p{margin-top:12px}
+.prose + .actions{margin-top:26px}
+.rasgos{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);margin:22px 0 0;padding:14px 0;background:var(--card);border-radius:var(--r-card)}
+.rasgos > div{position:relative;min-width:0;padding:1px 16px}
+.rasgos > div + div::before{content:"";position:absolute;left:0;top:3px;bottom:3px;width:var(--hair);background:var(--sep)}
+.rasgos dt{font-size:12px;font-weight:500;line-height:1.3;color:var(--ink-3)}
+.rasgos dd{margin:4px 0 0;font-size:16px;font-weight:600;line-height:1.25;color:var(--ink)}
+.trat-foto{aspect-ratio:3/4;border-radius:var(--r-card);overflow:hidden;margin-bottom:14px;background:var(--ink)}
 .trat-foto:empty{display:none}
-.trat-foto img,.trat-foto video{width:100%;height:100%;object-fit:cover;display:block;background:#000}
-/* preload="none": estos vídeos pesan megas y nadie los ha pedido todavía. */
-.trat-foto.con-video{background:#000;border-color:var(--rule-2)}
-@media (max-width:900px){.trat-foto{aspect-ratio:4/3;margin-bottom:20px}}
-.trat .lead{max-width:60ch;margin-top:22px;font-size:clamp(17px,1.6vw,19px)}
-/* Las cuatro características. Rejilla de cuatro que se parte en dos al
-   estrecharse: en una sola columna dejarían de leerse como un conjunto. */
-.rasgos{
-  display:grid;grid-template-columns:repeat(4,1fr);gap:1px;margin:30px 0 0;
-  background:var(--rule);border:1px solid var(--rule);border-radius:var(--r-md);overflow:hidden;
+.trat-foto img,.trat-foto video{width:100%;height:100%;object-fit:cover;display:block}
+.ficha-row{position:relative;display:flex;flex-direction:column;gap:3px;padding:13px 16px}
+.ficha-row + .ficha-row::before{content:"";position:absolute;left:16px;right:0;top:0;height:var(--hair);background:var(--sep)}
+.ficha-k{font-size:13px;line-height:1.3;color:var(--ink-3)}
+.ficha-v{font-size:16px;line-height:1.4;color:var(--ink)}
+.ficha-precio .ficha-v{font-size:26px;font-weight:600;line-height:1.15;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.ficha-precio.es-texto .ficha-v{font-size:19px;letter-spacing:-.01em}
+.ficha-cta{padding:2px 16px 16px}
+.ficha-cta .btn{width:100%}
+@media (min-width:901px){.trat-body .actions .btn-solid{display:none}}
+.inc{max-width:820px}
+.inc-b{position:relative;padding:16px}
+.inc-b + .inc-b::before{content:"";position:absolute;left:16px;right:0;top:0;height:var(--hair);background:var(--sep)}
+.inc-b p{margin-top:4px;font-size:16px;line-height:1.55;color:var(--ink-2);max-width:66ch}
+html:has(dialog[open]){overflow:hidden}
+.hoja{
+  position:fixed;inset:0;margin:auto;width:min(92vw,560px);max-width:none;height:fit-content;max-height:min(88vh,88dvh);
+  padding:0;border:0;border-radius:var(--r-xl);background:var(--card);color:var(--ink);box-shadow:var(--shadow-pop);overflow:hidden;
 }
-.rasgos > div{background:var(--paper);padding:12px 13px 13px}
-.rasgos dt{
-  font-family:"IBM Plex Mono",monospace;font-size:9.5px;letter-spacing:.14em;
-  text-transform:uppercase;color:var(--ink-3);
+.hoja[open]{display:flex;flex-direction:column;animation:hojaEntra .3s var(--ease) both}
+.hoja.hoja-caso{width:min(94vw,880px)}
+.hoja::backdrop{background:var(--veil);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:veloEntra .3s ease both}
+.hoja.saliendo{animation:hojaSale .2s ease-in both}
+.hoja.saliendo::backdrop{animation:veloSale .2s ease both}
+@keyframes hojaEntra{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes hojaSale{to{opacity:0;transform:translateY(10px) scale(.985)}}
+@keyframes veloEntra{from{opacity:0}to{opacity:1}}
+@keyframes veloSale{to{opacity:0}}
+.hoja-h{display:flex;align-items:center;gap:12px;min-height:56px;padding:10px 12px 6px 20px;flex:none}
+.hoja-t{flex:1 1 auto;min-width:0}
+.hoja-t b{display:block;font-size:17px;font-weight:600;line-height:1.25;letter-spacing:-.01em}
+.hoja-t span{display:block;font-size:13px;line-height:1.3;color:var(--ink-3);margin-top:1px}
+.hoja-x{
+  width:32px;height:32px;flex:none;padding:0;border:0;border-radius:50%;cursor:pointer;
+  display:grid;place-items:center;background:var(--fill);color:var(--ink-3);transition:background .2s ease;
 }
-.rasgos dd{
-  margin:5px 0 0;font-family:"Instrument Serif",Georgia,serif;
-  font-size:17px;line-height:1.25;color:var(--ink);
+.hoja-x::before{content:"";width:11px;height:11px;background:currentColor;-webkit-mask:var(--cruz) center/contain no-repeat;mask:var(--cruz) center/contain no-repeat}
+.hoja-x:active{background:var(--fill-2)}
+.hoja-c{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:6px 20px 22px}
+.hoja .quote-body{display:block;-webkit-line-clamp:unset;line-clamp:unset;font-size:17px;line-height:1.55}
+.zoom-fotos{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.zoom figure{position:relative;border-radius:var(--r-md);overflow:hidden;background:var(--fill)}
+.zoom img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;display:block}
+.zoom figcaption{left:10px;bottom:10px;font-size:12px;padding:6px 10px}
+.seg{display:none;grid-template-columns:1fr 1fr;gap:2px;margin-top:12px;padding:2px;border-radius:11px;background:var(--fill)}
+.seg button{min-height:36px;padding:0 10px;border:0;border-radius:9px;background:none;cursor:pointer;font-size:14px;font-weight:500;color:var(--ink)}
+.seg button[aria-pressed="true"]{background:var(--card);font-weight:600;box-shadow:0 1px 3px rgba(12,20,19,.14),0 0 0 .5px rgba(12,20,19,.05)}
+@media (prefers-reduced-motion:reduce){
+  .hoja[open],.hoja::backdrop{animation:none}
 }
-@media (max-width:620px){.rasgos{grid-template-columns:repeat(2,1fr)}}
-/* La cuadrícula es una tabla de datos y los botones son la decisión: pegados
-   se leen como una quinta celda. Separados, cada cosa se lee por lo que es. */
-.rasgos + .actions{margin-top:clamp(28px,3.4vw,44px)}
-/* El titular que algunos tratamientos traen delante del texto. */
-.trat .claim{font-family:"Instrument Serif",Georgia,serif;font-size:clamp(21px,2.2vw,27px);
-  line-height:1.25;color:var(--ink);margin:20px 0 0;max-width:30ch}
-.trat .claim + .lead{margin-top:16px}
-.trat .lead p{margin:0 0 15px}
-.trat .lead p:last-child{margin-bottom:0}
-.ficha{border-top:1px solid var(--rule-2)}
-.ficha-row{display:flex;flex-direction:column;gap:4px;padding:13px 0;border-bottom:1px solid var(--rule)}
-.ficha-k{font-family:"IBM Plex Mono",monospace;font-size:9.5px;letter-spacing:.14em;
-  text-transform:uppercase;color:var(--ink-3)}
-.ficha-v{font-size:15.5px;color:var(--ink-2);line-height:1.45}
-.ficha-precio .ficha-v{font-family:"Instrument Serif",serif;font-size:26px;color:var(--ink);line-height:1.1}
-.inc{border-top:1px solid var(--rule-2);margin-top:30px}
-.inc-b{padding:20px 0;border-bottom:1px solid var(--rule)}
-.inc-b h3{font-size:20px;margin:0 0 7px}
-.inc-b p{margin:0;color:var(--ink-2);font-size:15.5px;line-height:1.6;max-width:62ch}
+@media (max-width:900px){
+  .hbar{padding:8px 10px 0}
+  .island{min-height:52px;padding:5px 5px 5px 16px;gap:6px}
+  .island .nav a{display:none}
+  .island .nav .drop{min-height:40px;padding:0 12px 0 14px;background:var(--fill)}
+  .island .nav .drop.here,.island .nav .drop[aria-expanded="true"]{background:var(--fill-2)}
+  .cta-top{min-height:40px;padding:0 16px}
+  .dock{display:block;position:fixed;z-index:60;left:0;right:0;bottom:0;padding:0 12px calc(10px + env(safe-area-inset-bottom));pointer-events:none}
+  .tabs{pointer-events:auto;display:flex;gap:2px;max-width:440px;margin:0 auto;padding:5px;border-radius:var(--r-pill);box-shadow:var(--shadow-bar-on)}
+  .tabs a{
+    flex:1 1 auto;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+    min-height:50px;padding:6px 8px 5px;border-radius:var(--r-pill);text-decoration:none;color:var(--ink-2);
+    font-size:10.5px;font-weight:500;line-height:1.15;white-space:nowrap;
+    transition:background .25s var(--ease),color .2s ease;
+  }
+  .tabs .ico{width:23px;height:23px}
+  .tabs a.here{background:var(--fill);color:var(--tint)}
+  .tabs a:active{background:var(--fill-2)}
+  body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+  .faq-wrap{grid-template-columns:minmax(0,1fr);gap:0}
+  .faq-wrap .sec-h{margin-bottom:clamp(18px,2.2vw,26px)}
+  .cta{grid-template-columns:minmax(0,1fr);border-radius:var(--r-xl)}
+}
+@media (max-width:1000px){
+  .trat-in{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "side" "body";grid-template-rows:none}
+  .trat-side{margin-top:14px}
+  .trat-foto{aspect-ratio:4/3}
+}
+@media (max-width:900px){
+  .ficha-cta{display:none}
+}
+@media (max-width:700px){
+  h1{font-size:clamp(38px,10.6vw,52px);line-height:1.02}
+  h2{font-size:clamp(28px,7.6vw,36px)}
+  .hero{padding-top:24px}
+  .hero-in{grid-template-columns:minmax(0,1fr);gap:24px}
+  .hero-img{max-width:none;aspect-ratio:4/3;border-radius:var(--r-card)}
+  .hero h1{margin-top:12px}
+  .hero .lead{margin-top:16px}
+  .hero .actions{margin-top:24px;flex-wrap:nowrap}
+  .hero .actions .btn{flex:1 1 0;min-width:0;padding:0 10px;font-size:15px}
+  .tlist a{min-height:52px;padding:10px 15px 10px 16px;font-size:16px}
+  .mega .tlist a{min-height:44px;padding:7px 12px;font-size:16px}
+  .tprice{font-size:15px}
+  .eyebrow{font-size:13px}
+  .filters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 calc(-1*var(--gut)) 14px;padding:0 var(--gut);scroll-padding-left:var(--gut)}
+  .filters::-webkit-scrollbar{display:none}
+  .chip{flex:none;min-height:38px}
+  .cases{
+    display:flex;gap:10px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;
+    -webkit-overflow-scrolling:touch;scrollbar-width:none;
+    margin:0 calc(-1*var(--gut));padding:0 var(--gut);scroll-padding-left:var(--gut);
+  }
+  .cases::-webkit-scrollbar{display:none}
+  .case{flex:0 0 86%;scroll-snap-align:start}
+  .cases[data-n="1"] .case{flex-basis:100%}   
+  .about{grid-template-columns:minmax(0,1fr);grid-template-areas:"h" "foto" "txt" "pr";grid-template-rows:none}
+  .portrait{aspect-ratio:1/1;border-radius:var(--r-card);margin-bottom:20px}
+  .pull{max-width:none}
+  .cta .actions .btn{flex:1 1 100%}
+  .quote-body{font-size:15px;-webkit-line-clamp:10;line-clamp:10}
+  .faq summary{min-height:56px;font-size:17px}
+  .rasgos{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr));row-gap:12px;padding:14px 0}
+  .rasgos > div + div::before{display:none}
+  .rasgos > div:nth-child(even)::before{display:block}
+  .trat .actions .btn{flex:1 1 auto}
+  .hoja,.hoja.hoja-caso{inset:auto 0 0 0;margin:0;width:100%;max-height:min(90vh,90dvh);border-radius:var(--r-xl) var(--r-xl) 0 0}
+  .hoja[open]{animation-name:hojaSube;animation-duration:.36s}
+  .hoja.saliendo{animation-name:hojaBaja}
+  .hoja-c{padding:6px 16px calc(20px + env(safe-area-inset-bottom))}
+  .hoja-h{padding-left:16px}
+  .zoom-fotos{grid-template-columns:minmax(0,1fr)}
+  .zoom figure{grid-area:1 / 1;opacity:0;transition:opacity .22s ease}
+  .zoom figure.on{opacity:1}
+  .zoom figcaption{display:none}
+  .zoom img{max-height:calc(min(90vh,90dvh) - 170px)}
+  .seg{display:grid}
+}
+@keyframes hojaSube{from{transform:translateY(100%)}to{transform:none}}
+@keyframes hojaBaja{to{transform:translateY(100%)}}
+@media (max-width:380px){
+  .island{padding-left:13px;gap:5px}
+  .mark-w{font-size:21px}
+  .island .nav .drop{padding:0 10px 0 12px}
+  .cta-top{padding:0 14px}
+  .cta-top .cta-larga{display:none}
+  .cta-top .cta-corta{display:inline}
+  .tabs a{padding:6px 5px 5px}
+}
+@media (max-width:340px){
+  .hero .actions{flex-wrap:wrap}
+  .hero .actions .btn{flex:1 1 100%}
+}

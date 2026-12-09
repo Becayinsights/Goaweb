@@ -3,11 +3,18 @@
 
     python3 build.py
 
-- design/goa-home.html es la fuente de la home (y del sistema visual).
-- content/tratamientos.json alimenta el índice, los precios y las 15 landings.
-- Las landings son una sola plantilla, tratamiento.html, que resuelve el
+- design/goa-home.html es la fuente de la home y de TODO el sistema visual:
+  su <style> se publica como /goa.css y su <script> como /goa.js, y los dos
+  se cargan en todas las páginas. Lo que se cambie ahí, cambia en todas.
+- content/tratamientos.json alimenta el índice, los precios y las fichas.
+- content/casos.json y content/testimonios.json, los antes y después y las
+  reseñas.
+- Las fichas son una sola plantilla, tratamiento.html, que resuelve el
   tratamiento por la ruta. vercel.json reescribe /tratamientos/<slug> hacia
   ella, así que las URLs son las definitivas desde ya.
+
+Vercel no ejecuta este script: publica site/ tal cual. Después de tocar algo
+hay que volver a generar y subir site/ con el resto.
 """
 import json, html, os, pathlib, re
 
@@ -15,87 +22,37 @@ RAIZ = pathlib.Path(__file__).parent
 SITE = RAIZ / "site"
 E = html.escape
 
-# Lo que se ve al compartir el enlace. Sigue con noindex hasta que sea la web
-# definitiva, pero el texto ya es el del doctor, no el de una maqueta.
 # A dónde lleva "Reservar cita". Vive en el proyecto de la clínica, que es donde
 # está la agenda; se pasa por entorno para poder apuntar a la URL definitiva sin
 # tocar el código:  RESERVAS=https://citas.dominio.es/reservar python3 build.py
 RESERVAS = os.environ.get("RESERVAS", "https://goa-citas-becay.vercel.app/reservar")
 
+# Lo que se ve al compartir el enlace. Sigue con noindex hasta que sea la web
+# definitiva, pero el texto ya es el del doctor, no el de una maqueta.
 DESC = ("Dr. Manuel Bengoa. Medicina estetica, medicina capilar y cirugia capilar "
         "con enfoque medico y resultados naturales.")
+# Lo que se lee sobre el retrato de «Sobre mí». El nombre es el de DESC y el
+# cargo, el que el doctor se da en su propio texto.
+DOCTOR = ("Dr. Manuel Bengoa", "Médico estético y cirujano capilar")
+# Fondo de la página (--bg de la maqueta): la barra del navegador en móvil.
+COLOR_FONDO = "#F3F1EC"
+# El icono de la pestaña: la A sobre un cuadrado de tinta, que se ve igual en
+# una barra clara que en una oscura. (El anterior era la A en hueso sobre
+# transparente y en una pestaña clara no se veía.)
 ICON = ('<link rel="icon" href="data:image/svg+xml,<svg xmlns=%27http://www.w3.org/2000/svg%27 '
-        'viewBox=%270 0 100 100%27><circle cx=%2750%27 cy=%2750%27 r=%2742%27 fill=%27none%27 '
-        'stroke=%27%23ECE8DE%27 stroke-width=%276%27/><path fill=%27%23ECE8DE%27 '
-        'd=%27M48 18 L52 18 L28 80 L22 80 Z%27/><path fill=%27%23ECE8DE%27 '
-        'd=%27M46 18 L54 18 L78 80 L66 80 Z%27/></svg>">')
+        'viewBox=%270 0 100 100%27><rect width=%27100%27 height=%27100%27 rx=%2723%27 fill=%27%230C1413%27/>'
+        '<g transform=%27translate(50 50) scale(.6) translate(-50 -49)%27 fill=%27%23F3F1EC%27>'
+        '<path d=%27M48 18 L52 18 L28 80 L22 80 Z%27/><path d=%27M46 18 L54 18 L78 80 L66 80 Z%27/>'
+        '</g></svg>">')
+# Solo dos familias: la serif de los titulares y, para quien no tiene San
+# Francisco (Android, Windows), Inter. En un iPhone o un Mac la sans es la del
+# sistema y esta segunda ni se descarga.
 FUENTES = ('<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
            '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?'
-           'family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600&'
-           'family=IBM+Plex+Mono:wght@400;500&display=swap">')
-
-EXTRA_CSS = """
-/* Reglas que antes ponía el envoltorio del visor de artifacts y ahora son nuestras */
-img{max-width:100%}
-[hidden]{display:none!important}   /* sin esto, .case{display:flex} gana al hidden */
-
-/* ═══════════ FICHA DE TRATAMIENTO ═══════════ */
-.crumbs{display:flex;gap:10px;align-items:center;font-family:"IBM Plex Mono",monospace;
-  font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}
-.crumbs a{text-decoration:none}
-.crumbs a:hover{color:var(--ink)}
-.trat{padding-top:clamp(40px,6vw,80px);padding-bottom:clamp(40px,6vw,72px)}
-.trat-in{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:clamp(28px,5vw,64px);align-items:start}
-@media (max-width:900px){.trat-in{grid-template-columns:1fr;gap:30px}}
-.trat h1{font-size:clamp(34px,5.2vw,62px);margin:18px 0 0}
-/* Hueco de la foto del tratamiento: encabeza la columna de datos */
-.trat-foto{
-  aspect-ratio:3/4;border:1px solid var(--rule);margin-bottom:24px;border-radius:var(--r-lg);overflow:hidden;
-  background:repeating-linear-gradient(-45deg,var(--hatch) 0 1px,transparent 1px 9px);
-}
-/* Sin foto ni vídeo no se enseña el hueco rayado: parece una página a medias. */
-.trat-foto:empty{display:none}
-.trat-foto img,.trat-foto video{width:100%;height:100%;object-fit:cover;display:block;background:#000}
-/* preload="none": estos vídeos pesan megas y nadie los ha pedido todavía. */
-.trat-foto.con-video{background:#000;border-color:var(--rule-2)}
-@media (max-width:900px){.trat-foto{aspect-ratio:4/3;margin-bottom:20px}}
-.trat .lead{max-width:60ch;margin-top:22px;font-size:clamp(17px,1.6vw,19px)}
-/* Las cuatro características. Rejilla de cuatro que se parte en dos al
-   estrecharse: en una sola columna dejarían de leerse como un conjunto. */
-.rasgos{
-  display:grid;grid-template-columns:repeat(4,1fr);gap:1px;margin:30px 0 0;
-  background:var(--rule);border:1px solid var(--rule);border-radius:var(--r-md);overflow:hidden;
-}
-.rasgos > div{background:var(--paper);padding:12px 13px 13px}
-.rasgos dt{
-  font-family:"IBM Plex Mono",monospace;font-size:9.5px;letter-spacing:.14em;
-  text-transform:uppercase;color:var(--ink-3);
-}
-.rasgos dd{
-  margin:5px 0 0;font-family:"Instrument Serif",Georgia,serif;
-  font-size:17px;line-height:1.25;color:var(--ink);
-}
-@media (max-width:620px){.rasgos{grid-template-columns:repeat(2,1fr)}}
-/* La cuadrícula es una tabla de datos y los botones son la decisión: pegados
-   se leen como una quinta celda. Separados, cada cosa se lee por lo que es. */
-.rasgos + .actions{margin-top:clamp(28px,3.4vw,44px)}
-/* El titular que algunos tratamientos traen delante del texto. */
-.trat .claim{font-family:"Instrument Serif",Georgia,serif;font-size:clamp(21px,2.2vw,27px);
-  line-height:1.25;color:var(--ink);margin:20px 0 0;max-width:30ch}
-.trat .claim + .lead{margin-top:16px}
-.trat .lead p{margin:0 0 15px}
-.trat .lead p:last-child{margin-bottom:0}
-.ficha{border-top:1px solid var(--rule-2)}
-.ficha-row{display:flex;flex-direction:column;gap:4px;padding:13px 0;border-bottom:1px solid var(--rule)}
-.ficha-k{font-family:"IBM Plex Mono",monospace;font-size:9.5px;letter-spacing:.14em;
-  text-transform:uppercase;color:var(--ink-3)}
-.ficha-v{font-size:15.5px;color:var(--ink-2);line-height:1.45}
-.ficha-precio .ficha-v{font-family:"Instrument Serif",serif;font-size:26px;color:var(--ink);line-height:1.1}
-.inc{border-top:1px solid var(--rule-2);margin-top:30px}
-.inc-b{padding:20px 0;border-bottom:1px solid var(--rule)}
-.inc-b h3{font-size:20px;margin:0 0 7px}
-.inc-b p{margin:0;color:var(--ink-2);font-size:15.5px;line-height:1.6;max-width:62ch}
-"""
+           'family=Instrument+Serif:ital@0;1&family=Inter:wght@400..700&display=swap">')
+# Lo que main() añade a la cabecera de todas las páginas (el icono de iOS, si
+# se ha podido generar).
+EXTRA_CABEZA = ""
 
 
 def fondo():
@@ -127,16 +84,17 @@ def fondo():
 
 
 def retrato():
-    """El retrato del doctor para «Sobre mí».
+    """El retrato del doctor para «Sobre mí». Devuelve si hay retrato.
 
     Basta con dejar en assets/ una imagen que se llame retrato.* y aparece sola;
-    mientras no esté, el hueco se queda como está. Se guarda a 900 px de ancho
-    en vertical: más resolución no se ve en pantalla y sí se paga al cargar.
+    si no está, la sección se queda sin columna de foto. Se guarda a 900 px de
+    ancho en vertical 3:4: más resolución no se ve en pantalla y sí se paga al
+    cargar.
     """
     fotos = [f for f in (RAIZ / "assets").glob("retrato.*")
              if f.suffix.lower() in (".jpg", ".jpeg", ".png", ".webp")]
     if not fotos:
-        return ""
+        return False
     foto, destino = fotos[0], SITE / "retrato.jpg"
     try:
         from PIL import Image
@@ -154,7 +112,25 @@ def retrato():
         print(f"{'retrato':20} {foto.name} -> {destino.stat().st_size:>7,} bytes")
     except ImportError:
         destino.write_bytes(foto.read_bytes())
-    return '\n.portrait{background:url("/retrato.jpg") center/cover no-repeat;border-color:var(--rule-2)}\n'
+    return True
+
+
+def icono_ios():
+    """El icono que usa iOS al añadir la web a la pantalla de inicio: la A de
+    la marca sobre tinta, a 180 px. iOS le pone él mismo las esquinas."""
+    try:
+        from PIL import Image, ImageDraw
+    except ImportError:
+        return ""
+    lado = 180 * 4                     # se dibuja a 4x y se reduce: bordes limpios
+    im = Image.new("RGB", (lado, lado), "#0C1413")
+    lapiz = ImageDraw.Draw(im)
+    k = 0.58 * lado / 100              # la A ocupa el 58 % del icono
+    punto = lambda x, y: (lado / 2 + (x - 50) * k, lado / 2 + (y - 49) * k)
+    for asta in ([(48, 18), (52, 18), (28, 80), (22, 80)], [(46, 18), (54, 18), (78, 80), (66, 80)]):
+        lapiz.polygon([punto(x, y) for x, y in asta], fill=COLOR_FONDO)
+    im.resize((180, 180), Image.LANCZOS).save(SITE / "apple-touch-icon.png", optimize=True)
+    return '<link rel="apple-touch-icon" href="/apple-touch-icon.png">\n'
 
 
 def cargar():
@@ -164,14 +140,28 @@ def cargar():
 
 
 def partir_home():
-    """Devuelve (css, cuerpo) de la maqueta de diseño."""
+    """Devuelve (css, cuerpo, js) de la maqueta de diseño.
+
+    El <script> de la maqueta sale del cuerpo: se publica aparte, como /goa.js,
+    y lo cargan todas las páginas desde la cabecera."""
     src = (RAIZ / "design" / "goa-home.html").read_text(encoding="utf-8")
     css = src[src.index("<style>") + len("<style>"): src.index("</style>")]
     cuerpo = src[src.index("</style>") + len("</style>"):]
-    return css, cuerpo
+    ini, fin = cuerpo.rindex("<script>"), cuerpo.rindex("</script>")
+    js = cuerpo[ini + len("<script>"):fin].strip() + "\n"
+    cuerpo = cuerpo[:ini] + cuerpo[fin + len("</script>"):]
+    return css, cuerpo, js
 
 
-def cabeza(titulo, descripcion, canonica=None):
+def limpiar_css(css):
+    """Quita los comentarios de la hoja publicada. En la maqueta explican el
+    porqué de cada bloque y son la mitad del fichero; al visitante no le sirven
+    y la hoja bloquea el primer pintado de todas las páginas."""
+    css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
+    return re.sub(r"\n\s*\n+", "\n", css).strip() + "\n"
+
+
+def cabeza(titulo, descripcion):
     return f"""<!doctype html>
 <html lang="es">
 <head>
@@ -179,62 +169,59 @@ def cabeza(titulo, descripcion, canonica=None):
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="{E(descripcion)}">
-<meta name="theme-color" content="#F8F6F0">
+<meta name="theme-color" content="{COLOR_FONDO}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="GOA Medical Aesthetics">
 <meta property="og:title" content="{E(titulo)}">
 <meta property="og:description" content="{E(descripcion)}">
 <meta name="twitter:card" content="summary">
 {ICON}
-<title>{E(titulo)}</title>
+{EXTRA_CABEZA}<title>{E(titulo)}</title>
 {FUENTES}
 <link rel="stylesheet" href="/goa.css">
+<script src="/goa.js" defer></script>
 </head>
 <body>"""
 
 
-# Las secciones van en el orden en que aparecen al bajar. Tratamientos no es un
-# salto a una sección sino un desplegable, y por eso es lo único que en móvil se
-# queda arriba, en la isla: la barra de abajo es para saltar de sección.
-SECCIONES = """      <a href="/#resultados">Antes y después</a>
-      <a href="/#testimonios">Reseñas</a>
-      <a href="/#sobre-mi">Sobre mí</a>
-      <a href="/#faq">FAQ</a>"""
-DROP = ('      <button class="drop" type="button" aria-expanded="false" aria-controls="mega">'
-        'Tratamientos <span class="caret" aria-hidden="true">›</span></button>')
-# En la isla el desplegable va el primero: tratamientos es la primera sección
-# de la página y lo que más se busca.
-LINKS = "\n".join([DROP] + SECCIONES.split("\n"))
+# Las secciones, en el orden en que aparecen al bajar: (ancla, icono, nombre).
+# Tratamientos no está en la lista: no es un salto a una sección sino un
+# desplegable, y por eso es lo único que en móvil se queda arriba, en la isla.
+# La misma lista está escrita en la maqueta (isla y barra de pestañas de la
+# home); si cambia aquí, cambia allí.
+PESTANAS = [("resultados", "i-ba", "Antes y después"), ("testimonios", "i-rev", "Reseñas"),
+            ("sobre-mi", "i-doc", "Sobre mí"), ("faq", "i-faq", "FAQ")]
 
 
-def isla(volver=False):
-    marca = ('<span class="mark-w"><span class="mark-go">GO</span><span class="mark-fill">'
-             '<svg class="mark-a" aria-hidden="true"><use href="#goa-a"/></svg>'
-             '</span></span>')
+def isla():
+    """La cabecera de las páginas que no son la home (la de la home está en la
+    maqueta, con anclas en vez de rutas)."""
+    enlaces = "\n".join(f'      <a href="/#{ancla}">{nombre}</a>' for ancla, _, nombre in PESTANAS)
     return f"""<div class="hbar">
   <header class="island intro" id="island">
     <a class="mark" href="/" aria-label="GOA Medical Aesthetics — inicio">
-      {marca}
+      <span class="mark-w"><span class="mark-go">GO</span><span class="mark-fill"><svg class="mark-a" aria-hidden="true"><use href="#goa-a"/></svg></span></span>
       <span class="mark-sub">Medical Aesthetics<br>Dr. Bengoa</span>
     </a>
     <nav class="nav" id="nav" aria-label="Secciones de la página">
-{LINKS}
+      <button class="drop" type="button" aria-expanded="false" aria-controls="mega">Tratamientos</button>
+{enlaces}
     </nav>
-    <div class="hact">
-      <a class="btn btn-solid btn-sm cta-top" href="/#contacto"><span class="cta-larga">Pedir valoración</span><span class="cta-corta">Valoración</span></a>
-    </div>
+    <a class="btn btn-solid btn-sm cta-top" href="/#contacto"><span class="cta-larga">Pedir valoración</span><span class="cta-corta">Valoración</span></a>
   </header>
 </div>"""
 
 
 def dock():
-    """La navegación de móvil vive abajo, flotante, fuera de la cabecera."""
-    return f"""<div class="dock" id="dock">
-  <nav class="nav" id="navd" aria-label="Secciones de la página">
-{SECCIONES}
-  </nav>
-  <button class="navx navx-r" id="navx-r" type="button" aria-label="Más secciones">›</button>
-</div>"""
+    """La barra de pestañas de móvil: las mismas secciones, con su icono."""
+    pestanas = "\n".join(
+        f'    <a href="/#{ancla}"><svg class="ico" aria-hidden="true"><use href="#{icono}"/></svg>'
+        f'<span>{nombre}</span></a>' for ancla, icono, nombre in PESTANAS)
+    return f"""<nav class="dock" id="dock" aria-label="Secciones de la página">
+  <div class="tabs" id="navd">
+{pestanas}
+  </div>
+</nav>"""
 
 
 def mega(d):
@@ -243,155 +230,95 @@ def mega(d):
   <div class="mega-in">
     <div class="index">
 {indice(d)}
-      </div>
-    <a class="link mega-todos" href="/#tratamientos">Ver todos los tratamientos y precios <span class="arw" aria-hidden="true">→</span></a>
+    </div>
+    <a class="mega-todos" href="/#tratamientos">Ver todos los tratamientos y precios</a>
   </div>
 </div>"""
 
 
-def menu_js():
-    """El comportamiento del header, común a todas las páginas que no son la
-    home: tema, isla, tira de secciones, desplegable y marca en reposo."""
-    return """
-  var island=document.getElementById("island"), navd=document.getElementById("navd");
-  addEventListener("scroll",function(){ island.classList.toggle("on", scrollY>12); },{passive:true});
-  var xr=document.getElementById("navx-r");
-  function edges(){ var m=navd.scrollWidth-navd.clientWidth; xr.classList.toggle("on", m>4 && navd.scrollLeft<m-4); }
-  navd.addEventListener("scroll",edges,{passive:true});
-  addEventListener("resize",edges); edges();
-  xr.addEventListener("click",function(){ navd.scrollBy({left:150,behavior:"smooth"}); });
-
-  var mega=document.getElementById("mega");
-  var drops=Array.prototype.slice.call(document.querySelectorAll(".drop"));
-  function colocar(){
-    var r=island.getBoundingClientRect();
-    mega.style.top=(r.bottom + 8) + "px";
-    mega.style.maxHeight=(innerHeight - r.bottom - 24) + "px";
-    if(innerWidth > 980){ mega.style.left=r.left + "px"; mega.style.width=r.width + "px"; }
-    else { mega.style.left=mega.style.width=""; }
-  }
-  function abrir(v){
-    if(v) colocar();
-    mega.hidden=!v;
-    drops.forEach(function(b){ b.setAttribute("aria-expanded", String(v)); });
-  }
-  var conRaton = matchMedia("(hover:hover) and (pointer:fine)").matches;
-  var cierre;
-  function entrar(){ clearTimeout(cierre); abrir(true); }
-  function salir(){ clearTimeout(cierre); cierre=setTimeout(function(){ abrir(false); }, 180); }
-  /* Con ratón y ancho de escritorio se abre al pasar por encima y el clic lleva
-     a la sección; en móvil, donde el botón vive en la isla junto a la llamada,
-     el toque abre y cierra. Mirando solo el puntero, en un equipo con ratón y
-     ventana estrecha el botón navegaba y el panel no llegaba a abrirse. */
-  drops.forEach(function(b){
-    b.addEventListener("click",function(e){
-      e.stopPropagation();
-      if(conRaton && innerWidth > 980){ abrir(false); location.href = "/#tratamientos"; }
-      else { abrir(mega.hidden); }
-    });
-    if(conRaton){
-      b.addEventListener("mouseenter", function(){ if(innerWidth > 980) entrar(); });
-      b.addEventListener("mouseleave", function(){ if(innerWidth > 980) salir(); });
-      b.addEventListener("focus", function(){ if(innerWidth > 980) entrar(); });
-    }
-  });
-  if(conRaton){
-    mega.addEventListener("mouseenter", function(){ if(innerWidth > 980) entrar(); });
-    mega.addEventListener("mouseleave", function(){ if(innerWidth > 980) salir(); });
-  }
-  document.addEventListener("click",function(e){ if(!mega.hidden && !mega.contains(e.target)) abrir(false); });
-  mega.addEventListener("click",function(e){ if(e.target.closest("a")) abrir(false); });
-  addEventListener("keydown",function(e){ if(e.key==="Escape" && !mega.hidden) abrir(false); });
-  addEventListener("resize",function(){ if(!mega.hidden) colocar(); });
-  addEventListener("scroll",function(){ if(!mega.hidden) colocar(); },{passive:true});
-
-  /* Dos estados y no un bucle: con la página quieta la marca se pliega en el
-     isologo y ahí se queda; al volver a moverse, se abre en GOA. */
-  var reduce=matchMedia("(prefers-reduced-motion: reduce)"), ultimo=Date.now();
-  ["scroll","wheel","pointerdown","keydown","touchstart"].forEach(function(ev){
-    addEventListener(ev,function(){ ultimo=Date.now(); island.classList.remove("reposo"); },{passive:true});
-  });
-  island.addEventListener("animationend",function(e){
-    if(e.animationName==="goIn") island.classList.remove("intro");
-  });
-  setInterval(function(){
-    if(reduce.matches || document.hidden || Date.now()-ultimo < 2500) return;
-    if(island.classList.contains("intro")) return;
-    island.classList.add("reposo");
-  }, 250);
-"""
+def trozo(cuerpo, ini, fin):
+    """Una pieza de la maqueta, de `ini` a `fin` inclusive, para repetirla tal
+    cual en las demás páginas. Falla si la maqueta ya no la tiene."""
+    a = cuerpo.index(ini)
+    return cuerpo[a: cuerpo.index(fin, a) + len(fin)]
 
 
 def sprite(cuerpo):
-    ini = cuerpo.index('<svg aria-hidden="true" style="position:absolute')
-    fin = cuerpo.index("</svg>", cuerpo.index("goa-iso")) + len("</svg>")
-    return cuerpo[ini:fin]
+    """Los símbolos SVG (marca e iconos)."""
+    return trozo(cuerpo, '<svg aria-hidden="true" style="position:absolute', "</svg>")
 
 
-def pie():
-    return """<footer class="shell foot">
+def hoja(cuerpo):
+    """La hoja para ampliar un caso o leer una reseña entera."""
+    return trozo(cuerpo, '<dialog class="hoja"', "</dialog>")
+
+
+def pie(raiz="/"):
+    """El pie de todas las páginas. En la home `raiz` va vacía, para que
+    «Tratamientos» sea un ancla y no una recarga."""
+    return f"""<footer class="shell foot">
   <div class="foot-in">
     <div>
       <span class="mark" style="pointer-events:none">
-        <span class="mark-w" style="font-size:22px">GO<svg class="mark-a" aria-hidden="true"><use href="#goa-a"/></svg></span>
+        <span class="mark-w">GO<svg class="mark-a" aria-hidden="true"><use href="#goa-a"/></svg></span>
       </span>
-      <p class="micro" style="margin-top:12px;max-width:44ch">Medicina estética · Medicina capilar · Cirugía capilar<br>by Dr. Bengoa</p>
+      <p class="foot-sub">Medicina estética · Medicina capilar · Cirugía capilar<br>by Dr. Bengoa</p>
     </div>
-    <div class="foot-links">
-      <a href="/#tratamientos">Tratamientos</a>
+    <nav class="foot-links" aria-label="Enlaces legales">
+      <a href="{raiz}#tratamientos">Tratamientos</a>
       <a href="/aviso-legal">Aviso legal</a>
       <a href="/privacidad">Política de privacidad</a>
       <a href="/cookies">Política de cookies</a>
       <a href="/consentimientos">Consentimientos informados</a>
-    </div>
+    </nav>
   </div>
 </footer>"""
 
 
 def indice(d):
-    """El índice de tratamientos con su precio: una sola lista para las dos cosas."""
+    """El índice de tratamientos con su precio: una sola lista para la sección
+    y para el desplegable. Cada área es un título y una tarjeta de filas."""
     cols = []
     for a in d["areas"]:
         filas = "\n".join(
-            f'            <li><a href="/tratamientos/{t["slug"]}">{E(t["nombre"])} '
-            f'<span class="tprice">{E(t["precio_corto"])}</span>'
-            f'<span class="arw" aria-hidden="true">→</span></a></li>'
+            f'              <li><a href="/tratamientos/{t["slug"]}"><span class="t-n">{E(t["nombre"])}</span>'
+            f'<span class="tprice">{E(t["precio_corto"])}</span></a></li>'
             for t in a["tratamientos"])
-        cols.append(f'''        <div>
-          <h4>{E(a["nombre"])}</h4>
-          <ul class="tlist">
+        cols.append(f'''        <div class="tgroup">
+          <h3 class="g-title">{E(a["nombre"])}</h3>
+          <div class="group">
+            <ul class="tlist">
 {filas}
-          </ul>
+            </ul>
+          </div>
         </div>''')
     return "\n".join(cols)
 
 
 def perfiles():
-    """Cada reseña se presenta como un perfil: retrato, nombre y tratamiento.
+    """Cada reseña es una tarjeta: quién la firma, de qué tratamiento y el texto.
 
-    Nombre y foto salen del JSON y hoy están vacíos: son mensajes reales de
-    pacientes y no se inventa quién los firma. Sin ellos, el círculo enseña la
-    marca y el nombre queda en «Paciente».
+    Nombre, tratamiento y foto salen del JSON. Son mensajes reales de pacientes
+    y no se inventa quién los firma: sin nombre queda en «Paciente» y, sin
+    foto, el círculo lleva la inicial (o la marca, si tampoco hay nombre).
     """
     fichas = []
-    for i, t in enumerate(json.loads(
-            (RAIZ / "content" / "testimonios.json").read_text(encoding="utf-8"))):
-        oculto = ""          # todas a la vista: ahora se deslizan de lado
-        nombre = t.get("nombre") or "Paciente"
-        foto = (f'<img src="{E(t["foto"])}" alt="{E(nombre)}" width="38" height="38">'
-                if t.get("foto") else
-                '<svg aria-hidden="true"><use href="#goa-a"/></svg>')
-        sub = (f'\n            <div class="perfil-t">{E(t["tratamiento"])}</div>'
-               if t.get("tratamiento") else "")
-        fichas.append(f'''        <figure class="quote"{oculto}>
-          <div class="quote-perfil">
-            <span class="avatar">{foto}</span>
-            <span>
-            <div class="perfil-n">{E(nombre)}</div>{sub}
-            </span>
-          </div>
-          <blockquote class="quote-body">{E(t["texto"])}</blockquote>
-        </figure>''')
+    for t in json.loads((RAIZ / "content" / "testimonios.json").read_text(encoding="utf-8")):
+        nombre = (t.get("nombre") or "").strip()
+        if t.get("foto"):
+            circulo = f'<img src="{E(t["foto"])}" alt="" width="40" height="40">'
+        elif nombre:
+            circulo = E(nombre[:1].upper())
+        else:
+            circulo = '<svg aria-hidden="true"><use href="#goa-a"/></svg>'
+        sub = f'<span class="perfil-t">{E(t["tratamiento"])}</span>' if t.get("tratamiento") else ""
+        fichas.append(f'''    <figure class="quote">
+      <figcaption class="quote-perfil">
+        <span class="avatar" aria-hidden="true">{circulo}</span>
+        <span class="perfil"><span class="perfil-n">{E(nombre or "Paciente")}</span>{sub}</span>
+      </figcaption>
+      <blockquote class="quote-body">{E(t["texto"])}</blockquote>
+    </figure>''')
     return "\n".join(fichas)
 
 
@@ -410,20 +337,34 @@ def casos():
     return fuera
 
 
-def figura(c, visible=True):
-    """Una ficha de antes y después. La imagen va con loading=lazy porque estas
-    fotos están abajo del todo y no deben retrasar lo que se ve al entrar."""
-    cats = " ".join(c.get("cats", []))
+# El nombre que se lee en el filtro y en la cabecera de la foto ampliada.
+NOMBRES_CAT = {"capilar": "Protocolo de regeneración capilar", "labios": "Labios",
+               "ojeras": "Ojeras", "rino": "Rinomodelación", "armonizacion": "Armonización facial",
+               "mandibula": "Marcación mandibular", "menton": "Mentón", "pomulo": "Pómulo",
+               "antiarrugas": "Anti arrugas", "bruxismo": "Bruxismo"}
+
+
+def figura(c):
+    """Una pareja de antes y después. Es un botón: al tocarla se abre grande
+    (lo hace goa.js). Las imágenes van con loading=lazy porque están lejos del
+    principio y no deben retrasar lo que se ve al entrar.
+
+    Si se cambia este marcado, hay que cambiar también el que la ficha de
+    tratamiento monta en JS (FICHA_JS, más abajo): son la misma pieza."""
+    cats = c.get("cats", [])
+    nombre = NOMBRES_CAT.get(cats[0], cats[0].title()) if cats else "Antes y después"
     pie = " · ".join(x for x in (c.get("tratamiento"), c.get("vista")) if x)
+    foto = lambda lado, alt: (f'<img src="/casos/{c["id"]}-{lado}.webp" alt="{alt}" loading="lazy" '
+                              'decoding="async" width="750" height="938">')
     return (
-        f'        <figure class="case{"" if visible else " seen"}" data-cat="{cats}">\n'
-        f'          <div class="slot con-foto">'
-        f'<img src="/casos/{c["id"]}-antes.webp" alt="Antes" loading="lazy" width="750" height="938">'
-        f'<img src="/casos/{c["id"]}-despues.webp" alt="Después" loading="lazy" width="750" height="938">'
-        f'<span class="slot-lbl izq">Antes</span><span class="slot-lbl der">Después</span></div>\n'
-        + (f'          <figcaption class="case-meta"><span class="case-det">{E(pie)}</span>'
-           '</figcaption>\n' if pie else "")
-        + '        </figure>')
+        f'    <figure class="case" data-cat="{" ".join(cats)}" data-t="{E(nombre)}">\n'
+        f'      <button class="slot" type="button" aria-label="{E("Ampliar: " + ", ".join(x for x in (nombre, pie) if x))}">'
+        f'{foto("antes", "Antes")}{foto("despues", "Después")}'
+        '<span class="slot-lbl izq" aria-hidden="true">Antes</span>'
+        '<span class="slot-lbl der" aria-hidden="true">Después</span>'
+        '<svg class="ico slot-zoom" aria-hidden="true"><use href="#i-zoom"/></svg></button>\n'
+        + (f'      <figcaption class="case-det">{E(pie)}</figcaption>\n' if pie else "")
+        + '    </figure>')
 
 
 def copiar_casos():
@@ -483,20 +424,14 @@ def videos():
     return hay
 
 
-def galeria(slug=None):
-    """Los casos de una ficha de tratamiento. Si no hay ninguno, quien llama
-    esconde la sección entera."""
-    elegidos = [c for c in casos() if slug is None or slug in c.get("tratamientos", [])]
-    return "\n".join(figura(c, visible=False) for c in elegidos)
+def galeria():
+    """Todos los casos con fotografía, en el orden del JSON."""
+    return "\n".join(figura(c) for c in casos())
 
 
 def filtros():
     """Los filtros salen de los casos que hay, no de una lista escrita a mano:
     un filtro que no encuentra nada es una promesa incumplida."""
-    nombres = {"capilar": "Protocolo de regeneración capilar", "labios": "Labios",
-               "ojeras": "Ojeras", "rino": "Rinomodelación", "armonizacion": "Armonización facial",
-               "mandibula": "Marcación mandibular", "menton": "Mentón", "pomulo": "Pómulo",
-               "antiarrugas": "Anti arrugas", "bruxismo": "Bruxismo"}
     hay = []
     for c in casos():
         for x in c.get("cats", []):
@@ -515,8 +450,8 @@ def filtros():
         limpio.append(x)
     if len(limpio) < 2:
         return ""
-    botones = [f'        <button class="chip" type="button" data-f="{x}" '
-               f'aria-pressed="{"true" if i == 0 else "false"}">{nombres.get(x, x.title())}</button>'
+    botones = [f'    <button class="chip" type="button" data-f="{x}" '
+               f'aria-pressed="{"true" if i == 0 else "false"}">{NOMBRES_CAT.get(x, x.title())}</button>'
                for i, x in enumerate(limpio)]
     return "\n".join(botones)
 
@@ -538,163 +473,81 @@ def legal(slug, titulo, cuerpo, d):
 
 {isla()}
 
+{mega(d)}
+
 <main id="top">
 <section class="shell trat">
-  <nav class="crumbs" aria-label="Migas"><a href="/">Inicio</a> · <span>{E(titulo)}</span></nav>
+  <a class="back" href="/">Inicio</a>
   <h1>{E(titulo)}</h1>
-  <p class="lead">Por completar.</p>
+  <p class="copy">Por completar.</p>
 </section>
 </main>
 
-{mega(d)}
-
-{dock()}
-
 {pie()}
 
-<script>
-(function(){{
-  "use strict";
-{menu_js()}
-}})();
-</script>
+{dock()}
 
 </body>
 </html>
 """
 
 
-def landing(d, todos, cuerpo):
-    """Una plantilla para todas las fichas; la ruta decide cuál se pinta."""
-    vids = videos()
-    datos = {t["slug"]: {**t, "area": a["nombre"], "tag": a["tag"],
-                         **({"video": vids[t["slug"]]} if t["slug"] in vids else {})}
-             for a, t in todos}
-    js_datos = json.dumps(datos, ensure_ascii=False)
-    js_casos = json.dumps({c["id"]: c for c in casos()}, ensure_ascii=False)
-    return f"""{cabeza("Tratamiento · GOA Medical Aesthetics", DESC)}
-
-{sprite(cuerpo)}
-
-{isla()}
-
-<main id="top">
-<section class="shell trat" id="ficha">
-  <div class="trat-in">
-    <div>
-      <nav class="crumbs" aria-label="Migas"><a href="/">Inicio</a> · <a href="/#tratamientos">Tratamientos</a> · <span id="crumb-area"></span></nav>
-      <h1 id="t-nombre"></h1>
-      <p class="claim" id="t-claim" hidden></p>
-      <div class="lead" id="t-texto"></div>
-      <!-- Las cuatro preguntas que hace todo el mundo en consulta antes que
-           ninguna otra: cuándo se ve, cuánto se tarda, cuánto dura y si duele.
-           Van arriba y en grande porque son la decisión. -->
-      <dl class="rasgos" id="t-rasgos" hidden></dl>
-      <div class="actions">
-        <a class="btn btn-solid" href="/#contacto">Pedir valoración</a>
-        <a class="btn btn-line" href="/#tratamientos">Ver todos los tratamientos</a>
-      </div>
-    </div>
-    <aside>
-      <div class="trat-foto"></div>
-      <div class="ficha" id="t-ficha"></div>
-    </aside>
-  </div>
-</section>
-
-<!-- Lo que va dentro del tratamiento y no se cobra aparte: el diseño previo y
-     el seguimiento no son productos sueltos. Solo aparece si la ficha lo trae. -->
-<section class="shell band" id="incluye" hidden>
-  <div class="grid">
-    <div class="rail">
-      <svg class="rail-mark" aria-hidden="true"><use href="#goa-a"/></svg>
-      <div class="rail-k">Incluido</div>
-      <div class="rail-v">Sin coste aparte</div>
-    </div>
-    <div class="flow">
-      <h2>Incluido en el tratamiento</h2>
-      <div class="inc" id="t-incluye"></div>
-    </div>
-  </div>
-</section>
-
-<section class="shell band" id="resultados-t" hidden>
-  <div class="grid">
-    <div class="rail">
-      <svg class="rail-mark" aria-hidden="true"><use href="#goa-a"/></svg>
-      <div class="rail-k">Resultados</div>
-      <div class="rail-v">Antes y después</div>
-    </div>
-    <div class="flow">
-      <h2>Antes y después</h2>
-      <p class="copy">Cada paciente parte de una anatomía distinta, por eso cada tratamiento se adapta de forma personalizada. Los resultados deben interpretarse según el punto de partida, el tratamiento realizado y el seguimiento.</p>
-      <div class="cases" id="t-casos"></div>
-      <p class="notice">Las imágenes muestran resultados reales, pero cada caso requiere una valoración individual y no todos los pacientes obtienen exactamente la misma evolución.</p>
-    </div>
-  </div>
-</section>
-
-</main>
-
-{mega(d)}
-
-{dock()}
-
-{pie()}
-
-<script>
-(function(){{
+# Lo que rellena la ficha de tratamiento. Va como texto llano con dos huecos
+# (__DATOS__ y __CASOS__) y no como f-string: así las llaves del JS se
+# escriben una sola vez.
+FICHA_JS = r"""
+(function(){
   "use strict";
-  var DATOS = {js_datos};
-  var slug = decodeURIComponent(location.pathname.replace(/\\/$/,"").split("/").pop() || "");
-  if(!DATOS[slug]){{
+  var DATOS = __DATOS__;
+  var slug = decodeURIComponent(location.pathname.replace(/\/$/,"").split("/").pop() || "");
+  if(!DATOS[slug]){
     var q = new URLSearchParams(location.search).get("t");
     if(q && DATOS[q]) slug = q;
-  }}
+  }
   var t = DATOS[slug];
-  if(!t){{ location.replace("/#tratamientos"); return; }}
+  if(!t){ location.replace("/#tratamientos"); return; }
+
+  function id(x){ return document.getElementById(x); }
+  function crea(etiqueta, clase, texto){
+    var n = document.createElement(etiqueta);
+    if(clase) n.className = clase;
+    if(texto != null) n.textContent = texto;
+    return n;
+  }
 
   document.title = t.nombre + " · GOA Medical Aesthetics";
-  document.getElementById("crumb-area").textContent = t.area;
-  document.getElementById("t-nombre").textContent = t.nombre;
-  if(t.claim){{
-    var claim = document.getElementById("t-claim");
+  id("t-area").textContent = t.area;
+  id("t-nombre").textContent = t.nombre;
+  if(t.claim){
+    var claim = id("t-claim");
     claim.textContent = t.claim; claim.hidden = false;
-  }}
+  }
   /* El texto puede venir como una frase o como varios párrafos: el doctor
      escribe las fichas nuevas en varios y partirlos aquí evita un muro. */
-  var cuerpo = document.getElementById("t-texto");
-  [].concat(t.texto).forEach(function(parrafo){{
-    var pe = document.createElement("p");
-    pe.textContent = parrafo;
-    cuerpo.appendChild(pe);
-  }});
+  var cuerpo = id("t-texto");
+  [].concat(t.texto).forEach(function(parrafo){ cuerpo.appendChild(crea("p", "", parrafo)); });
 
+  /* La cinta de datos. Lo que no se ha dicho no se inventa: sale una columna
+     por cada dato que haya, y si no hay ninguno, no hay cinta. Cada par va en
+     su caja (un div dentro de un dl es HTML válido justo para esto). */
   var RASGOS = [["resultado","Resultado"],["aplicacion","Aplicación"],
                 ["duracion","Duración"],["anestesia","Anestesia"]];
-  var rasgos = document.getElementById("t-rasgos");
-  var hay = 0;
-  RASGOS.forEach(function(par){{
-    var v = (t.ficha || {{}})[par[0]];
-    if(!v) return;                 /* lo que no se ha dicho no se inventa */
-    /* Cada par en su caja: así la rejilla coloca parejas y no celdas sueltas,
-       y al estrecharse bajan juntas en vez de descolgarse la una de la otra.
-       Un div dentro de un dl es HTML válido justo para esto. */
-    var caja = document.createElement("div");
-    caja.innerHTML = "<dt></dt><dd></dd>";
-    caja.children[0].textContent = par[1];
-    caja.children[1].textContent = v;
+  var rasgos = id("t-rasgos"), cinta = t.ficha || {}, hay = 0;
+  RASGOS.forEach(function(par){
+    if(!cinta[par[0]]) return;
+    var caja = crea("div");
+    caja.appendChild(crea("dt", "", par[1]));
+    caja.appendChild(crea("dd", "", cinta[par[0]]));
     rasgos.appendChild(caja);
     hay++;
-  }});
+  });
   rasgos.hidden = !hay;
 
   /* El vídeo del tratamiento ocupa el hueco de la foto. Va con controles y
      preload="none": son vídeos de varios megas y descargarlos a todo el que
      entra, para que la mayoría no los vea, sale caro en un móvil. */
-  if(t.video){{
+  if(t.video){
     var hueco = document.querySelector(".trat-foto");
-    hueco.classList.add("con-video");
     var v = document.createElement("video");
     v.controls = true; v.playsInline = true; v.preload = "none";
     v.setAttribute("playsinline","");
@@ -703,100 +556,211 @@ def landing(d, todos, cuerpo):
     src.src = "/video/" + t.video.mp4; src.type = "video/mp4";
     v.appendChild(src);
     hueco.appendChild(v);
-  }}
+  }
 
-  var ficha = document.getElementById("t-ficha");
-  (t.datos || []).forEach(function(par){{
-    var row = document.createElement("div");
-    row.className = "ficha-row";
-    row.innerHTML = '<span class="ficha-k"></span><span class="ficha-v"></span>';
-    row.children[0].textContent = par[0];
-    row.children[1].textContent = par[1];
-    ficha.appendChild(row);
-  }});
-  var precio = document.createElement("div");
-  precio.className = "ficha-row ficha-precio";
-  precio.innerHTML = '<span class="ficha-k">Precio</span><span class="ficha-v"></span>';
-  precio.children[1].textContent = t.precio;
-  ficha.appendChild(precio);
+  /* La tarjeta de datos: el precio primero, que es lo que se busca. */
+  var ficha = id("t-ficha");
+  function fila(k, v, clase){
+    var f = crea("div", "ficha-row" + (clase ? " " + clase : ""));
+    f.appendChild(crea("span", "ficha-k", k));
+    f.appendChild(crea("span", "ficha-v", v));
+    ficha.appendChild(f);
+  }
+  /* Un precio que no es una cifra («A determinar según valoración») va en un
+     cuerpo menor: a tamaño de cifra ocupaba tres líneas. */
+  fila("Precio", t.precio, "ficha-precio" + (/\d/.test(t.precio) ? "" : " es-texto"));
+  (t.datos || []).forEach(function(par){
+    /* Si la cinta ya da la duración —es el dato más reciente del doctor—, no
+       se repite debajo la anterior: en tres fichas eran dos cifras distintas
+       en la misma página (p. ej. «10-12 meses» arriba y «6–12 meses» aquí).
+       Para volver a enseñarla basta con quitar esta línea. */
+    if(cinta.duracion && /^duraci[oó]n/i.test(par[0])) return;
+    fila(par[0], par[1]);
+  });
 
   /* Los casos de este tratamiento. Si no tiene ninguno, la sección entera se
-     queda fuera: mejor no prometer un antes y después que no existe. */
-  var CASOS = {js_casos};
-  var mios = Object.keys(CASOS).map(function(k){{ return CASOS[k]; }})
-    .filter(function(c){{ return (c.tratamientos || []).indexOf(slug) > -1; }});
-  if(mios.length){{
-    var caja = document.getElementById("t-casos");
-    mios.forEach(function(c){{
-      var f = document.createElement("figure");
-      f.className = "case seen";
-      f.innerHTML = \'<div class="slot con-foto">\'
-        + \'<img src="/casos/\' + c.id + \'-antes.webp" alt="Antes" loading="lazy">\'
-        + \'<img src="/casos/\' + c.id + \'-despues.webp" alt="Después" loading="lazy">\'
-        + \'<span class="slot-lbl izq">Antes</span><span class="slot-lbl der">Después</span></div>\'
-        + \'<figcaption class="case-meta"><span class="case-det"></span></figcaption>\';
-      f.querySelector(".case-det").textContent =
-        [c.tratamiento, c.vista].filter(Boolean).join(" · ");
-      caja.appendChild(f);
-    }});
-    document.getElementById("resultados-t").hidden = false;
-  }}
+     queda fuera: mejor no prometer un antes y después que no existe. El
+     marcado es el mismo que genera figura() en build.py. */
+  var CASOS = __CASOS__;
+  var mios = Object.keys(CASOS).map(function(k){ return CASOS[k]; })
+    .filter(function(c){ return (c.tratamientos || []).indexOf(slug) > -1; });
+  if(mios.length){
+    var cajaCasos = id("t-casos");
+    mios.forEach(function(c){
+      var f = crea("figure", "case"), b = crea("button", "slot");
+      var pie = [c.tratamiento, c.vista].filter(Boolean).join(" · ");
+      f.setAttribute("data-t", t.nombre);
+      b.type = "button";
+      b.setAttribute("aria-label", "Ampliar: " + [t.nombre, pie].filter(Boolean).join(", "));
+      [["antes","Antes"],["despues","Después"]].forEach(function(par){
+        var im = document.createElement("img");
+        im.alt = par[1]; im.loading = "lazy"; im.decoding = "async"; im.width = 750; im.height = 938;
+        im.src = "/casos/" + c.id + "-" + par[0] + ".webp";
+        b.appendChild(im);
+      });
+      [["izq","Antes"],["der","Después"]].forEach(function(par){
+        var e = crea("span", "slot-lbl " + par[0], par[1]);
+        e.setAttribute("aria-hidden","true");
+        b.appendChild(e);
+      });
+      b.insertAdjacentHTML("beforeend", '<svg class="ico slot-zoom" aria-hidden="true"><use href="#i-zoom"/></svg>');
+      f.appendChild(b);
+      if(pie) f.appendChild(crea("figcaption", "case-det", pie));
+      cajaCasos.appendChild(f);
+    });
+    cajaCasos.setAttribute("data-n", mios.length);
+    id("resultados-t").hidden = false;
+  }
 
+  /* Lo que va dentro del tratamiento y no se cobra aparte. */
   var inc = t.incluye || [];
-  if(inc.length){{
-    var caja = document.getElementById("t-incluye");
-    inc.forEach(function(x){{
-      var b = document.createElement("div");
-      b.className = "inc-b";
-      b.innerHTML = "<h3></h3><p></p>";
-      b.children[0].textContent = x.titulo;
-      b.children[1].textContent = x.texto;
-      caja.appendChild(b);
-    }});
-    document.getElementById("incluye").hidden = false;
-  }}
+  if(inc.length){
+    var cajaInc = id("t-incluye");
+    inc.forEach(function(x){
+      var b = crea("div", "inc-b");
+      b.appendChild(crea("h3", "", x.titulo));
+      b.appendChild(crea("p", "", x.texto));
+      cajaInc.appendChild(b);
+    });
+    id("incluye").hidden = false;
+  }
+})();
+"""
 
-{menu_js()}
-}})();
-</script>
+
+def landing(d, todos, cuerpo):
+    """Una plantilla para todas las fichas; la ruta decide cuál se pinta.
+
+    El orden es el de la ficha de una app: nombre, la cinta de datos, la
+    tarjeta con el precio y, después, el texto y los botones. En escritorio la
+    tarjeta (y el vídeo, si lo hay) va en una columna a la derecha; en móvil
+    sube justo debajo del nombre."""
+    vids = videos()
+    datos = {t["slug"]: {**t, "area": a["nombre"], "tag": a["tag"],
+                         **({"video": vids[t["slug"]]} if t["slug"] in vids else {})}
+             for a, t in todos}
+    js = (FICHA_JS
+          .replace("__DATOS__", json.dumps(datos, ensure_ascii=False))
+          .replace("__CASOS__", json.dumps({c["id"]: c for c in casos()}, ensure_ascii=False)))
+    return f"""{cabeza("Tratamiento · GOA Medical Aesthetics", DESC)}
+
+{sprite(cuerpo)}
+
+{isla()}
+
+{mega(d)}
+
+<main id="top">
+<section class="shell trat" id="ficha">
+  <a class="back" href="/#tratamientos">Tratamientos</a>
+  <div class="trat-in">
+    <div class="trat-head">
+      <p class="kicker" id="t-area"></p>
+      <h1 id="t-nombre"></h1>
+      <p class="claim" id="t-claim" hidden></p>
+      <dl class="rasgos" id="t-rasgos" hidden></dl>
+    </div>
+    <aside class="trat-side">
+      <div class="trat-foto"></div>
+      <div class="ficha group">
+        <div id="t-ficha"></div>
+        <div class="ficha-cta"><a class="btn btn-solid" href="/#contacto">Pedir valoración</a></div>
+      </div>
+    </aside>
+    <div class="trat-body">
+      <div class="prose" id="t-texto"></div>
+      <div class="actions">
+        <a class="btn btn-solid btn-lg" href="/#contacto">Pedir valoración</a>
+        <a class="btn btn-gray btn-lg" href="/#tratamientos">Ver todos los tratamientos</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Lo que va dentro del tratamiento y no se cobra aparte: el diseño previo y
+     el seguimiento no son productos sueltos. Solo aparece si la ficha lo trae. -->
+<section class="shell band" id="incluye" hidden>
+  <header class="sec-h">
+    <p class="kicker">Sin coste aparte</p>
+    <h2>Incluido en el tratamiento</h2>
+  </header>
+  <div class="inc group" id="t-incluye"></div>
+</section>
+
+<section class="shell band" id="resultados-t" hidden>
+  <header class="sec-h">
+    <p class="kicker">Resultados</p>
+    <h2>Antes y después</h2>
+    <p class="copy">Cada paciente parte de una anatomía distinta, por eso cada tratamiento se adapta de forma personalizada. Los resultados deben interpretarse según el punto de partida, el tratamiento realizado y el seguimiento.</p>
+  </header>
+  <div class="cases" id="t-casos"></div>
+  <p class="note">Las imágenes muestran resultados reales, pero cada caso requiere una valoración individual y no todos los pacientes obtienen exactamente la misma evolución.</p>
+</section>
+
+</main>
+
+{pie()}
+
+{dock()}
+
+{hoja(cuerpo)}
+
+<script>{js}</script>
 
 </body>
 </html>
 """
 
 
-def main():
-    d, todos = cargar()
-    css, cuerpo = partir_home()
-    SITE.mkdir(exist_ok=True)
+def poner(cuerpo, hueco, contenido):
+    """Rellena un hueco de la maqueta. Falla si el hueco no está exactamente una
+    vez: un cambio en la maqueta que deje un hueco sin rellenar publicaría la
+    sección vacía sin que nadie se enterase."""
+    assert cuerpo.count(hueco) == 1, f"La maqueta no tiene exactamente una vez: {hueco}"
+    return cuerpo.replace(hueco, contenido)
 
-    cuerpo = cuerpo.replace(
-        '<div class="index" id="index-tratamientos"></div>',
-        '<div class="index" id="index-tratamientos">\n' + indice(d) + '\n      </div>')
-    cuerpo = cuerpo.replace(
-        '<div class="index" id="index-mega"></div>',
-        '<div class="index" id="index-mega">\n' + indice(d) + '\n      </div>')
-    cuerpo = cuerpo.replace(
-        '<a class="btn btn-solid" href="#">Reservar cita</a>',
-        f'<a class="btn btn-solid" href="{RESERVAS}">Reservar cita</a>')
-    cuerpo = cuerpo.replace(
-        '<div class="cases" id="cases"></div>',
-        '<div class="cases" id="cases">\n' + galeria() + '\n      </div>')
-    cuerpo = cuerpo.replace(
-        '<div class="filters" id="filtros" role="group" aria-label="Filtrar casos por tratamiento"></div>',
-        ('<div class="filters" id="filtros" role="group" aria-label="Filtrar casos por tratamiento">\n'
-         + filtros() + '\n      </div>') if filtros() else '')
-    cuerpo = cuerpo.replace(
-        '<div class="quotes" id="quotes"></div>',
-        '<div class="quotes" id="quotes">\n' + perfiles() + '\n      </div>')
+
+def main():
+    global EXTRA_CABEZA
+    d, todos = cargar()
+    css, cuerpo, js = partir_home()
+    SITE.mkdir(exist_ok=True)
+    EXTRA_CABEZA = icono_ios()
+
+    cuerpo = poner(cuerpo, '<div class="index" id="index-tratamientos"></div>',
+                   '<div class="index" id="index-tratamientos">\n' + indice(d) + '\n  </div>')
+    cuerpo = poner(cuerpo, '<div class="index" id="index-mega"></div>',
+                   '<div class="index" id="index-mega">\n' + indice(d) + '\n    </div>')
+    cuerpo = poner(cuerpo, 'href="#" data-reservar', f'href="{E(RESERVAS)}"')
+    cuerpo = poner(cuerpo, '<div class="cases" id="cases"></div>',
+                   '<div class="cases" id="cases">\n' + galeria() + '\n  </div>')
+    hueco = '<div class="filters" id="filtros" role="group" aria-label="Filtrar casos por tratamiento"></div>'
+    cuerpo = poner(cuerpo, hueco, (hueco[:-len("</div>")] + "\n" + filtros() + "\n  </div>") if filtros() else "")
+    cuerpo = poner(cuerpo, '<div class="quotes" id="quotes"></div>',
+                   '<div class="quotes" id="quotes">\n' + perfiles() + '\n  </div>')
+    # El retrato: con foto, la imagen y quién es; sin foto, la sección pasa a
+    # una columna en vez de enseñar un hueco.
+    hueco = '<figure class="portrait" id="retrato"></figure>'
+    if retrato():
+        cuerpo = poner(cuerpo, hueco,
+                       '<figure class="portrait">'
+                       f'<img src="/retrato.jpg" alt="{E(DOCTOR[0])}" loading="lazy" decoding="async" width="900" height="1200">'
+                       f'<figcaption><b>{E(DOCTOR[0])}</b><span>{E(DOCTOR[1])}</span></figcaption></figure>')
+    else:
+        cuerpo = poner(cuerpo, hueco, "")
+        cuerpo = poner(cuerpo, '<div class="about">', '<div class="about sin-foto">')
+    # Un solo pie para todas las páginas: el de la maqueta se sustituye por el
+    # de pie(), con «Tratamientos» como ancla.
+    viejo = trozo(cuerpo, '<footer class="shell foot">', "</footer>")
+    cuerpo = poner(cuerpo, viejo, pie(raiz=""))
 
     css += fondo()
-    css += retrato()
     copiar_casos()
 
-    (SITE / "goa.css").write_text(css + EXTRA_CSS, encoding="utf-8")
+    (SITE / "goa.css").write_text(limpiar_css(css), encoding="utf-8")
+    (SITE / "goa.js").write_text(js, encoding="utf-8")
     (SITE / "index.html").write_text(
-        cabeza("GOA Medical Aesthetics", DESC) + "\n" + cuerpo.rstrip() + "\n\n</body>\n</html>\n",
+        cabeza("GOA Medical Aesthetics", DESC) + "\n" + cuerpo.strip() + "\n\n</body>\n</html>\n",
         encoding="utf-8")
     (SITE / "tratamiento.html").write_text(landing(d, todos, cuerpo), encoding="utf-8")
     for slug, titulo in LEGALES:
@@ -808,7 +772,7 @@ def main():
         "rewrites": [{"source": "/tratamientos/:slug", "destination": "/tratamiento"}],
     }, indent=2) + "\n", encoding="utf-8")
 
-    for f in ["goa.css", "index.html", "tratamiento.html", "vercel.json"] + \
+    for f in ["goa.css", "goa.js", "index.html", "tratamiento.html", "vercel.json"] + \
              [f"{slug}.html" for slug, _ in LEGALES]:
         print(f"{f:20} {len((SITE/f).read_bytes()):>7,} bytes")
     print(f"{len(todos)} tratamientos con ficha propia")

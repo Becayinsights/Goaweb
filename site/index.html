@@ -5,21 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="Dr. Manuel Bengoa. Medicina estetica, medicina capilar y cirugia capilar con enfoque medico y resultados naturales.">
-<meta name="theme-color" content="#F8F6F0">
+<meta name="theme-color" content="#F3F1EC">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="GOA Medical Aesthetics">
 <meta property="og:title" content="GOA Medical Aesthetics">
 <meta property="og:description" content="Dr. Manuel Bengoa. Medicina estetica, medicina capilar y cirugia capilar con enfoque medico y resultados naturales.">
 <meta name="twitter:card" content="summary">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27><circle cx=%2750%27 cy=%2750%27 r=%2742%27 fill=%27none%27 stroke=%27%23ECE8DE%27 stroke-width=%276%27/><path fill=%27%23ECE8DE%27 d=%27M48 18 L52 18 L28 80 L22 80 Z%27/><path fill=%27%23ECE8DE%27 d=%27M46 18 L54 18 L78 80 L66 80 Z%27/></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27><rect width=%27100%27 height=%27100%27 rx=%2723%27 fill=%27%230C1413%27/><g transform=%27translate(50 50) scale(.6) translate(-50 -49)%27 fill=%27%23F3F1EC%27><path d=%27M48 18 L52 18 L28 80 L22 80 Z%27/><path d=%27M46 18 L54 18 L78 80 L66 80 Z%27/></g></svg>">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <title>GOA Medical Aesthetics</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400..700&display=swap">
 <link rel="stylesheet" href="/goa.css">
+<script src="/goa.js" defer></script>
 </head>
 <body>
-
-
 <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
   <!-- La A: asta fina y asta gruesa, cortadas en horizontal, como la A de una
        serif de alto contraste. Es la misma pieza dentro y fuera del círculo. -->
@@ -35,6 +35,23 @@
       <path fill="currentColor" d="M46 18 L54 18 L78 80 L66 80 Z"/>
     </g>
   </symbol>
+  <!-- Iconos de la barra de pestañas y de las listas. Son de trazo, con las
+       puntas redondas; el grosor y el color los pone la clase .ico. -->
+  <symbol id="i-ba" viewBox="0 0 24 24">
+    <path d="M12 5H6.75a3.5 3.5 0 0 0-3.5 3.5v7a3.5 3.5 0 0 0 3.5 3.5H12Z" fill="currentColor" stroke="none" opacity=".16"/>
+    <rect x="3.25" y="5" width="17.5" height="14" rx="3.5"/><path d="M12 5v14"/>
+  </symbol>
+  <symbol id="i-rev" viewBox="0 0 24 24">
+    <path d="M6 4.75h12a2.75 2.75 0 0 1 2.75 2.75v6.75A2.75 2.75 0 0 1 18 17h-5.4l-4.35 3.4V17H6a2.75 2.75 0 0 1-2.75-2.75V7.5A2.75 2.75 0 0 1 6 4.75Z"/>
+  </symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24">
+    <circle cx="12" cy="8.25" r="3.75"/><path d="M4.75 19.75c.7-3.6 3.5-5.75 7.25-5.75s6.55 2.15 7.25 5.75"/>
+  </symbol>
+  <symbol id="i-faq" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="8.75"/><path d="M9.5 9.75a2.5 2.5 0 1 1 3.75 2.17c-.78.45-1.25.98-1.25 1.83"/><path d="M12 16.6v.01"/>
+  </symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5.5 12.5 4.25 4.25L18.5 8"/></symbol>
+  <symbol id="i-zoom" viewBox="0 0 24 24"><path d="M14 5h5v5M10 19H5v-5M19 5l-6 6M5 19l6-6"/></symbol>
 </svg>
 
 <div class="hbar">
@@ -44,776 +61,474 @@
       <span class="mark-sub">Medical Aesthetics<br>Dr. Bengoa</span>
     </a>
     <nav class="nav" id="nav" aria-label="Secciones de la página">
-      <button class="drop" type="button" aria-expanded="false" aria-controls="mega">Tratamientos <span class="caret" aria-hidden="true">›</span></button>
+      <button class="drop" type="button" aria-expanded="false" aria-controls="mega">Tratamientos</button>
       <a href="#resultados">Antes y después</a>
       <a href="#testimonios">Reseñas</a>
       <a href="#sobre-mi">Sobre mí</a>
       <a href="#faq">FAQ</a>
     </nav>
-    <div class="hact">
-      <a class="btn btn-solid btn-sm cta-top" href="#contacto"><span class="cta-larga">Pedir valoración</span><span class="cta-corta">Valoración</span></a>
-    </div>
+    <a class="btn btn-solid btn-sm cta-top" href="#contacto"><span class="cta-larga">Pedir valoración</span><span class="cta-corta">Valoración</span></a>
   </header>
+</div>
+
+<!-- Desplegable de tratamientos. Va justo detrás de la isla para que el
+     tabulador pase del botón a sus enlaces; no puede ir DENTRO de ella, porque
+     la isla lleva desenfoque y el del desplegable dejaría de ver la página.
+     La lista se genera desde content/tratamientos.json, la misma de la sección. -->
+<div class="mega" id="mega" hidden>
+  <div class="mega-in">
+    <div class="index" id="index-mega">
+        <div class="tgroup">
+          <h3 class="g-title">Medicina estética</h3>
+          <div class="group">
+            <ul class="tlist">
+              <li><a href="/tratamientos/primera-valoracion-estetica"><span class="t-n">Primera valoración estética</span><span class="tprice">60 €</span></a></li>
+              <li><a href="/tratamientos/tratamiento-anti-arrugas"><span class="t-n">Tratamiento anti arrugas</span><span class="tprice">350 €</span></a></li>
+              <li><a href="/tratamientos/acido-hialuronico"><span class="t-n">Ácido hialurónico</span><span class="tprice">350 € / vial</span></a></li>
+              <li><a href="/tratamientos/armonizacion-facial"><span class="t-n">Armonización facial</span><span class="tprice">Desde 1.900 €</span></a></li>
+              <li><a href="/tratamientos/ojeras"><span class="t-n">Tratamiento de ojeras</span><span class="tprice">390 €</span></a></li>
+              <li><a href="/tratamientos/labios"><span class="t-n">Aumento y definición de labios</span><span class="tprice">390 €</span></a></li>
+              <li><a href="/tratamientos/bioestimulacion-calidad-piel"><span class="t-n">Bioestimulación y calidad de la piel</span><span class="tprice">450 €</span></a></li>
+              <li><a href="/tratamientos/rinomodelacion"><span class="t-n">Rinomodelación</span><span class="tprice">450 €</span></a></li>
+              <li><a href="/tratamientos/marcacion-mandibular"><span class="t-n">Marcación mandibular</span><span class="tprice">A determinar</span></a></li>
+              <li><a href="/tratamientos/reposicionamiento-pomulo"><span class="t-n">Reposicionamiento de pómulo</span><span class="tprice">650 €</span></a></li>
+              <li><a href="/tratamientos/aumento-menton"><span class="t-n">Aumento de mentón</span><span class="tprice">A determinar</span></a></li>
+              <li><a href="/tratamientos/bruxismo"><span class="t-n">Tratamiento del bruxismo</span><span class="tprice">Según valoración</span></a></li>
+              <li><a href="/tratamientos/pack-fresh-face"><span class="t-n">Pack Fresh Face</span><span class="tprice">490 €</span></a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="tgroup">
+          <h3 class="g-title">Medicina capilar</h3>
+          <div class="group">
+            <ul class="tlist">
+              <li><a href="/tratamientos/primera-valoracion-capilar"><span class="t-n">Primera valoración capilar</span><span class="tprice">90 €</span></a></li>
+              <li><a href="/tratamientos/mesoterapia-capilar"><span class="t-n">Mesoterapia capilar</span><span class="tprice">250 € / sesión</span></a></li>
+              <li><a href="/tratamientos/tratamiento-medico-alopecia"><span class="t-n">Tratamiento médico de la alopecia</span><span class="tprice">A valorar</span></a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="tgroup">
+          <h3 class="g-title">Cirugía capilar</h3>
+          <div class="group">
+            <ul class="tlist">
+              <li><a href="/tratamientos/injerto-capilar-fue"><span class="t-n">Injerto capilar FUE</span><span class="tprice">Desde 4.500 €</span></a></li>
+            </ul>
+          </div>
+        </div>
+    </div>
+    <a class="mega-todos" href="#tratamientos">Ver todos los tratamientos y precios</a>
+  </div>
 </div>
 
 <main id="top">
 
 <!-- ══════════ HERO ══════════ -->
-<div class="hero-wrap">
-  <div class="hero-bg" aria-hidden="true"></div>
-  <section class="shell hero intro">
+<section class="shell hero">
   <div class="hero-in">
     <div>
       <p class="eyebrow">Medicina estética · Medicina capilar · Cirugía capilar</p>
       <h1>Verte mejor sin perder <em>tu identidad</em>.</h1>
       <p class="lead">Diagnóstico médico, tratamientos personalizados y seguimiento real en cada caso.</p>
       <div class="actions">
-        <a class="btn btn-solid" href="#contacto">Pedir valoración</a>
-        <a class="btn btn-line" href="#tratamientos">Ver tratamientos</a>
+        <a class="btn btn-solid btn-lg" href="#contacto">Pedir valoración</a>
+        <a class="btn btn-gray btn-lg" href="#tratamientos">Ver tratamientos</a>
       </div>
     </div>
     <figure class="hero-img">
       <img src="/hero.jpg" alt="" width="1100" height="1375" fetchpriority="high">
     </figure>
   </div>
-  </section>
-</div>
-
-
+</section>
 
 <!-- ══════════ TRATAMIENTOS Y PRECIOS ══════════ -->
 <section class="shell band" id="tratamientos">
-  <div class="grid">
-    <div class="rail">
-      <svg class="rail-mark" aria-hidden="true"><use href="#goa-a"/></svg>
-      <div class="rail-k">Tratamientos</div>
-      <div class="rail-v">Qué se trata · y a qué precio</div>
-    </div>
-    <div class="flow">
-      <h2>Tratamientos y precios</h2>
-      <p class="copy">Cada tratamiento tiene su propia página: qué es, para quién está indicado, cómo se realiza, cuánto dura y cuánto cuesta. Los importes marcados como «desde» dependen del número de sesiones, de la cantidad de producto o de la extensión de la zona a tratar, y se cierran en consulta antes de empezar.</p>
-      <!-- El índice se genera desde content/tratamientos.json: el precio vive en
-           un solo sitio y no hay dos listas que se contradigan. -->
-      <div class="index" id="index-tratamientos">
-        <div>
-          <h4>Medicina estética</h4>
-          <ul class="tlist">
-            <li><a href="/tratamientos/primera-valoracion-estetica">Primera valoración estética <span class="tprice">60 €</span><span class="arw" aria-hidden="true">→</span></a></li>
-            <li><a href="/tratamientos/tratamiento-anti-arrugas">Tratamiento anti arrugas <span class="tprice">350 €</span><span class="arw" aria-hidden="true">→</span></a></li>
-            <li><a href="/tratamientos/acido-hialuronico">Ácido hialurónico <span class="tprice">350 € / vial</span><span class="arw" aria-hidden="true">→</span></a></li>
-            <li><a href="/tratamientos/armonizacion-facial">Armonización facial <span class="tprice">Desde 1.900 €</span><span class="arw" aria-hidden="true">→</span></a></li>
-            <li><a href="/tratamientos/ojeras">Tratamiento de ojeras <span class="tprice">390 €</span><span class="arw" aria-hidden="true">→</span></a></li>
-            <li><a href="/tratamientos/labios">Aumento y definición de labios <span class="tprice">390 €</span><span class="arw" aria-hidden="true">→</span></a></li>
-            <li><a href="/tratamientos/bioestimulacion-calidad-piel">Bioestimulación y calidad de la piel <span class="tprice">450 €</span><span class="arw" aria-hidden="true">→</span></a></li>
-            <li><a href="/tratamientos/rinomodelacion">Rinomodelación <span class="tprice">450 €</span><span class="arw" aria-hidden="true">→</span></a></li>
-            <li><a href="/tratamientos/marcacion-mandibular">Marcación mandibular <span class="tprice">A determinar</span><span class="arw" aria-hidden="true">→</span></a></li>
-            <li><a href="/tratamientos/reposicionamiento-pomulo">Reposicionamiento de pómulo <span class="tprice">650 €</span><span class="arw" aria-hidden="true">→</span></a></li>
-            <li><a href="/tratamientos/aumento-menton">Aumento de mentón <span class="tprice">A determinar</span><span class="arw" aria-hidden="true">→</span></a></li>
-            <li><a href="/tratamientos/bruxismo">Tratamiento del bruxismo <span class="tprice">Según valoración</span><span class="arw" aria-hidden="true">→</span></a></li>
-            <li><a href="/tratamientos/pack-fresh-face">Pack Fresh Face <span class="tprice">490 €</span><span class="arw" aria-hidden="true">→</span></a></li>
-          </ul>
+  <header class="sec-h">
+    <h2>Tratamientos y precios</h2>
+    <p class="copy">Cada tratamiento tiene su propia página: qué es, para quién está indicado, cómo se realiza, cuánto dura y cuánto cuesta.</p>
+  </header>
+  <!-- El índice se genera desde content/tratamientos.json: el precio vive en
+       un solo sitio y no hay dos listas que se contradigan. -->
+  <div class="index" id="index-tratamientos">
+        <div class="tgroup">
+          <h3 class="g-title">Medicina estética</h3>
+          <div class="group">
+            <ul class="tlist">
+              <li><a href="/tratamientos/primera-valoracion-estetica"><span class="t-n">Primera valoración estética</span><span class="tprice">60 €</span></a></li>
+              <li><a href="/tratamientos/tratamiento-anti-arrugas"><span class="t-n">Tratamiento anti arrugas</span><span class="tprice">350 €</span></a></li>
+              <li><a href="/tratamientos/acido-hialuronico"><span class="t-n">Ácido hialurónico</span><span class="tprice">350 € / vial</span></a></li>
+              <li><a href="/tratamientos/armonizacion-facial"><span class="t-n">Armonización facial</span><span class="tprice">Desde 1.900 €</span></a></li>
+              <li><a href="/tratamientos/ojeras"><span class="t-n">Tratamiento de ojeras</span><span class="tprice">390 €</span></a></li>
+              <li><a href="/tratamientos/labios"><span class="t-n">Aumento y definición de labios</span><span class="tprice">390 €</span></a></li>
+              <li><a href="/tratamientos/bioestimulacion-calidad-piel"><span class="t-n">Bioestimulación y calidad de la piel</span><span class="tprice">450 €</span></a></li>
+              <li><a href="/tratamientos/rinomodelacion"><span class="t-n">Rinomodelación</span><span class="tprice">450 €</span></a></li>
+              <li><a href="/tratamientos/marcacion-mandibular"><span class="t-n">Marcación mandibular</span><span class="tprice">A determinar</span></a></li>
+              <li><a href="/tratamientos/reposicionamiento-pomulo"><span class="t-n">Reposicionamiento de pómulo</span><span class="tprice">650 €</span></a></li>
+              <li><a href="/tratamientos/aumento-menton"><span class="t-n">Aumento de mentón</span><span class="tprice">A determinar</span></a></li>
+              <li><a href="/tratamientos/bruxismo"><span class="t-n">Tratamiento del bruxismo</span><span class="tprice">Según valoración</span></a></li>
+              <li><a href="/tratamientos/pack-fresh-face"><span class="t-n">Pack Fresh Face</span><span class="tprice">490 €</span></a></li>
+            </ul>
+          </div>
         </div>
-        <div>
-          <h4>Medicina capilar</h4>
-          <ul class="tlist">
-            <li><a href="/tratamientos/primera-valoracion-capilar">Primera valoración capilar <span class="tprice">90 €</span><span class="arw" aria-hidden="true">→</span></a></li>
-            <li><a href="/tratamientos/mesoterapia-capilar">Mesoterapia capilar <span class="tprice">250 € / sesión</span><span class="arw" aria-hidden="true">→</span></a></li>
-            <li><a href="/tratamientos/tratamiento-medico-alopecia">Tratamiento médico de la alopecia <span class="tprice">A valorar</span><span class="arw" aria-hidden="true">→</span></a></li>
-          </ul>
+        <div class="tgroup">
+          <h3 class="g-title">Medicina capilar</h3>
+          <div class="group">
+            <ul class="tlist">
+              <li><a href="/tratamientos/primera-valoracion-capilar"><span class="t-n">Primera valoración capilar</span><span class="tprice">90 €</span></a></li>
+              <li><a href="/tratamientos/mesoterapia-capilar"><span class="t-n">Mesoterapia capilar</span><span class="tprice">250 € / sesión</span></a></li>
+              <li><a href="/tratamientos/tratamiento-medico-alopecia"><span class="t-n">Tratamiento médico de la alopecia</span><span class="tprice">A valorar</span></a></li>
+            </ul>
+          </div>
         </div>
-        <div>
-          <h4>Cirugía capilar</h4>
-          <ul class="tlist">
-            <li><a href="/tratamientos/injerto-capilar-fue">Injerto capilar FUE <span class="tprice">Desde 4.500 €</span><span class="arw" aria-hidden="true">→</span></a></li>
-          </ul>
+        <div class="tgroup">
+          <h3 class="g-title">Cirugía capilar</h3>
+          <div class="group">
+            <ul class="tlist">
+              <li><a href="/tratamientos/injerto-capilar-fue"><span class="t-n">Injerto capilar FUE</span><span class="tprice">Desde 4.500 €</span></a></li>
+            </ul>
+          </div>
         </div>
-      </div>
-      <p class="micro">La primera valoración capilar tiene un coste de 90 €. En medicina estética, la valoración se realiza junto al tratamiento.</p>
-    </div>
   </div>
+  <p class="note note-in">Los importes marcados como «desde» dependen del número de sesiones, de la cantidad de producto o de la extensión de la zona a tratar, y se cierran en consulta antes de empezar. La primera valoración capilar tiene un coste de 90 €. En medicina estética, la valoración se realiza junto al tratamiento.</p>
 </section>
 
-<!-- ══════════ RESULTADOS ══════════ -->
+<!-- ══════════ ANTES Y DESPUÉS ══════════ -->
 <section class="shell band" id="resultados">
-  <div class="grid">
-    <div class="rail">
-      <svg class="rail-mark" aria-hidden="true"><use href="#goa-a"/></svg>
-      <div class="rail-k">Resultados</div>
-      <div class="rail-v">Antes y después</div>
-    </div>
-    <div class="flow">
-      <h2>Casos reales. Resultados reales</h2>
-      <p class="copy">Cada paciente parte de una anatomía distinta, por eso cada tratamiento se adapta de forma personalizada. Los resultados deben interpretarse según el punto de partida, el tratamiento realizado y el seguimiento.</p>
-
-      <div class="filters" id="filtros" role="group" aria-label="Filtrar casos por tratamiento">
-        <button class="chip" type="button" data-f="antiarrugas" aria-pressed="true">Anti arrugas</button>
-        <button class="chip" type="button" data-f="ojeras" aria-pressed="false">Ojeras</button>
-        <button class="chip" type="button" data-f="labios" aria-pressed="false">Labios</button>
-        <button class="chip" type="button" data-f="rino" aria-pressed="false">Rinomodelación</button>
-        <button class="chip" type="button" data-f="mandibula" aria-pressed="false">Marcación mandibular</button>
-        <button class="chip" type="button" data-f="menton" aria-pressed="false">Mentón</button>
-        <button class="chip" type="button" data-f="capilar" aria-pressed="false">Protocolo de regeneración capilar</button>
-      </div>
-
-      <div class="cases" id="cases">
-        <figure class="case seen" data-cat="antiarrugas">
-          <div class="slot con-foto"><img src="/casos/antiarrugas-1-frente-antes.webp" alt="Antes" loading="lazy" width="750" height="938"><img src="/casos/antiarrugas-1-frente-despues.webp" alt="Después" loading="lazy" width="750" height="938"><span class="slot-lbl izq">Antes</span><span class="slot-lbl der">Después</span></div>
-          <figcaption class="case-meta"><span class="case-det">Frente</span></figcaption>
-        </figure>
-        <figure class="case seen" data-cat="antiarrugas">
-          <div class="slot con-foto"><img src="/casos/antiarrugas-1-entrecejo-antes.webp" alt="Antes" loading="lazy" width="750" height="938"><img src="/casos/antiarrugas-1-entrecejo-despues.webp" alt="Después" loading="lazy" width="750" height="938"><span class="slot-lbl izq">Antes</span><span class="slot-lbl der">Después</span></div>
-          <figcaption class="case-meta"><span class="case-det">Entrecejo</span></figcaption>
-        </figure>
-        <figure class="case seen" data-cat="antiarrugas">
-          <div class="slot con-foto"><img src="/casos/antiarrugas-1-pdgallo-antes.webp" alt="Antes" loading="lazy" width="750" height="938"><img src="/casos/antiarrugas-1-pdgallo-despues.webp" alt="Después" loading="lazy" width="750" height="938"><span class="slot-lbl izq">Antes</span><span class="slot-lbl der">Después</span></div>
-          <figcaption class="case-meta"><span class="case-det">Patas de gallo</span></figcaption>
-        </figure>
-        <figure class="case seen" data-cat="antiarrugas">
-          <div class="slot con-foto"><img src="/casos/antiarrugas-2-frente-antes.webp" alt="Antes" loading="lazy" width="750" height="938"><img src="/casos/antiarrugas-2-frente-despues.webp" alt="Después" loading="lazy" width="750" height="938"><span class="slot-lbl izq">Antes</span><span class="slot-lbl der">Después</span></div>
-          <figcaption class="case-meta"><span class="case-det">Frente</span></figcaption>
-        </figure>
-        <figure class="case seen" data-cat="antiarrugas">
-          <div class="slot con-foto"><img src="/casos/antiarrugas-2-entrecejo-antes.webp" alt="Antes" loading="lazy" width="750" height="938"><img src="/casos/antiarrugas-2-entrecejo-despues.webp" alt="Después" loading="lazy" width="750" height="938"><span class="slot-lbl izq">Antes</span><span class="slot-lbl der">Después</span></div>
-          <figcaption class="case-meta"><span class="case-det">Entrecejo</span></figcaption>
-        </figure>
-        <figure class="case seen" data-cat="antiarrugas">
-          <div class="slot con-foto"><img src="/casos/antiarrugas-2-pdgallo-antes.webp" alt="Antes" loading="lazy" width="750" height="938"><img src="/casos/antiarrugas-2-pdgallo-despues.webp" alt="Después" loading="lazy" width="750" height="938"><span class="slot-lbl izq">Antes</span><span class="slot-lbl der">Después</span></div>
-          <figcaption class="case-meta"><span class="case-det">Patas de gallo</span></figcaption>
-        </figure>
-        <figure class="case seen" data-cat="ojeras">
-          <div class="slot con-foto"><img src="/casos/ojeras-1.1-antes.webp" alt="Antes" loading="lazy" width="750" height="938"><img src="/casos/ojeras-1.1-despues.webp" alt="Después" loading="lazy" width="750" height="938"><span class="slot-lbl izq">Antes</span><span class="slot-lbl der">Después</span></div>
-          <figcaption class="case-meta"><span class="case-det">Tres cuartos</span></figcaption>
-        </figure>
-        <figure class="case seen" data-cat="ojeras">
-          <div class="slot con-foto"><img src="/casos/ojeras-1.2-antes.webp" alt="Antes" loading="lazy" width="750" height="938"><img src="/casos/ojeras-1.2-despues.webp" alt="Después" loading="lazy" width="750" height="938"><span class="slot-lbl izq">Antes</span><span class="slot-lbl der">Después</span></div>
-          <figcaption class="case-meta"><span class="case-det">Frontal</span></figcaption>
-        </figure>
-        <figure class="case seen" data-cat="labios">
-          <div class="slot con-foto"><img src="/casos/labios-1-antes.webp" alt="Antes" loading="lazy" width="750" height="938"><img src="/casos/labios-1-despues.webp" alt="Después" loading="lazy" width="750" height="938"><span class="slot-lbl izq">Antes</span><span class="slot-lbl der">Después</span></div>
-          <figcaption class="case-meta"><span class="case-det">Perfil</span></figcaption>
-        </figure>
-        <figure class="case seen" data-cat="labios">
-          <div class="slot con-foto"><img src="/casos/labios-2-antes.webp" alt="Antes" loading="lazy" width="750" height="938"><img src="/casos/labios-2-despues.webp" alt="Después" loading="lazy" width="750" height="938"><span class="slot-lbl izq">Antes</span><span class="slot-lbl der">Después</span></div>
-          <figcaption class="case-meta"><span class="case-det">Perfil</span></figcaption>
-        </figure>
-        <figure class="case seen" data-cat="labios">
-          <div class="slot con-foto"><img src="/casos/labios-3-antes.webp" alt="Antes" loading="lazy" width="750" height="938"><img src="/casos/labios-3-despues.webp" alt="Después" loading="lazy" width="750" height="938"><span class="slot-lbl izq">Antes</span><span class="slot-lbl der">Después</span></div>
-          <figcaption class="case-meta"><span class="case-det">Perfil</span></figcaption>
-        </figure>
-        <figure class="case seen" data-cat="rino">
-          <div class="slot con-foto"><img src="/casos/rino-2-antes.webp" alt="Antes" loading="lazy" width="750" height="938"><img src="/casos/rino-2-despues.webp" alt="Después" loading="lazy" width="750" height="938"><span class="slot-lbl izq">Antes</span><span class="slot-lbl der">Después</span></div>
-        </figure>
-        <figure class="case seen" data-cat="rino">
-          <div class="slot con-foto"><img src="/casos/rino-4-antes.webp" alt="Antes" loading="lazy" width="750" height="938"><img src="/casos/rino-4-despues.webp" alt="Después" loading="lazy" width="750" height="938"><span class="slot-lbl izq">Antes</span><span class="slot-lbl der">Después</span></div>
-        </figure>
-        <figure class="case seen" data-cat="rino">
-          <div class="slot con-foto"><img src="/casos/rino-6-antes.webp" alt="Antes" loading="lazy" width="750" height="938"><img src="/casos/rino-6-despues.webp" alt="Después" loading="lazy" width="750" height="938"><span class="slot-lbl izq">Antes</span><span class="slot-lbl der">Después</span></div>
-        </figure>
-        <figure class="case seen" data-cat="mandibula">
-          <div class="slot con-foto"><img src="/casos/mandibula-2.1-antes.webp" alt="Antes" loading="lazy" width="750" height="938"><img src="/casos/mandibula-2.1-despues.webp" alt="Después" loading="lazy" width="750" height="938"><span class="slot-lbl izq">Antes</span><span class="slot-lbl der">Después</span></div>
-          <figcaption class="case-meta"><span class="case-det">Tres cuartos</span></figcaption>
-        </figure>
-        <figure class="case seen" data-cat="mandibula">
-          <div class="slot con-foto"><img src="/casos/mandibula-3.1-antes.webp" alt="Antes" loading="lazy" width="750" height="938"><img src="/casos/mandibula-3.1-despues.webp" alt="Después" loading="lazy" width="750" height="938"><span class="slot-lbl izq">Antes</span><span class="slot-lbl der">Después</span></div>
-          <figcaption class="case-meta"><span class="case-det">Tres cuartos</span></figcaption>
-        </figure>
-        <figure class="case seen" data-cat="mandibula">
-          <div class="slot con-foto"><img src="/casos/mandibula-1.2-antes.webp" alt="Antes" loading="lazy" width="750" height="938"><img src="/casos/mandibula-1.2-despues.webp" alt="Después" loading="lazy" width="750" height="938"><span class="slot-lbl izq">Antes</span><span class="slot-lbl der">Después</span></div>
-          <figcaption class="case-meta"><span class="case-det">Tres cuartos</span></figcaption>
-        </figure>
-        <figure class="case seen" data-cat="menton">
-          <div class="slot con-foto"><img src="/casos/menton-1-antes.webp" alt="Antes" loading="lazy" width="750" height="938"><img src="/casos/menton-1-despues.webp" alt="Después" loading="lazy" width="750" height="938"><span class="slot-lbl izq">Antes</span><span class="slot-lbl der">Después</span></div>
-        </figure>
-        <figure class="case seen" data-cat="menton">
-          <div class="slot con-foto"><img src="/casos/menton-2-antes.webp" alt="Antes" loading="lazy" width="750" height="938"><img src="/casos/menton-2-despues.webp" alt="Después" loading="lazy" width="750" height="938"><span class="slot-lbl izq">Antes</span><span class="slot-lbl der">Después</span></div>
-        </figure>
-        <figure class="case seen" data-cat="menton">
-          <div class="slot con-foto"><img src="/casos/menton-3-antes.webp" alt="Antes" loading="lazy" width="750" height="938"><img src="/casos/menton-3-despues.webp" alt="Después" loading="lazy" width="750" height="938"><span class="slot-lbl izq">Antes</span><span class="slot-lbl der">Después</span></div>
-        </figure>
-        <figure class="case seen" data-cat="capilar">
-          <div class="slot con-foto"><img src="/casos/capilar-2.1-antes.webp" alt="Antes" loading="lazy" width="750" height="938"><img src="/casos/capilar-2.1-despues.webp" alt="Después" loading="lazy" width="750" height="938"><span class="slot-lbl izq">Antes</span><span class="slot-lbl der">Después</span></div>
-          <figcaption class="case-meta"><span class="case-det">Vista superior</span></figcaption>
-        </figure>
-        <figure class="case seen" data-cat="capilar">
-          <div class="slot con-foto"><img src="/casos/capilar-3-antes.webp" alt="Antes" loading="lazy" width="750" height="938"><img src="/casos/capilar-3-despues.webp" alt="Después" loading="lazy" width="750" height="938"><span class="slot-lbl izq">Antes</span><span class="slot-lbl der">Después</span></div>
-          <figcaption class="case-meta"><span class="case-det">Vista cenital</span></figcaption>
-        </figure>
-        <figure class="case seen" data-cat="capilar">
-          <div class="slot con-foto"><img src="/casos/capilar-4.1-antes.webp" alt="Antes" loading="lazy" width="750" height="938"><img src="/casos/capilar-4.1-despues.webp" alt="Después" loading="lazy" width="750" height="938"><span class="slot-lbl izq">Antes</span><span class="slot-lbl der">Después</span></div>
-          <figcaption class="case-meta"><span class="case-det">Coronilla</span></figcaption>
-        </figure>
-      </div>
-      <button class="btn btn-line" id="mas-casos" type="button" hidden></button>
-
-      <p class="notice">Las imágenes muestran resultados reales, pero cada caso requiere una valoración individual y no todos los pacientes obtienen exactamente la misma evolución.</p>
-    </div>
+  <header class="sec-h">
+    <p class="kicker">Antes y después</p>
+    <h2>Casos reales. Resultados reales</h2>
+    <p class="copy">Cada paciente parte de una anatomía distinta, por eso cada tratamiento se adapta de forma personalizada. Los resultados deben interpretarse según el punto de partida, el tratamiento realizado y el seguimiento.</p>
+  </header>
+  <div class="filters" id="filtros" role="group" aria-label="Filtrar casos por tratamiento">
+    <button class="chip" type="button" data-f="antiarrugas" aria-pressed="true">Anti arrugas</button>
+    <button class="chip" type="button" data-f="ojeras" aria-pressed="false">Ojeras</button>
+    <button class="chip" type="button" data-f="labios" aria-pressed="false">Labios</button>
+    <button class="chip" type="button" data-f="rino" aria-pressed="false">Rinomodelación</button>
+    <button class="chip" type="button" data-f="mandibula" aria-pressed="false">Marcación mandibular</button>
+    <button class="chip" type="button" data-f="menton" aria-pressed="false">Mentón</button>
+    <button class="chip" type="button" data-f="capilar" aria-pressed="false">Protocolo de regeneración capilar</button>
   </div>
+  <div class="cases" id="cases">
+    <figure class="case" data-cat="antiarrugas" data-t="Anti arrugas">
+      <button class="slot" type="button" aria-label="Ampliar: Anti arrugas, Frente"><img src="/casos/antiarrugas-1-frente-antes.webp" alt="Antes" loading="lazy" decoding="async" width="750" height="938"><img src="/casos/antiarrugas-1-frente-despues.webp" alt="Después" loading="lazy" decoding="async" width="750" height="938"><span class="slot-lbl izq" aria-hidden="true">Antes</span><span class="slot-lbl der" aria-hidden="true">Después</span><svg class="ico slot-zoom" aria-hidden="true"><use href="#i-zoom"/></svg></button>
+      <figcaption class="case-det">Frente</figcaption>
+    </figure>
+    <figure class="case" data-cat="antiarrugas" data-t="Anti arrugas">
+      <button class="slot" type="button" aria-label="Ampliar: Anti arrugas, Entrecejo"><img src="/casos/antiarrugas-1-entrecejo-antes.webp" alt="Antes" loading="lazy" decoding="async" width="750" height="938"><img src="/casos/antiarrugas-1-entrecejo-despues.webp" alt="Después" loading="lazy" decoding="async" width="750" height="938"><span class="slot-lbl izq" aria-hidden="true">Antes</span><span class="slot-lbl der" aria-hidden="true">Después</span><svg class="ico slot-zoom" aria-hidden="true"><use href="#i-zoom"/></svg></button>
+      <figcaption class="case-det">Entrecejo</figcaption>
+    </figure>
+    <figure class="case" data-cat="antiarrugas" data-t="Anti arrugas">
+      <button class="slot" type="button" aria-label="Ampliar: Anti arrugas, Patas de gallo"><img src="/casos/antiarrugas-1-pdgallo-antes.webp" alt="Antes" loading="lazy" decoding="async" width="750" height="938"><img src="/casos/antiarrugas-1-pdgallo-despues.webp" alt="Después" loading="lazy" decoding="async" width="750" height="938"><span class="slot-lbl izq" aria-hidden="true">Antes</span><span class="slot-lbl der" aria-hidden="true">Después</span><svg class="ico slot-zoom" aria-hidden="true"><use href="#i-zoom"/></svg></button>
+      <figcaption class="case-det">Patas de gallo</figcaption>
+    </figure>
+    <figure class="case" data-cat="antiarrugas" data-t="Anti arrugas">
+      <button class="slot" type="button" aria-label="Ampliar: Anti arrugas, Frente"><img src="/casos/antiarrugas-2-frente-antes.webp" alt="Antes" loading="lazy" decoding="async" width="750" height="938"><img src="/casos/antiarrugas-2-frente-despues.webp" alt="Después" loading="lazy" decoding="async" width="750" height="938"><span class="slot-lbl izq" aria-hidden="true">Antes</span><span class="slot-lbl der" aria-hidden="true">Después</span><svg class="ico slot-zoom" aria-hidden="true"><use href="#i-zoom"/></svg></button>
+      <figcaption class="case-det">Frente</figcaption>
+    </figure>
+    <figure class="case" data-cat="antiarrugas" data-t="Anti arrugas">
+      <button class="slot" type="button" aria-label="Ampliar: Anti arrugas, Entrecejo"><img src="/casos/antiarrugas-2-entrecejo-antes.webp" alt="Antes" loading="lazy" decoding="async" width="750" height="938"><img src="/casos/antiarrugas-2-entrecejo-despues.webp" alt="Después" loading="lazy" decoding="async" width="750" height="938"><span class="slot-lbl izq" aria-hidden="true">Antes</span><span class="slot-lbl der" aria-hidden="true">Después</span><svg class="ico slot-zoom" aria-hidden="true"><use href="#i-zoom"/></svg></button>
+      <figcaption class="case-det">Entrecejo</figcaption>
+    </figure>
+    <figure class="case" data-cat="antiarrugas" data-t="Anti arrugas">
+      <button class="slot" type="button" aria-label="Ampliar: Anti arrugas, Patas de gallo"><img src="/casos/antiarrugas-2-pdgallo-antes.webp" alt="Antes" loading="lazy" decoding="async" width="750" height="938"><img src="/casos/antiarrugas-2-pdgallo-despues.webp" alt="Después" loading="lazy" decoding="async" width="750" height="938"><span class="slot-lbl izq" aria-hidden="true">Antes</span><span class="slot-lbl der" aria-hidden="true">Después</span><svg class="ico slot-zoom" aria-hidden="true"><use href="#i-zoom"/></svg></button>
+      <figcaption class="case-det">Patas de gallo</figcaption>
+    </figure>
+    <figure class="case" data-cat="ojeras" data-t="Ojeras">
+      <button class="slot" type="button" aria-label="Ampliar: Ojeras, Tres cuartos"><img src="/casos/ojeras-1.1-antes.webp" alt="Antes" loading="lazy" decoding="async" width="750" height="938"><img src="/casos/ojeras-1.1-despues.webp" alt="Después" loading="lazy" decoding="async" width="750" height="938"><span class="slot-lbl izq" aria-hidden="true">Antes</span><span class="slot-lbl der" aria-hidden="true">Después</span><svg class="ico slot-zoom" aria-hidden="true"><use href="#i-zoom"/></svg></button>
+      <figcaption class="case-det">Tres cuartos</figcaption>
+    </figure>
+    <figure class="case" data-cat="ojeras" data-t="Ojeras">
+      <button class="slot" type="button" aria-label="Ampliar: Ojeras, Frontal"><img src="/casos/ojeras-1.2-antes.webp" alt="Antes" loading="lazy" decoding="async" width="750" height="938"><img src="/casos/ojeras-1.2-despues.webp" alt="Después" loading="lazy" decoding="async" width="750" height="938"><span class="slot-lbl izq" aria-hidden="true">Antes</span><span class="slot-lbl der" aria-hidden="true">Después</span><svg class="ico slot-zoom" aria-hidden="true"><use href="#i-zoom"/></svg></button>
+      <figcaption class="case-det">Frontal</figcaption>
+    </figure>
+    <figure class="case" data-cat="labios" data-t="Labios">
+      <button class="slot" type="button" aria-label="Ampliar: Labios, Perfil"><img src="/casos/labios-1-antes.webp" alt="Antes" loading="lazy" decoding="async" width="750" height="938"><img src="/casos/labios-1-despues.webp" alt="Después" loading="lazy" decoding="async" width="750" height="938"><span class="slot-lbl izq" aria-hidden="true">Antes</span><span class="slot-lbl der" aria-hidden="true">Después</span><svg class="ico slot-zoom" aria-hidden="true"><use href="#i-zoom"/></svg></button>
+      <figcaption class="case-det">Perfil</figcaption>
+    </figure>
+    <figure class="case" data-cat="labios" data-t="Labios">
+      <button class="slot" type="button" aria-label="Ampliar: Labios, Perfil"><img src="/casos/labios-2-antes.webp" alt="Antes" loading="lazy" decoding="async" width="750" height="938"><img src="/casos/labios-2-despues.webp" alt="Después" loading="lazy" decoding="async" width="750" height="938"><span class="slot-lbl izq" aria-hidden="true">Antes</span><span class="slot-lbl der" aria-hidden="true">Después</span><svg class="ico slot-zoom" aria-hidden="true"><use href="#i-zoom"/></svg></button>
+      <figcaption class="case-det">Perfil</figcaption>
+    </figure>
+    <figure class="case" data-cat="labios" data-t="Labios">
+      <button class="slot" type="button" aria-label="Ampliar: Labios, Perfil"><img src="/casos/labios-3-antes.webp" alt="Antes" loading="lazy" decoding="async" width="750" height="938"><img src="/casos/labios-3-despues.webp" alt="Después" loading="lazy" decoding="async" width="750" height="938"><span class="slot-lbl izq" aria-hidden="true">Antes</span><span class="slot-lbl der" aria-hidden="true">Después</span><svg class="ico slot-zoom" aria-hidden="true"><use href="#i-zoom"/></svg></button>
+      <figcaption class="case-det">Perfil</figcaption>
+    </figure>
+    <figure class="case" data-cat="rino" data-t="Rinomodelación">
+      <button class="slot" type="button" aria-label="Ampliar: Rinomodelación"><img src="/casos/rino-2-antes.webp" alt="Antes" loading="lazy" decoding="async" width="750" height="938"><img src="/casos/rino-2-despues.webp" alt="Después" loading="lazy" decoding="async" width="750" height="938"><span class="slot-lbl izq" aria-hidden="true">Antes</span><span class="slot-lbl der" aria-hidden="true">Después</span><svg class="ico slot-zoom" aria-hidden="true"><use href="#i-zoom"/></svg></button>
+    </figure>
+    <figure class="case" data-cat="rino" data-t="Rinomodelación">
+      <button class="slot" type="button" aria-label="Ampliar: Rinomodelación"><img src="/casos/rino-4-antes.webp" alt="Antes" loading="lazy" decoding="async" width="750" height="938"><img src="/casos/rino-4-despues.webp" alt="Después" loading="lazy" decoding="async" width="750" height="938"><span class="slot-lbl izq" aria-hidden="true">Antes</span><span class="slot-lbl der" aria-hidden="true">Después</span><svg class="ico slot-zoom" aria-hidden="true"><use href="#i-zoom"/></svg></button>
+    </figure>
+    <figure class="case" data-cat="rino" data-t="Rinomodelación">
+      <button class="slot" type="button" aria-label="Ampliar: Rinomodelación"><img src="/casos/rino-6-antes.webp" alt="Antes" loading="lazy" decoding="async" width="750" height="938"><img src="/casos/rino-6-despues.webp" alt="Después" loading="lazy" decoding="async" width="750" height="938"><span class="slot-lbl izq" aria-hidden="true">Antes</span><span class="slot-lbl der" aria-hidden="true">Después</span><svg class="ico slot-zoom" aria-hidden="true"><use href="#i-zoom"/></svg></button>
+    </figure>
+    <figure class="case" data-cat="mandibula" data-t="Marcación mandibular">
+      <button class="slot" type="button" aria-label="Ampliar: Marcación mandibular, Tres cuartos"><img src="/casos/mandibula-2.1-antes.webp" alt="Antes" loading="lazy" decoding="async" width="750" height="938"><img src="/casos/mandibula-2.1-despues.webp" alt="Después" loading="lazy" decoding="async" width="750" height="938"><span class="slot-lbl izq" aria-hidden="true">Antes</span><span class="slot-lbl der" aria-hidden="true">Después</span><svg class="ico slot-zoom" aria-hidden="true"><use href="#i-zoom"/></svg></button>
+      <figcaption class="case-det">Tres cuartos</figcaption>
+    </figure>
+    <figure class="case" data-cat="mandibula" data-t="Marcación mandibular">
+      <button class="slot" type="button" aria-label="Ampliar: Marcación mandibular, Tres cuartos"><img src="/casos/mandibula-3.1-antes.webp" alt="Antes" loading="lazy" decoding="async" width="750" height="938"><img src="/casos/mandibula-3.1-despues.webp" alt="Después" loading="lazy" decoding="async" width="750" height="938"><span class="slot-lbl izq" aria-hidden="true">Antes</span><span class="slot-lbl der" aria-hidden="true">Después</span><svg class="ico slot-zoom" aria-hidden="true"><use href="#i-zoom"/></svg></button>
+      <figcaption class="case-det">Tres cuartos</figcaption>
+    </figure>
+    <figure class="case" data-cat="mandibula" data-t="Marcación mandibular">
+      <button class="slot" type="button" aria-label="Ampliar: Marcación mandibular, Tres cuartos"><img src="/casos/mandibula-1.2-antes.webp" alt="Antes" loading="lazy" decoding="async" width="750" height="938"><img src="/casos/mandibula-1.2-despues.webp" alt="Después" loading="lazy" decoding="async" width="750" height="938"><span class="slot-lbl izq" aria-hidden="true">Antes</span><span class="slot-lbl der" aria-hidden="true">Después</span><svg class="ico slot-zoom" aria-hidden="true"><use href="#i-zoom"/></svg></button>
+      <figcaption class="case-det">Tres cuartos</figcaption>
+    </figure>
+    <figure class="case" data-cat="menton" data-t="Mentón">
+      <button class="slot" type="button" aria-label="Ampliar: Mentón"><img src="/casos/menton-1-antes.webp" alt="Antes" loading="lazy" decoding="async" width="750" height="938"><img src="/casos/menton-1-despues.webp" alt="Después" loading="lazy" decoding="async" width="750" height="938"><span class="slot-lbl izq" aria-hidden="true">Antes</span><span class="slot-lbl der" aria-hidden="true">Después</span><svg class="ico slot-zoom" aria-hidden="true"><use href="#i-zoom"/></svg></button>
+    </figure>
+    <figure class="case" data-cat="menton" data-t="Mentón">
+      <button class="slot" type="button" aria-label="Ampliar: Mentón"><img src="/casos/menton-2-antes.webp" alt="Antes" loading="lazy" decoding="async" width="750" height="938"><img src="/casos/menton-2-despues.webp" alt="Después" loading="lazy" decoding="async" width="750" height="938"><span class="slot-lbl izq" aria-hidden="true">Antes</span><span class="slot-lbl der" aria-hidden="true">Después</span><svg class="ico slot-zoom" aria-hidden="true"><use href="#i-zoom"/></svg></button>
+    </figure>
+    <figure class="case" data-cat="menton" data-t="Mentón">
+      <button class="slot" type="button" aria-label="Ampliar: Mentón"><img src="/casos/menton-3-antes.webp" alt="Antes" loading="lazy" decoding="async" width="750" height="938"><img src="/casos/menton-3-despues.webp" alt="Después" loading="lazy" decoding="async" width="750" height="938"><span class="slot-lbl izq" aria-hidden="true">Antes</span><span class="slot-lbl der" aria-hidden="true">Después</span><svg class="ico slot-zoom" aria-hidden="true"><use href="#i-zoom"/></svg></button>
+    </figure>
+    <figure class="case" data-cat="capilar" data-t="Protocolo de regeneración capilar">
+      <button class="slot" type="button" aria-label="Ampliar: Protocolo de regeneración capilar, Vista superior"><img src="/casos/capilar-2.1-antes.webp" alt="Antes" loading="lazy" decoding="async" width="750" height="938"><img src="/casos/capilar-2.1-despues.webp" alt="Después" loading="lazy" decoding="async" width="750" height="938"><span class="slot-lbl izq" aria-hidden="true">Antes</span><span class="slot-lbl der" aria-hidden="true">Después</span><svg class="ico slot-zoom" aria-hidden="true"><use href="#i-zoom"/></svg></button>
+      <figcaption class="case-det">Vista superior</figcaption>
+    </figure>
+    <figure class="case" data-cat="capilar" data-t="Protocolo de regeneración capilar">
+      <button class="slot" type="button" aria-label="Ampliar: Protocolo de regeneración capilar, Vista cenital"><img src="/casos/capilar-3-antes.webp" alt="Antes" loading="lazy" decoding="async" width="750" height="938"><img src="/casos/capilar-3-despues.webp" alt="Después" loading="lazy" decoding="async" width="750" height="938"><span class="slot-lbl izq" aria-hidden="true">Antes</span><span class="slot-lbl der" aria-hidden="true">Después</span><svg class="ico slot-zoom" aria-hidden="true"><use href="#i-zoom"/></svg></button>
+      <figcaption class="case-det">Vista cenital</figcaption>
+    </figure>
+    <figure class="case" data-cat="capilar" data-t="Protocolo de regeneración capilar">
+      <button class="slot" type="button" aria-label="Ampliar: Protocolo de regeneración capilar, Coronilla"><img src="/casos/capilar-4.1-antes.webp" alt="Antes" loading="lazy" decoding="async" width="750" height="938"><img src="/casos/capilar-4.1-despues.webp" alt="Después" loading="lazy" decoding="async" width="750" height="938"><span class="slot-lbl izq" aria-hidden="true">Antes</span><span class="slot-lbl der" aria-hidden="true">Después</span><svg class="ico slot-zoom" aria-hidden="true"><use href="#i-zoom"/></svg></button>
+      <figcaption class="case-det">Coronilla</figcaption>
+    </figure>
+  </div>
+  <button class="btn btn-gray" id="mas-casos" type="button" hidden></button>
+  <p class="note">Las imágenes muestran resultados reales, pero cada caso requiere una valoración individual y no todos los pacientes obtienen exactamente la misma evolución.</p>
 </section>
-<!-- ══════════ TESTIMONIOS ══════════ -->
+
+<!-- ══════════ RESEÑAS ══════════ -->
 <section class="shell band" id="testimonios">
-  <div class="grid">
-    <div class="rail">
-      <svg class="rail-mark" aria-hidden="true"><use href="#goa-a"/></svg>
-      <div class="rail-k">Testimonios</div>
-      <div class="rail-v">Reseñas reales de pacientes</div>
-    </div>
-    <div class="flow">
+  <header class="sec-h sec-h-row">
+    <div>
+      <p class="kicker">Reseñas</p>
       <h2>La confianza no se promete, se gana</h2>
       <p class="copy">Aquí puedes conocer la experiencia de algunos pacientes que han confiado en mí para sus tratamientos faciales y capilares. Son mensajes recibidos en consulta, publicados con su permiso y sin editar.</p>
-      <!-- Las reseñas se generan desde content/testimonios.json -->
-      <div class="quotes" id="quotes">
-        <figure class="quote">
-          <div class="quote-perfil">
-            <span class="avatar"><svg aria-hidden="true"><use href="#goa-a"/></svg></span>
-            <span>
-            <div class="perfil-n">Nuria</div>
-            <div class="perfil-t">Rinomodelación</div>
-            </span>
-          </div>
-          <blockquote class="quote-body">No puedo estar más contenta ni más feliz con el resultado 😍 Eres un artista y un pedazo de profesional. Mil gracias de verdad, me ha quedado justo como quería, y gracias por transmitirme tanta confianza y tranquilidad ❤</blockquote>
-        </figure>
-        <figure class="quote">
-          <div class="quote-perfil">
-            <span class="avatar"><svg aria-hidden="true"><use href="#goa-a"/></svg></span>
-            <span>
-            <div class="perfil-n">Javier</div>
-            <div class="perfil-t">Tratamiento médico y mesoterapia capilar</div>
-            </span>
-          </div>
-          <blockquote class="quote-body">¡Hola, Dr. Bengoa! Solo para decirte que estoy súper contento con la medicación y las sesiones de mesoterapia. Ya noto el pelo con más fuerza y densidad; de verdad que se ve el cambio. Me da mucha confianza cómo llevas el tratamiento, así que, cuando llegue el momento, no dudo en hacerme la cirugía capilar contigo. ¡Gracias por todo!</blockquote>
-        </figure>
-        <figure class="quote">
-          <div class="quote-perfil">
-            <span class="avatar"><svg aria-hidden="true"><use href="#goa-a"/></svg></span>
-            <span>
-            <div class="perfil-n">Berta</div>
-            <div class="perfil-t">Neuromoduladores y ácido hialurónico</div>
-            </span>
-          </div>
-          <blockquote class="quote-body">Quiero agradecer al doctor Manuel Bengoa el gran trabajo que ha realizado conmigo en mi tratamiento de neuromoduladores y ácido hialurónico. Desde el primer momento ha demostrado ser un gran profesional; su experiencia se nota y le avala en cada detalle. Además de transmitir muchísima confianza, ha sido muy cercano y atento, resolviendo todas mis dudas con paciencia y sinceridad. El resultado me ha encantado y, sin duda, cualquier tratamiento estético que me realice en el futuro quiero seguir haciéndolo con él. Totalmente recomendable. Gracias de corazón ❤</blockquote>
-        </figure>
-        <figure class="quote">
-          <div class="quote-perfil">
-            <span class="avatar"><svg aria-hidden="true"><use href="#goa-a"/></svg></span>
-            <span>
-            <div class="perfil-n">Carlota</div>
-            <div class="perfil-t">Mentón</div>
-            </span>
-          </div>
-          <blockquote class="quote-body">Buenas, Dr. Soy la paciente a la que infiltró el mentón. Solo quería decirle que no podía haber hecho mejor elección con usted. Ha sido un cambio brutal, pero a la vez sutil, que ha hecho que me sienta súper segura y guapa. Sin duda, volveré a elegirle para cualquier tratamiento de medicina estética. Un saludo.</blockquote>
-        </figure>
-        <figure class="quote">
-          <div class="quote-perfil">
-            <span class="avatar"><svg aria-hidden="true"><use href="#goa-a"/></svg></span>
-            <span>
-            <div class="perfil-n">Jorge</div>
-            <div class="perfil-t">Tratamiento capilar</div>
-            </span>
-          </div>
-          <blockquote class="quote-body">¡Hola, Doc! Quería darte las gracias por todos estos meses de tratamiento capilar. Hice bien en confiar en el proceso y no tiene ni comparación con cómo estaba antes. Creía que no iba a tener solución, pero me diste mucha confianza y lo has demostrado con el resultado. Estoy súper contento. ¡Muchas gracias de nuevo!</blockquote>
-        </figure>
-        <figure class="quote">
-          <div class="quote-perfil">
-            <span class="avatar"><svg aria-hidden="true"><use href="#goa-a"/></svg></span>
-            <span>
-            <div class="perfil-n">Natalia</div>
-            <div class="perfil-t">Tratamiento del bruxismo</div>
-            </span>
-          </div>
-          <blockquote class="quote-body">¡Buenos días, doctor! Hace ya unos días que me trataste lo del bruxismo. He estado comparando fotos del antes y el después y la diferencia es brutal. Estoy súper contenta con el resultado. Gracias por transmitirme tanta confianza ❤</blockquote>
-        </figure>
-        <figure class="quote">
-          <div class="quote-perfil">
-            <span class="avatar"><svg aria-hidden="true"><use href="#goa-a"/></svg></span>
-            <span>
-            <div class="perfil-n">María</div>
-            <div class="perfil-t">Reposicionamiento de pómulo</div>
-            </span>
-          </div>
-          <blockquote class="quote-body">No puedo estar más feliz con los resultados del doctor Bengoa. Desde el primer día me transmitió muchísima confianza y tranquilidad, y eso para mí fue muy importante. El resultado ha sido espectacular, incluso mejor de lo que imaginaba. Me siento increíble, me veo fenomenal.</blockquote>
-        </figure>
-        <figure class="quote">
-          <div class="quote-perfil">
-            <span class="avatar"><svg aria-hidden="true"><use href="#goa-a"/></svg></span>
-            <span>
-            <div class="perfil-n">Carolina</div>
-            <div class="perfil-t">Aumento y definición de labios</div>
-            </span>
-          </div>
-          <blockquote class="quote-body">Hace unos días estuve en la clínica para hacerme un tratamiento con el doctor Bengoa. No puedo estar más contenta, no solo por el resultado, que es espectacular, sino, sobre todo, por el trato tan humano, la confianza que me transmitió y la delicadeza al realizarme el tratamiento. Sin duda, volveré a ponerme en sus manos. ¡Gracias! 💕</blockquote>
-        </figure>
-        <figure class="quote">
-          <div class="quote-perfil">
-            <span class="avatar"><svg aria-hidden="true"><use href="#goa-a"/></svg></span>
-            <span>
-            <div class="perfil-n">Laura</div>
-            <div class="perfil-t">Rinomodelación</div>
-            </span>
-          </div>
-          <blockquote class="quote-body">¡Hola, doctor! Estoy súper contenta con la rinomodelación. La verdad es que el trato ha sido súper agradable y atento en todo momento. Muchas gracias por transmitirme confianza durante el proceso 😁</blockquote>
-        </figure>
-        <figure class="quote">
-          <div class="quote-perfil">
-            <span class="avatar"><svg aria-hidden="true"><use href="#goa-a"/></svg></span>
-            <span>
-            <div class="perfil-n">Paula</div>
-            <div class="perfil-t">Armonización facial</div>
-            </span>
-          </div>
-          <blockquote class="quote-body">Cada día tengo más claro que la mejor decisión fue ponerme en manos del doctor Bengoa. Destaco su gran profesionalidad, asesoramiento y seguimiento. Y, por supuesto, sus resultados, que hablan por sí solos. Sin duda, se ha convertido en mi doctor de confianza. Tengo clarísimo que los siguientes tratamientos que me haga serán con el Dr. Bengoa. ¡Muchas gracias, Manuel!</blockquote>
-        </figure>
-        <figure class="quote">
-          <div class="quote-perfil">
-            <span class="avatar"><svg aria-hidden="true"><use href="#goa-a"/></svg></span>
-            <span>
-            <div class="perfil-n">Roberto</div>
-            <div class="perfil-t">Mesoterapia y tratamiento médico capilar</div>
-            </span>
-          </div>
-          <blockquote class="quote-body">El cambio ha sido increíble. En solo tres meses he notado una diferencia enorme. Lo que más me preocupaba era el aclaramiento en la zona de la coronilla, pero gracias a la mesoterapia y al minoxidil he mejorado muchísimo. Ahora, con el nuevo tratamiento de dutasterida, estoy convencido de que seguiré fortaleciendo aún más el cabello. Muchas gracias, Manuel, por este gran cambio y por tu profesionalidad. ¡Seguimos adelante!</blockquote>
-        </figure>
-        <figure class="quote">
-          <div class="quote-perfil">
-            <span class="avatar"><svg aria-hidden="true"><use href="#goa-a"/></svg></span>
-            <span>
-            <div class="perfil-n">Patricia</div>
-            <div class="perfil-t">Neuromoduladores</div>
-            </span>
-          </div>
-          <blockquote class="quote-body">¡No puedo estar más feliz con el resultado! Llevaba mucho tiempo queriendo realizarme un tratamiento con neuromoduladores, pero, debido a que tengo la piel súper sensible, quería esperar y escoger al mejor doctor para hacerlo. Este año me caso y no he podido tomar mejor decisión que ponerme en tus manos porque el resultado es increíble. Muchísimas gracias por todo 💕</blockquote>
-        </figure>
-      </div>
-      <div class="qnav"><button type="button" id="q-prev" aria-label="Reseñas anteriores">←</button><button type="button" id="q-next" aria-label="Reseñas siguientes">→</button></div>
     </div>
+    <div class="qnav">
+      <button type="button" id="q-prev" aria-label="Reseñas anteriores"></button>
+      <button type="button" id="q-next" aria-label="Reseñas siguientes"></button>
+    </div>
+  </header>
+  <!-- Las reseñas se generan desde content/testimonios.json -->
+  <div class="quotes" id="quotes">
+    <figure class="quote">
+      <figcaption class="quote-perfil">
+        <span class="avatar" aria-hidden="true">N</span>
+        <span class="perfil"><span class="perfil-n">Nuria</span><span class="perfil-t">Rinomodelación</span></span>
+      </figcaption>
+      <blockquote class="quote-body">No puedo estar más contenta ni más feliz con el resultado 😍 Eres un artista y un pedazo de profesional. Mil gracias de verdad, me ha quedado justo como quería, y gracias por transmitirme tanta confianza y tranquilidad ❤</blockquote>
+    </figure>
+    <figure class="quote">
+      <figcaption class="quote-perfil">
+        <span class="avatar" aria-hidden="true">J</span>
+        <span class="perfil"><span class="perfil-n">Javier</span><span class="perfil-t">Tratamiento médico y mesoterapia capilar</span></span>
+      </figcaption>
+      <blockquote class="quote-body">¡Hola, Dr. Bengoa! Solo para decirte que estoy súper contento con la medicación y las sesiones de mesoterapia. Ya noto el pelo con más fuerza y densidad; de verdad que se ve el cambio. Me da mucha confianza cómo llevas el tratamiento, así que, cuando llegue el momento, no dudo en hacerme la cirugía capilar contigo. ¡Gracias por todo!</blockquote>
+    </figure>
+    <figure class="quote">
+      <figcaption class="quote-perfil">
+        <span class="avatar" aria-hidden="true">B</span>
+        <span class="perfil"><span class="perfil-n">Berta</span><span class="perfil-t">Neuromoduladores y ácido hialurónico</span></span>
+      </figcaption>
+      <blockquote class="quote-body">Quiero agradecer al doctor Manuel Bengoa el gran trabajo que ha realizado conmigo en mi tratamiento de neuromoduladores y ácido hialurónico. Desde el primer momento ha demostrado ser un gran profesional; su experiencia se nota y le avala en cada detalle. Además de transmitir muchísima confianza, ha sido muy cercano y atento, resolviendo todas mis dudas con paciencia y sinceridad. El resultado me ha encantado y, sin duda, cualquier tratamiento estético que me realice en el futuro quiero seguir haciéndolo con él. Totalmente recomendable. Gracias de corazón ❤</blockquote>
+    </figure>
+    <figure class="quote">
+      <figcaption class="quote-perfil">
+        <span class="avatar" aria-hidden="true">C</span>
+        <span class="perfil"><span class="perfil-n">Carlota</span><span class="perfil-t">Mentón</span></span>
+      </figcaption>
+      <blockquote class="quote-body">Buenas, Dr. Soy la paciente a la que infiltró el mentón. Solo quería decirle que no podía haber hecho mejor elección con usted. Ha sido un cambio brutal, pero a la vez sutil, que ha hecho que me sienta súper segura y guapa. Sin duda, volveré a elegirle para cualquier tratamiento de medicina estética. Un saludo.</blockquote>
+    </figure>
+    <figure class="quote">
+      <figcaption class="quote-perfil">
+        <span class="avatar" aria-hidden="true">J</span>
+        <span class="perfil"><span class="perfil-n">Jorge</span><span class="perfil-t">Tratamiento capilar</span></span>
+      </figcaption>
+      <blockquote class="quote-body">¡Hola, Doc! Quería darte las gracias por todos estos meses de tratamiento capilar. Hice bien en confiar en el proceso y no tiene ni comparación con cómo estaba antes. Creía que no iba a tener solución, pero me diste mucha confianza y lo has demostrado con el resultado. Estoy súper contento. ¡Muchas gracias de nuevo!</blockquote>
+    </figure>
+    <figure class="quote">
+      <figcaption class="quote-perfil">
+        <span class="avatar" aria-hidden="true">N</span>
+        <span class="perfil"><span class="perfil-n">Natalia</span><span class="perfil-t">Tratamiento del bruxismo</span></span>
+      </figcaption>
+      <blockquote class="quote-body">¡Buenos días, doctor! Hace ya unos días que me trataste lo del bruxismo. He estado comparando fotos del antes y el después y la diferencia es brutal. Estoy súper contenta con el resultado. Gracias por transmitirme tanta confianza ❤</blockquote>
+    </figure>
+    <figure class="quote">
+      <figcaption class="quote-perfil">
+        <span class="avatar" aria-hidden="true">M</span>
+        <span class="perfil"><span class="perfil-n">María</span><span class="perfil-t">Reposicionamiento de pómulo</span></span>
+      </figcaption>
+      <blockquote class="quote-body">No puedo estar más feliz con los resultados del doctor Bengoa. Desde el primer día me transmitió muchísima confianza y tranquilidad, y eso para mí fue muy importante. El resultado ha sido espectacular, incluso mejor de lo que imaginaba. Me siento increíble, me veo fenomenal.</blockquote>
+    </figure>
+    <figure class="quote">
+      <figcaption class="quote-perfil">
+        <span class="avatar" aria-hidden="true">C</span>
+        <span class="perfil"><span class="perfil-n">Carolina</span><span class="perfil-t">Aumento y definición de labios</span></span>
+      </figcaption>
+      <blockquote class="quote-body">Hace unos días estuve en la clínica para hacerme un tratamiento con el doctor Bengoa. No puedo estar más contenta, no solo por el resultado, que es espectacular, sino, sobre todo, por el trato tan humano, la confianza que me transmitió y la delicadeza al realizarme el tratamiento. Sin duda, volveré a ponerme en sus manos. ¡Gracias! 💕</blockquote>
+    </figure>
+    <figure class="quote">
+      <figcaption class="quote-perfil">
+        <span class="avatar" aria-hidden="true">L</span>
+        <span class="perfil"><span class="perfil-n">Laura</span><span class="perfil-t">Rinomodelación</span></span>
+      </figcaption>
+      <blockquote class="quote-body">¡Hola, doctor! Estoy súper contenta con la rinomodelación. La verdad es que el trato ha sido súper agradable y atento en todo momento. Muchas gracias por transmitirme confianza durante el proceso 😁</blockquote>
+    </figure>
+    <figure class="quote">
+      <figcaption class="quote-perfil">
+        <span class="avatar" aria-hidden="true">P</span>
+        <span class="perfil"><span class="perfil-n">Paula</span><span class="perfil-t">Armonización facial</span></span>
+      </figcaption>
+      <blockquote class="quote-body">Cada día tengo más claro que la mejor decisión fue ponerme en manos del doctor Bengoa. Destaco su gran profesionalidad, asesoramiento y seguimiento. Y, por supuesto, sus resultados, que hablan por sí solos. Sin duda, se ha convertido en mi doctor de confianza. Tengo clarísimo que los siguientes tratamientos que me haga serán con el Dr. Bengoa. ¡Muchas gracias, Manuel!</blockquote>
+    </figure>
+    <figure class="quote">
+      <figcaption class="quote-perfil">
+        <span class="avatar" aria-hidden="true">R</span>
+        <span class="perfil"><span class="perfil-n">Roberto</span><span class="perfil-t">Mesoterapia y tratamiento médico capilar</span></span>
+      </figcaption>
+      <blockquote class="quote-body">El cambio ha sido increíble. En solo tres meses he notado una diferencia enorme. Lo que más me preocupaba era el aclaramiento en la zona de la coronilla, pero gracias a la mesoterapia y al minoxidil he mejorado muchísimo. Ahora, con el nuevo tratamiento de dutasterida, estoy convencido de que seguiré fortaleciendo aún más el cabello. Muchas gracias, Manuel, por este gran cambio y por tu profesionalidad. ¡Seguimos adelante!</blockquote>
+    </figure>
+    <figure class="quote">
+      <figcaption class="quote-perfil">
+        <span class="avatar" aria-hidden="true">P</span>
+        <span class="perfil"><span class="perfil-n">Patricia</span><span class="perfil-t">Neuromoduladores</span></span>
+      </figcaption>
+      <blockquote class="quote-body">¡No puedo estar más feliz con el resultado! Llevaba mucho tiempo queriendo realizarme un tratamiento con neuromoduladores, pero, debido a que tengo la piel súper sensible, quería esperar y escoger al mejor doctor para hacerlo. Este año me caso y no he podido tomar mejor decisión que ponerme en tus manos porque el resultado es increíble. Muchísimas gracias por todo 💕</blockquote>
+    </figure>
   </div>
+  <div class="dots" id="q-dots" aria-hidden="true"></div>
 </section>
 
 <!-- ══════════ SOBRE MÍ ══════════ -->
 <section class="shell band" id="sobre-mi">
-  <div class="grid">
-    <div class="rail">
-      <svg class="rail-mark" aria-hidden="true"><use href="#goa-a"/></svg>
-      <div class="rail-k">Sobre mí</div>
-      <div class="rail-v">Dr. Bengoa</div>
+  <div class="about">
+    <header class="about-h">
+      <p class="kicker">Sobre mí</p>
+      <h2>Una base quirúrgica detrás de cada decisión estética</h2>
+    </header>
+    <!-- El retrato lo pone build.py si existe assets/retrato.* -->
+    <figure class="portrait"><img src="/retrato.jpg" alt="Dr. Manuel Bengoa" loading="lazy" decoding="async" width="900" height="1200"><figcaption><b>Dr. Manuel Bengoa</b><span>Médico estético y cirujano capilar</span></figcaption></figure>
+    <div class="about-txt">
+      <p class="copy">Soy médico estético y cirujano capilar. Mi objetivo no es cambiar caras ni vender tratamientos de forma indiscriminada, sino ayudarte a verte mejor con resultados armónicos, naturales y médicamente bien indicados.</p>
+      <p class="copy">Mi formación incluye rotatorios de cirugía general en el Hospital Hialeah de Miami (Estados Unidos) y dos años de cirugía ortopédica y traumatología en el Hospital Riviera Chablais y el Hospital de Saint-Loup, en Suiza. Esa base me permite tratar la estética facial y la cirugía capilar con una visión más precisa y exigente.</p>
+      <p class="pull">La mejor medicina estética es la que te hace verte bien sin que parezca que te has hecho <em>demasiado</em>.</p>
     </div>
-    <div class="about">
-      <div>
-        <h2>Una base quirúrgica detrás de cada decisión estética</h2>
-        <p class="copy">Soy médico estético y cirujano capilar. Mi objetivo no es cambiar caras ni vender tratamientos de forma indiscriminada, sino ayudarte a verte mejor con resultados armónicos, naturales y médicamente bien indicados.</p>
-        <p class="copy">Mi formación incluye rotatorios de cirugía general en el Hospital Hialeah de Miami (Estados Unidos) y dos años de cirugía ortopédica y traumatología en el Hospital Riviera Chablais y el Hospital de Saint-Loup, en Suiza. Esa base me permite tratar la estética facial y la cirugía capilar con una visión más precisa y exigente.</p>
-        <p class="pull">La mejor medicina estética es la que te hace verte bien sin que parezca que te has hecho <em>demasiado</em>.</p>
-        <div class="actions">
-          <a class="link" href="#contacto">Leer la página completa <span class="arw" aria-hidden="true">→</span></a>
-        </div>
-      </div>
-      <div>
-        <div class="portrait"></div>
-        <div class="principles" style="margin-top:18px;max-width:none">
-          <div class="principle"><i></i><span>Escucharte bien</span></div>
-          <div class="principle"><i></i><span>Ser honesto con lo que puede conseguirse</span></div>
-          <div class="principle"><i></i><span>Priorizar resultados naturales</span></div>
-          <div class="principle"><i></i><span>Acompañarte en el seguimiento</span></div>
-        </div>
-      </div>
-    </div>
+    <ul class="principles group">
+      <li><span class="tick"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span>Escucharte bien</li>
+      <li><span class="tick"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span>Ser honesto con lo que puede conseguirse</li>
+      <li><span class="tick"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span>Priorizar resultados naturales</li>
+      <li><span class="tick"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span>Acompañarte en el seguimiento</li>
+    </ul>
   </div>
 </section>
 
 <!-- ══════════ FAQ ══════════ -->
 <section class="shell band" id="faq">
-  <div class="grid">
-    <div class="rail">
-      <svg class="rail-mark" aria-hidden="true"><use href="#goa-a"/></svg>
-      <div class="rail-k">FAQ</div>
-      <div class="rail-v">Preguntas frecuentes</div>
-    </div>
-    <div class="flow">
+  <div class="faq-wrap">
+    <header class="sec-h">
+      <p class="kicker">Preguntas frecuentes</p>
       <h2>Lo que más se pregunta en consulta</h2>
-      <div class="faq">
-        <details open>
-          <summary>¿La primera valoración es personalizada?</summary>
-          <div class="ans">Sí. Cada caso requiere una valoración individual para estudiar indicación, objetivos y opciones reales.</div>
-        </details>
-        <details>
-          <summary>¿Todos los pacientes capilares necesitan injerto?</summary>
-          <div class="ans">No. En muchos casos es fundamental empezar por un diagnóstico médico y un plan de tratamiento.</div>
-        </details>
-        <details>
-          <summary>¿La medicina estética cambia la cara?</summary>
-          <div class="ans">Bien indicada, no. El objetivo es armonizar, prevenir y rejuvenecer manteniendo la naturalidad.</div>
-        </details>
-        <details>
-          <summary>¿Cuándo se ven los resultados?</summary>
-          <div class="ans">Depende del tratamiento. En consulta se explica qué evolución cabe esperar en cada caso.</div>
-        </details>
-        <details>
-          <summary>¿Puedo combinar varios tratamientos?</summary>
-          <div class="ans">Sí. En muchos pacientes la mejor estrategia es combinar técnicas de forma planificada.</div>
-        </details>
-        <details>
-          <summary>¿Hay casos reales publicados?</summary>
-          <div class="ans">Sí, en la web podrás ver antes y después de distintos tratamientos, siempre con consentimiento del paciente.</div>
-        </details>
-      </div>
+    </header>
+    <div class="faq group">
+      <details open>
+        <summary>¿La primera valoración es personalizada?</summary>
+        <div class="ans">Sí. Cada caso requiere una valoración individual para estudiar indicación, objetivos y opciones reales.</div>
+      </details>
+      <details>
+        <summary>¿Todos los pacientes capilares necesitan injerto?</summary>
+        <div class="ans">No. En muchos casos es fundamental empezar por un diagnóstico médico y un plan de tratamiento.</div>
+      </details>
+      <details>
+        <summary>¿La medicina estética cambia la cara?</summary>
+        <div class="ans">Bien indicada, no. El objetivo es armonizar, prevenir y rejuvenecer manteniendo la naturalidad.</div>
+      </details>
+      <details>
+        <summary>¿Cuándo se ven los resultados?</summary>
+        <div class="ans">Depende del tratamiento. En consulta se explica qué evolución cabe esperar en cada caso.</div>
+      </details>
+      <details>
+        <summary>¿Puedo combinar varios tratamientos?</summary>
+        <div class="ans">Sí. En muchos pacientes la mejor estrategia es combinar técnicas de forma planificada.</div>
+      </details>
+      <details>
+        <summary>¿Hay casos reales publicados?</summary>
+        <div class="ans">Sí, en la web podrás ver antes y después de distintos tratamientos, siempre con consentimiento del paciente.</div>
+      </details>
     </div>
   </div>
 </section>
 
 <!-- ══════════ CONTACTO ══════════ -->
 <section class="shell band" id="contacto">
-  <div class="shell">
-  <div class="grid">
-    <div class="rail">
-      <svg class="rail-mark" aria-hidden="true"><use href="#goa-a"/></svg>
-      <div class="rail-k">Contacto</div>
-      <div class="rail-v">Reserva de cita</div>
-    </div>
-    <div class="cta">
-      <div>
-        <p class="eyebrow">Valoración</p>
-        <h2>¿Quieres valorar tu caso?</h2>
-        <p class="copy">Reserva tu cita y te orientaré sobre el tratamiento más adecuado para ti, con una visión médica clara, honesta y personalizada.</p>
-        <div class="actions">
-          <a class="btn btn-solid" href="https://goa-citas-becay.vercel.app/reservar">Reservar cita</a>
-        </div>
-      </div>
-      <div>
-        <h4 class="reasons-t">Puedes escribir para</h4>
-        <ul class="reasons">
-          <li>Primera valoración de medicina estética</li>
-          <li>Valoración capilar</li>
-          <li>Estudio de injerto capilar</li>
-          <li>Seguimiento de tratamientos</li>
-          <li>Dudas sobre procedimientos</li>
-        </ul>
+  <div class="cta">
+    <div>
+      <p class="kicker">Valoración</p>
+      <h2>¿Quieres valorar tu caso?</h2>
+      <p class="copy">Reserva tu cita y te orientaré sobre el tratamiento más adecuado para ti, con una visión médica clara, honesta y personalizada.</p>
+      <div class="actions">
+        <!-- build.py cambia este destino por la URL de reservas de la clínica -->
+        <a class="btn btn-solid btn-lg" href="https://goa-citas-becay.vercel.app/reservar">Reservar cita</a>
       </div>
     </div>
-  </div>
+    <div>
+      <h3 class="reasons-t">Puedes escribir para</h3>
+      <ul class="reasons">
+        <li>Primera valoración de medicina estética</li>
+        <li>Valoración capilar</li>
+        <li>Estudio de injerto capilar</li>
+        <li>Seguimiento de tratamientos</li>
+        <li>Dudas sobre procedimientos</li>
+      </ul>
+    </div>
   </div>
 </section>
 
 </main>
 
+<!-- El pie de las demás páginas sale de build.py (pie()), que también
+     sustituye este: así hay una sola lista de enlaces legales. -->
 <footer class="shell foot">
   <div class="foot-in">
     <div>
       <span class="mark" style="pointer-events:none">
-        <span class="mark-w" style="font-size:22px">GO<svg class="mark-a" aria-hidden="true"><use href="#goa-a"/></svg></span>
+        <span class="mark-w">GO<svg class="mark-a" aria-hidden="true"><use href="#goa-a"/></svg></span>
       </span>
-      <p class="micro" style="margin-top:12px;max-width:44ch">Medicina estética · Medicina capilar · Cirugía capilar<br>by Dr. Bengoa</p>
+      <p class="foot-sub">Medicina estética · Medicina capilar · Cirugía capilar<br>by Dr. Bengoa</p>
     </div>
-    <div class="foot-links">
+    <nav class="foot-links" aria-label="Enlaces legales">
+      <a href="#tratamientos">Tratamientos</a>
       <a href="/aviso-legal">Aviso legal</a>
       <a href="/privacidad">Política de privacidad</a>
       <a href="/cookies">Política de cookies</a>
       <a href="/consentimientos">Consentimientos informados</a>
-    </div>
+    </nav>
   </div>
 </footer>
-<!-- Barra de secciones de móvil: misma navegación, al alcance del pulgar.
-     Es un segundo menú porque en escritorio vive dentro de la isla; el que no
-     toca queda en display:none, así que solo hay uno a la vez para el lector. -->
-<!-- Desplegable de tratamientos: la lista se genera desde
-     content/tratamientos.json, la misma que la sección. -->
-<div class="mega" id="mega" hidden>
-  <div class="mega-in">
-    <div class="index" id="index-mega">
-        <div>
-          <h4>Medicina estética</h4>
-          <ul class="tlist">
-            <li><a href="/tratamientos/primera-valoracion-estetica">Primera valoración estética <span class="tprice">60 €</span><span class="arw" aria-hidden="true">→</span></a></li>
-            <li><a href="/tratamientos/tratamiento-anti-arrugas">Tratamiento anti arrugas <span class="tprice">350 €</span><span class="arw" aria-hidden="true">→</span></a></li>
-            <li><a href="/tratamientos/acido-hialuronico">Ácido hialurónico <span class="tprice">350 € / vial</span><span class="arw" aria-hidden="true">→</span></a></li>
-            <li><a href="/tratamientos/armonizacion-facial">Armonización facial <span class="tprice">Desde 1.900 €</span><span class="arw" aria-hidden="true">→</span></a></li>
-            <li><a href="/tratamientos/ojeras">Tratamiento de ojeras <span class="tprice">390 €</span><span class="arw" aria-hidden="true">→</span></a></li>
-            <li><a href="/tratamientos/labios">Aumento y definición de labios <span class="tprice">390 €</span><span class="arw" aria-hidden="true">→</span></a></li>
-            <li><a href="/tratamientos/bioestimulacion-calidad-piel">Bioestimulación y calidad de la piel <span class="tprice">450 €</span><span class="arw" aria-hidden="true">→</span></a></li>
-            <li><a href="/tratamientos/rinomodelacion">Rinomodelación <span class="tprice">450 €</span><span class="arw" aria-hidden="true">→</span></a></li>
-            <li><a href="/tratamientos/marcacion-mandibular">Marcación mandibular <span class="tprice">A determinar</span><span class="arw" aria-hidden="true">→</span></a></li>
-            <li><a href="/tratamientos/reposicionamiento-pomulo">Reposicionamiento de pómulo <span class="tprice">650 €</span><span class="arw" aria-hidden="true">→</span></a></li>
-            <li><a href="/tratamientos/aumento-menton">Aumento de mentón <span class="tprice">A determinar</span><span class="arw" aria-hidden="true">→</span></a></li>
-            <li><a href="/tratamientos/bruxismo">Tratamiento del bruxismo <span class="tprice">Según valoración</span><span class="arw" aria-hidden="true">→</span></a></li>
-            <li><a href="/tratamientos/pack-fresh-face">Pack Fresh Face <span class="tprice">490 €</span><span class="arw" aria-hidden="true">→</span></a></li>
-          </ul>
-        </div>
-        <div>
-          <h4>Medicina capilar</h4>
-          <ul class="tlist">
-            <li><a href="/tratamientos/primera-valoracion-capilar">Primera valoración capilar <span class="tprice">90 €</span><span class="arw" aria-hidden="true">→</span></a></li>
-            <li><a href="/tratamientos/mesoterapia-capilar">Mesoterapia capilar <span class="tprice">250 € / sesión</span><span class="arw" aria-hidden="true">→</span></a></li>
-            <li><a href="/tratamientos/tratamiento-medico-alopecia">Tratamiento médico de la alopecia <span class="tprice">A valorar</span><span class="arw" aria-hidden="true">→</span></a></li>
-          </ul>
-        </div>
-        <div>
-          <h4>Cirugía capilar</h4>
-          <ul class="tlist">
-            <li><a href="/tratamientos/injerto-capilar-fue">Injerto capilar FUE <span class="tprice">Desde 4.500 €</span><span class="arw" aria-hidden="true">→</span></a></li>
-          </ul>
-        </div>
-      </div>
-    <a class="link mega-todos" href="#tratamientos">Ver todos los tratamientos y precios <span class="arw" aria-hidden="true">→</span></a>
+
+<!-- Barra de pestañas de móvil: las mismas secciones que el menú de la isla,
+     al alcance del pulgar. En escritorio está en display:none, así que solo
+     hay un menú a la vez para el lector de pantalla. -->
+<nav class="dock" id="dock" aria-label="Secciones de la página">
+  <div class="tabs" id="navd">
+    <a href="#resultados"><svg class="ico" aria-hidden="true"><use href="#i-ba"/></svg><span>Antes y después</span></a>
+    <a href="#testimonios"><svg class="ico" aria-hidden="true"><use href="#i-rev"/></svg><span>Reseñas</span></a>
+    <a href="#sobre-mi"><svg class="ico" aria-hidden="true"><use href="#i-doc"/></svg><span>Sobre mí</span></a>
+    <a href="#faq"><svg class="ico" aria-hidden="true"><use href="#i-faq"/></svg><span>FAQ</span></a>
   </div>
-</div>
+</nav>
 
-<div class="dock" id="dock">
-  <nav class="nav" id="navd" aria-label="Secciones de la página">
-      <a href="#resultados">Antes y después</a>
-      <a href="#testimonios">Reseñas</a>
-      <a href="#sobre-mi">Sobre mí</a>
-      <a href="#faq">FAQ</a>
-  </nav>
-  <button class="navx navx-r" id="navx-r" type="button" aria-label="Más secciones">›</button>
-</div>
-
-<script>
-(function(){
-  "use strict";
-  /* La isla se asienta en cuanto la página se mueve. */
-  var island=document.getElementById("island");
-  var nav=document.getElementById("nav"), navd=document.getElementById("navd");
-  var drops=Array.prototype.slice.call(document.querySelectorAll(".drop"));
-  function onScroll(){
-    island.classList.toggle("on", window.scrollY > 12);
-  }
-  var ticking=false;
-  function onScrollRaf(){
-    if(ticking) return;
-    ticking=true;
-    requestAnimationFrame(function(){ onScroll(); ticking=false; });
-  }
-  onScroll();
-  addEventListener("scroll", onScrollRaf, {passive:true});
-  addEventListener("resize", onScrollRaf);
-
-  /* Sección activa: en una sola página, el menú tiene que decir dónde estás.
-     En móvil, además, la tira se desplaza para que el activo siempre se vea. */
-  var links=Array.prototype.slice.call(document.querySelectorAll("#nav a, #navd a"));
-  var targets=links.map(function(a){ return document.querySelector(a.getAttribute("href")); });
-  /* Tratamientos no está en el menú como enlace sino como desplegable, así que
-     su sección hay que añadirla a mano: si no, el observador no la mira y el
-     botón nunca se subraya al pasar por ella. */
-  targets.push(document.getElementById("tratamientos"));
-  if("IntersectionObserver" in window){
-    var seen={}, last=null;
-    var io=new IntersectionObserver(function(entries){
-      entries.forEach(function(en){ seen[en.target.id]=en.isIntersecting ? en.intersectionRatio : 0; });
-      var best="", top=0;
-      targets.forEach(function(t){ if(t && (seen[t.id]||0)>top){ top=seen[t.id]; best=t.id; } });
-      if(!best) return;   /* fuera de las secciones del menú, se mantiene la última */
-      targets.forEach(function(t){
-        if(t){ var r=t.querySelector(".rail"); if(r) r.classList.toggle("here", t.id===best); }
-      });
-      drops.forEach(function(b){ b.classList.toggle("here", best==="tratamientos"); });
-      links.forEach(function(a){
-        var on = a.getAttribute("href")==="#"+best;
-        a.classList.toggle("here", on);
-        if(on){
-          a.setAttribute("aria-current","true");
-          if(a.parentNode===navd && a!==last && navd.scrollWidth > navd.clientWidth + 4){
-            navd.scrollTo({left:Math.max(0, a.offsetLeft - navd.clientWidth/2 + a.offsetWidth/2), behavior:"smooth"});
-          }
-          last=a;
-        } else { a.removeAttribute("aria-current"); }
-      });
-    },{rootMargin:"-120px 0px -55% 0px",threshold:[0,.25,.5,1]});
-    targets.forEach(function(t){ if(t) io.observe(t); });
-  }
-
-  /* La secuencia de entrada se vuelve a lanzar cuando las fuentes están listas:
-     si no, el gesto se gasta mientras el navegador todavía pinta con la de reserva.
-     Y se puede repetir pulsando la marca, para poder enseñarla. */
-  var hero=document.querySelector(".hero"), reduce=matchMedia("(prefers-reduced-motion: reduce)");
-  function replayIntro(){
-    if(reduce.matches) return;
-    [hero, island].forEach(function(el){
-      if(!el) return;
-      el.classList.remove("intro");
-      void el.offsetWidth;
-      el.classList.add("intro");
-    });
-  }
-  /* Si arranca antes de la primera pintura, el gesto se gasta en blanco y nadie
-     lo ve. Se lanza cuando la página ya está en pantalla, pase lo que pase. */
-  var introBooted=false;
-  function bootIntro(){
-    if(introBooted) return;
-    introBooted=true;
-    setTimeout(replayIntro,180);
-  }
-  if(document.fonts && document.fonts.ready){ document.fonts.ready.then(bootIntro); }
-  if(document.readyState==="complete"){ bootIntro(); } else { addEventListener("load",bootIntro); }
-  setTimeout(bootIntro,1400);
-  var markLink=document.querySelector(".island .mark");
-  if(markLink){ markLink.addEventListener("click",function(){ replayIntro(); }); }
-
-  /* La marca tiene dos estados y no un bucle: con la página quieta se pliega
-     en el isologo y ahí se queda; en cuanto se vuelve a mover, se abre en GOA.
-     Así el gesto ocurre una sola vez por parada y lo que se ve entre medias es
-     un estado, no una animación repitiéndose. */
-  var REPOSO=2500, ultimo=Date.now();
-  function actividad(){ ultimo=Date.now(); island.classList.remove("reposo"); }
-  ["scroll","wheel","pointerdown","keydown","touchstart"].forEach(function(ev){
-    addEventListener(ev, actividad, {passive:true});
-  });
-  /* La clase de la entrada se retira al acabar: su fill both deja congelados el
-     transform y la opacidad, y con ellos congelados el plegado no se ve. */
-  island.addEventListener("animationend", function(e){
-    if(e.animationName==="goIn") island.classList.remove("intro");
-  });
-  setInterval(function(){
-    if(reduce.matches || document.hidden) return;
-    if(Date.now() - ultimo < REPOSO) return;
-    if(island.classList.contains("intro")) return;
-    island.classList.add("reposo");
-  }, 250);
-
-  /* Desplegable de tratamientos. En escritorio se cuelga de la isla leyendo su
-     posición real, así que no depende de ninguna medida escrita a mano; en
-     móvil el CSS lo ancla sobre la barra inferior. */
-  var mega=document.getElementById("mega");
-  function colocar(){
-    var r=island.getBoundingClientRect();
-    mega.style.top=(r.bottom + 8) + "px";
-    mega.style.maxHeight=(innerHeight - r.bottom - 24) + "px";
-    if(innerWidth > 980){
-      mega.style.left=r.left + "px";
-      mega.style.width=r.width + "px";
-    } else {
-      /* El ancho lo pone el CSS con left y right; aquí solo el alto. */
-      mega.style.left=mega.style.width="";
-    }
-  }
-  function abrir(v){
-    if(v) colocar();
-    mega.hidden=!v;
-    drops.forEach(function(b){ b.setAttribute("aria-expanded", String(v)); });
-  }
-  /* Con ratón se abre al pasar por encima, que es lo que se espera de un menú;
-     el clic entonces lleva a la sección. Sin ratón —táctil— el clic abre y
-     cierra, porque ahí no hay hover que valga. */
-  var conRaton = matchMedia("(hover:hover) and (pointer:fine)").matches;
-  var cierre;
-  function entrar(){ clearTimeout(cierre); abrir(true); }
-  function salir(){
-    clearTimeout(cierre);
-    /* Un respiro antes de cerrar: entre el botón y el panel hay un hueco y sin
-       él el menú se cerraba al cruzarlo. */
-    cierre = setTimeout(function(){ abrir(false); }, 180);
-  }
-  /* Quién manda no es el puntero sino dónde está el botón. El de la isla, con
-     ratón, se abre al pasar y el clic lleva a la sección; el de la barra de
-     móvil abre y cierra al tocarlo, siempre. Mirando solo el puntero, el botón
-     de la barra se quedaba sin abrir en cualquier equipo con ratón. */
-  function esDeLaIsla(b){ return b.closest("#nav") !== null; }
-  drops.forEach(function(b){
-    var isla = esDeLaIsla(b);
-    b.addEventListener("click",function(e){
-      e.stopPropagation();
-      if(isla && conRaton && innerWidth > 980){ abrir(false); location.hash = "#tratamientos"; }
-      else { abrir(mega.hidden); }
-    });
-    if(isla && conRaton){
-      b.addEventListener("mouseenter", entrar);
-      b.addEventListener("mouseleave", salir);
-      b.addEventListener("focus", entrar);
-    }
-  });
-  if(conRaton){
-    mega.addEventListener("mouseenter", function(){ if(innerWidth > 980) entrar(); });
-    mega.addEventListener("mouseleave", function(){ if(innerWidth > 980) salir(); });
-  }
-  document.addEventListener("click",function(e){
-    if(!mega.hidden && !mega.contains(e.target)) abrir(false);
-  });
-  mega.addEventListener("click",function(e){ if(e.target.closest("a")) abrir(false); });
-  addEventListener("keydown",function(e){ if(e.key==="Escape" && !mega.hidden) abrir(false); });
-  addEventListener("resize",function(){ if(!mega.hidden) colocar(); });
-  addEventListener("scroll",function(){ if(!mega.hidden) colocar(); },{passive:true});
-
-  /* Chevrones de la tira de secciones: aparecen solo si hay más que ver */
-  var xr=document.getElementById("navx-r");
-  function edges(){
-    var more = navd.scrollWidth - navd.clientWidth;
-    xr.classList.toggle("on", more > 4 && navd.scrollLeft < more - 4);
-  }
-  navd.addEventListener("scroll", edges, {passive:true});
-  addEventListener("resize", edges);
-  xr.addEventListener("click",function(){ navd.scrollBy({left:150,behavior:"smooth"}); });
-  edges();
-
-  /* El eje antes/después se traza cuando la ficha entra en pantalla, en cascada */
-  var cards=Array.prototype.slice.call(document.querySelectorAll("#cases .case"));
-  if("IntersectionObserver" in window){
-    var cio=new IntersectionObserver(function(entries){
-      var n=0;
-      entries.forEach(function(en){
-        if(en.isIntersecting){
-          en.target.style.setProperty("--d",(n++*90)+"ms");
-          en.target.classList.add("seen");
-          cio.unobserve(en.target);
-        }
-      });
-    },{rootMargin:"0px 0px -12% 0px",threshold:.35});
-    cards.forEach(function(c){ cio.observe(c); });
-  } else {
-    cards.forEach(function(c){ c.classList.add("seen"); });
-  }
-
-  /* Reseñas: las flechas avanzan una tarjeta y se apagan en los extremos */
-  var tira=document.getElementById("quotes"), qp=document.getElementById("q-prev"), qn=document.getElementById("q-next");
-  if(tira && qp && qn){
-    var paso=function(){ var c=tira.querySelector(".quote"); return c ? c.getBoundingClientRect().width+14 : 300; };
-    var topes=function(){ qp.disabled=tira.scrollLeft<4; qn.disabled=tira.scrollLeft>tira.scrollWidth-tira.clientWidth-4; };
-    qp.addEventListener("click",function(){ tira.scrollBy({left:-paso(),behavior:"smooth"}); });
-    qn.addEventListener("click",function(){ tira.scrollBy({left:paso(),behavior:"smooth"}); });
-    tira.addEventListener("scroll",topes,{passive:true}); addEventListener("resize",topes); topes();
-  }
-
-  /* Los casos, con filtro y con tope. Treinta y dos parejas seguidas son tres
-     pantallas y media de fotos: se enseñan nueve y el resto queda a un botón,
-     igual que las reseñas. El tope se aplica también dentro de un filtro, para
-     que la sección mida siempre lo mismo se mire como se mire. */
-  var TOPE=9;
-  var chips=Array.prototype.slice.call(document.querySelectorAll(".chip"));
-  var cases=Array.prototype.slice.call(document.querySelectorAll("#cases .case"));
-  var masCasos=document.getElementById("mas-casos");
-  /* Ya no hay botón "Todos" (el doctor lo retiró): se entra por el primer
-     tratamiento de la tira, que es el que la lista de casos pone primero. */
-  var primero = chips[0] && chips[0].getAttribute("data-f");
-  var filtro = primero || "all", abierto=false;
-
-  function pintarCasos(){
-    var n=0;
-    cases.forEach(function(c){
-      var cats=" "+(c.getAttribute("data-cat")||"")+" ";
-      var encaja = filtro==="all" || cats.indexOf(" "+filtro+" ")>-1;
-      if(encaja) n++;
-      c.hidden = !encaja || (!abierto && n>TOPE);
-    });
-    if(masCasos){
-      masCasos.hidden = n<=TOPE;
-      masCasos.textContent = abierto ? "Ver menos" : "Ver los "+n+" casos";
-    }
-  }
-
-  chips.forEach(function(chip){
-    chip.addEventListener("click",function(){
-      chips.forEach(function(c){ c.setAttribute("aria-pressed", String(c===chip)); });
-      filtro=chip.getAttribute("data-f");
-      abierto=false;            /* cada filtro empieza por el principio */
-      pintarCasos();
-    });
-  });
-  if(masCasos){
-    masCasos.addEventListener("click",function(){
-      abierto=!abierto;
-      pintarCasos();
-      if(!abierto) document.getElementById("resultados").scrollIntoView();
-    });
-  }
-  pintarCasos();
-})();
-</script>
+<!-- La hoja: una sola para ampliar un caso y para leer una reseña entera. -->
+<dialog class="hoja" id="hoja" aria-labelledby="hoja-titulo">
+  <header class="hoja-h">
+    <p class="hoja-t"><b id="hoja-titulo"></b><span id="hoja-sub"></span></p>
+    <button class="hoja-x" id="hoja-cerrar" type="button" aria-label="Cerrar"></button>
+  </header>
+  <div class="hoja-c" id="hoja-cuerpo"></div>
+</dialog>
 
 </body>
 </html>

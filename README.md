@@ -14,25 +14,40 @@ Proyecto independiente. **No comparte código, datos ni despliegue con Becay Ren
 
 ## Sistema visual
 
-**Paleta v4, un solo tema.** El claro. El hueso mineral es la marca y en
-oscuro la web parecía otra; mantener los dos obligaba además a validar dos
-veces cada foto, cada velo y cada sombra, y de ahí salieron la mitad de los
-saltos visuales que fuimos corrigiendo. El verde va hondo: en piezas pequeñas
-—filetes, chips, el estado activo— uno claro se lee como decoración y uno
-oscuro se lee como marca. Ningún color literal fuera del bloque de tokens al
-principio de `design/goa-home.html`.
+Es el lenguaje de iOS sobre la marca de GOA (pasada del 09.12.2026). Tres reglas
+explican todo lo demás, y están escritas también al principio de
+`design/goa-home.html`, que es donde vive el sistema entero:
 
-**Tres letras con tres oficios.** Instrument Serif dibuja —titulares,
-entradillas, nombres de tratamiento y de paciente—, Instrument Sans explica lo
-que se lee de corrido y sostiene la interfaz, e IBM Plex Mono etiqueta. La
-serif baja hasta el texto destacado a propósito: en la misma letra que el
-titular, cada bloque se lee como una pieza y no como dos.
+1. **Superficies.** Fondo agrupado de hueso cálido (`--bg`) y, encima, tarjetas
+   blancas. Lo que se toca o se compara —listas de tratamientos, reseñas,
+   preguntas, datos de una ficha— vive en una tarjeta; lo que solo se lee va
+   directo sobre el fondo. La única tarjeta en tinta es la que pide la cita.
+2. **Dos letras.** Instrument Serif dibuja los titulares y nada más. Todo lo
+   demás va en la sans del sistema: San Francisco en un iPhone o un Mac, Inter
+   en el resto (en Apple, Inter ni se descarga). No hay monoespaciada ni
+   mayúsculas con tracking.
+3. **Lo que flota es cristal.** La isla de arriba, la barra de pestañas de
+   abajo y el desplegable de tratamientos. Nada más lleva desenfoque ni sombra.
 
-**Dos escalas tipográficas y ninguna medida suelta.** La de texto tiene seis
-escalones (`--fs-1` a `--fs-6`) y la de la serif, que hace de display, dos
-(`--fs-d3`, `--fs-d4`) más los `clamp()` de h1 y h2. Antes había veintidós
-cuerpos distintos puestos a ojo y el conjunto bailaba. La única excepción es
-la marca, que conserva su propio tamaño.
+Un solo tema, el claro. Ningún color literal fuera del bloque de tokens.
+
+**Vetado** (Luis, 09.12.2026): las cajas de aviso con una barra de color a la
+izquierda. Un aviso es una línea de texto pequeño (`.note`), sin caja.
+
+Piezas que se repiten, para no reinventarlas:
+
+| Pieza | Clase | Dónde |
+|---|---|---|
+| Tarjeta agrupada con filas y filete | `.group` + `.tlist` / `.faq` / `.principles` / `.ficha` | índice, FAQ, sobre mí, ficha |
+| Tira que se desliza con imán | `.quotes`, `.cases` (en móvil) | reseñas, antes y después |
+| Hoja (`<dialog>`) | `.hoja` | ampliar un caso, leer una reseña entera |
+| Control segmentado | `.seg` | antes / después dentro de la hoja, en móvil |
+| Barra de pestañas | `.dock` > `.tabs` | móvil y tableta |
+| Cinta de datos | `.rasgos` | ficha de tratamiento |
+
+Cortes: **900 px** separa escritorio de compacto (la navegación baja a la barra
+de pestañas; el mismo 900 está en el JS como `COMPACTO`), **700 px** es móvil
+(tiras, hoja desde abajo) y **1280 px** es donde el índice cabe en tres columnas.
 
 ## Maqueta alojada (la que se envía al cliente)
 
@@ -43,11 +58,11 @@ para que se pueda abrir sin cuenta.
 El enlace anterior, `goa-maqueta-becay.vercel.app`, sigue vivo como redirección 307
 que conserva la ruta: lo que ya se compartió no se queda muerto. Ver `deploy/README.md`.
 
-`site/` lo genera `build.py`: la home desde `design/goa-home.html`, las trece fichas
-desde `content/tratamientos.json`, y las dos reglas que antes ponía el envoltorio del
-visor de artifacts —`img{max-width:100%}` y `[hidden]{display:none!important}`; sin la
-segunda, `.case{display:flex}` gana al atributo `hidden` y los filtros de la galería no
-ocultan nada.
+`site/` lo genera `build.py`: la home desde `design/goa-home.html` y las fichas desde
+`content/tratamientos.json`. El `<style>` de la maqueta se publica como `/goa.css` (sin
+comentarios) y su `<script>` como `/goa.js`; los cargan todas las páginas, así que el
+sistema visual y el comportamiento tienen una sola fuente. Vercel no ejecuta el build:
+publica `site/` tal cual, y por eso `site/` va en el repositorio.
 
 Lleva `noindex, nofollow`: es una maqueta, no debe indexarse como la web del doctor.
 
@@ -78,8 +93,8 @@ sin reescribir. Despliegue en Vercel.
 **Identidad (v2)**: hueso mineral `#EFEEE8`, negro petróleo `#12201F` y verde quirófano `#1F5A4E`.
 Se descarta el crema con dorado del logo original: es el uniforme de casi toda la medicina estética
 y escora a femenino cuando media consulta es cirugía capilar masculina.
-Tipografía Instrument Serif para titulares, Instrument Sans para texto y UI, IBM Plex Mono para
-metadatos clínicos.
+Tipografía: Instrument Serif para titulares y la sans del sistema para todo lo demás (ver
+«Sistema visual»; Instrument Sans e IBM Plex Mono se retiraron el 09.12.2026).
 
 **Marca (propuesta)**: dos piezas y un solo dibujo, ambas en SVG (`<symbol>` reutilizado).
 - **Isologo** — la A dentro del círculo. Avatar, favicon, sello, bordado. Única pieza con círculo.
@@ -128,16 +143,22 @@ Ver `docs/seo.md`.
 - La barra fija de contacto del móvil se retiró de la maqueta: dentro del iframe del
   visor de artifacts en iOS flotaba sobre el contenido. En el sitio propio, con dominio
   y sin iframe, se puede recuperar.
-- El tema se estampa antes de la primera pintura y arranca en claro salvo que el
-  visitante haya elegido oscuro. Así la web se ve igual la abra quien la abra.
 - Nada de `100vw` para bloques a sangre: la sección va a ancho completo con su
   contenedor dentro. `100vw` obliga a recortar el eje horizontal y eso rompe el
   `position:sticky` de la cabecera.
 - Nada de `overflow-x:clip` en `html` ni en `body`: no hace falta (comprobado a
   360, 390, 430, 768 y 1280) y rompe el sticky en iOS.
-- `backdrop-filter` solo por encima de 980px. En móvil, la cabecera lleva fondo
-  opaco: el difuminado de fondo sobre un documento de ~13.000px hace que iOS
-  Safari deje de pintar a partir de cierto punto y el resto salga en blanco.
-- Sin `mask-image`: mismo motivo, es otra capa compuesta cara dentro de un iframe.
-- El progreso de lectura se actualiza una vez por fotograma (`requestAnimationFrame`),
-  no en cada evento de scroll.
+- `backdrop-filter`: en las maquetas v9 y v10, vistas dentro del iframe del visor
+  de artifacts, iOS Safari dejaba de pintar a partir de cierto punto y el resto
+  salía en blanco; entonces se quitó el desenfoque en móvil. Desde el 09.12.2026
+  vuelve a estar en todos los anchos, solo en tres piezas pequeñas y fijas (isla,
+  barra de pestañas, desplegable) y en el velo de la hoja: la web ya no vive en
+  un iframe —que iOS estira al alto del documento entero— y el documento mide la
+  mitad. **No se ha podido probar en un iPhone desde el entorno de desarrollo.**
+  Si reaparece, el interruptor está en `design/goa-home.html`, junto al bloque
+  del cristal: la regla de `prefers-reduced-transparency` deja las tres piezas
+  opacas; basta con sacarla de su media query.
+- `mask-image` sobre bloques grandes, no. Las flechas son máscaras, pero de
+  7 × 12 px; el fundido de la tira de reseñas solo se aplica con ratón.
+- Lo que escucha el scroll (isla, sección activa, puntos del carrusel) se ejecuta
+  una vez por fotograma (`requestAnimationFrame`), no en cada evento.
