@@ -354,7 +354,8 @@ def indice(d):
     for a in d["areas"]:
         filas = "\n".join(
             f'            <li><a href="/tratamientos/{t["slug"]}">{E(t["nombre"])} '
-            f'<span class="tprice">{E(t["precio_corto"])}</span></a></li>'
+            f'<span class="tprice">{E(t["precio_corto"])}</span>'
+            f'<span class="arw" aria-hidden="true">→</span></a></li>'
             for t in a["tratamientos"])
         cols.append(f'''        <div>
           <h4>{E(a["nombre"])}</h4>

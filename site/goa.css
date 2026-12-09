@@ -182,7 +182,7 @@ em{font-style:italic}
 @keyframes megaIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 .mega-in{padding:clamp(20px,2.4vw,30px)}
 .mega .index{margin-top:0}
-.mega .tlist a{padding:9px 0;font-size:var(--fs-5)}
+.mega .tlist a{padding:9px 10px;font-size:var(--fs-5)}
 .mega-todos{margin-top:20px;padding-top:16px;border-top:1px solid var(--rule);width:100%}
 @media (max-width:980px){
   /* Cuelga de la isla igual que en escritorio —el JS le da el alto— porque el
@@ -392,9 +392,12 @@ em{font-style:italic}
 .slot-lbl{font-family:"IBM Plex Mono",monospace;font-size:var(--fs-1);letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3)}
 .case-meta{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
 #mas-casos{margin-top:26px}
+/* Nota al pie de los casos: una línea de texto pequeño. Ni caja, ni fondo, ni
+   barra a la izquierda: ese recuadro es el tic más reconocible de una web
+   hecha por una máquina y aquí está vetado (Luis, 09.12.2026). */
 .notice{
-  margin-top:26px;padding:16px 20px;border-radius:var(--r-md);background:var(--paper-2);
-  font-size:var(--fs-5);line-height:1.6;color:var(--ink-2);max-width:70ch;
+  margin-top:22px;padding:0;background:none;border:0;
+  font-size:var(--fs-3);line-height:1.6;color:var(--ink-3);max-width:64ch;
 }
 
 /* ═══════════ ÍNDICE DE TRATAMIENTOS ═══════════ */
@@ -414,19 +417,26 @@ em{font-style:italic}
 }
 .index h4{margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--rule-2)}
 .tlist{list-style:none;margin:0;padding:0}
+/* El filete va en el <li> y el redondeo en el enlace: juntos en el mismo
+   elemento, el filete se curvaba en las esquinas. */
+.tlist li{border-bottom:1px solid var(--rule)}
+/* Cada fila es un enlace a la página del tratamiento y tiene que parecerlo:
+   la flecha está siempre a la vista (antes solo salía al pasar el ratón, y en
+   un móvil no hay ratón) y la fila entera responde. */
 .tlist a{
-  display:flex;align-items:baseline;justify-content:space-between;gap:14px;
-  padding:11px 0;border-bottom:1px solid var(--rule);text-decoration:none;
-  font-family:"Instrument Serif",Georgia,serif;font-size:var(--fs-d3);color:var(--ink);
-  transition:color .22s ease,padding-left .28s cubic-bezier(.22,.61,.18,1);
+  display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:baseline;column-gap:14px;
+  padding:13px 10px;margin:0 -10px;border-radius:var(--r-md);
+  text-decoration:none;font-family:"Instrument Serif",Georgia,serif;font-size:var(--fs-d3);color:var(--ink);
+  transition:background .2s ease,color .2s ease;
 }
-.tlist a:hover{color:var(--accent-text);padding-left:8px}
-.tlist .arw{color:var(--ink-3);font-size:var(--fs-3);opacity:0;transition:opacity .22s ease}
-.tlist a:hover .arw{opacity:1;color:var(--accent)}
+.tlist a:hover{background:var(--paper-2);color:var(--accent-text)}
+.tlist .arw{font-family:"Instrument Sans",sans-serif;font-size:var(--fs-4);color:var(--accent);
+  transition:transform .25s cubic-bezier(.22,.61,.18,1)}
+.tlist a:hover .arw{transform:translateX(4px)}
 /* El precio viaja con el nombre desde el índice: no hay que entrar para saberlo */
 .tprice{
   font-family:"IBM Plex Mono",monospace;font-size:var(--fs-2);letter-spacing:.06em;
-  color:var(--ink-2);white-space:nowrap;flex-shrink:0;transition:color .22s ease;
+  color:var(--ink-2);white-space:nowrap;transition:color .22s ease;
 }
 .tlist a:hover .tprice{color:var(--accent-text)}
 
@@ -440,7 +450,7 @@ em{font-style:italic}
 }
 .pull{
   font-family:"Instrument Serif",serif;font-size:clamp(21px,2.4vw,27px);line-height:1.3;color:var(--ink);
-  border-left:2px solid var(--accent);padding-left:20px;margin-top:26px;max-width:32ch;
+  margin-top:30px;max-width:30ch;
 }
 .pull em{color:var(--accent-text)}
 
@@ -577,18 +587,16 @@ a,button{-webkit-tap-highlight-color:transparent}
   .area{padding:22px 0 24px}
   .steps{margin-top:28px}
   .index{gap:28px;margin-top:26px}
-  .tlist a{padding:14px 0;font-size:var(--fs-6)}
-  .tlist .arw{opacity:1;color:var(--ink-3)}
+  .tlist a{padding:14px 10px;font-size:var(--fs-6)}
   details>summary{padding:16px 0;font-size:var(--fs-d4);gap:12px}
   details .ans{padding:0 0 16px 24px;font-size:var(--fs-5)}
   .portrait{aspect-ratio:4/3}
-  .pull{font-size:var(--fs-d3);padding-left:16px;margin-top:22px;max-width:none}
+  .pull{font-size:var(--fs-d3);margin-top:22px;max-width:none}
   .quotes{gap:12px;margin-top:26px}
   .quote{padding:20px}
   .cta .actions{gap:10px}
   .cta .actions .btn{flex:1 1 100%;justify-content:center;padding:14px 20px;font-size:var(--fs-5)}
   #mas-casos{margin-top:26px}
-.notice{font-size:var(--fs-5);padding:14px 16px}
   .foot-in{gap:22px}
 }
 
