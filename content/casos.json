@@ -285,7 +285,9 @@
         "capilar"
       ],
       "tratamiento": "",
-      "tratamientos": []
+      "tratamientos": [
+        "protocolo-regeneracion-capilar"
+      ]
     },
     {
       "id": "capilar-3",
@@ -295,7 +297,9 @@
         "capilar"
       ],
       "tratamiento": "",
-      "tratamientos": []
+      "tratamientos": [
+        "protocolo-regeneracion-capilar"
+      ]
     },
     {
       "id": "capilar-4.1",
@@ -305,7 +309,9 @@
         "capilar"
       ],
       "tratamiento": "",
-      "tratamientos": []
+      "tratamientos": [
+        "protocolo-regeneracion-capilar"
+      ]
     }
   ]
 }

@@ -32,9 +32,7 @@ SLUGS = {
     "packfreshface":                  "pack-fresh-face",
     "valoracioncapilar":              "primera-valoracion-capilar",
     "injertocapilar":                 "injerto-capilar-fue",
-    # Pendiente de confirmar con el doctor: en el Drive hay un vídeo
-    # «protocoloderegeneracioncapilar» y en el catálogo no hay ningún tratamiento
-    # con ese nombre. Mientras no se decida a qué ficha pertenece, no se sube.
+    "protocoloderegeneracioncapilar": "protocolo-regeneracion-capilar",
 }
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent

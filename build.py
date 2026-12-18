@@ -770,6 +770,9 @@ def main():
         # Con cleanUrls, /tratamiento.html redirige a /tratamiento: el destino de la
         # reescritura tiene que ser ya la URL limpia o la ruta acaba en 404.
         "rewrites": [{"source": "/tratamientos/:slug", "destination": "/tratamiento"}],
+        # La ficha cambió de nombre el 18.12.2026: el enlace viejo sigue llevando a ella.
+        "redirects": [{"source": "/tratamientos/tratamiento-medico-alopecia",
+                       "destination": "/tratamientos/protocolo-regeneracion-capilar", "permanent": True}],
     }, indent=2) + "\n", encoding="utf-8")
 
     for f in ["goa.css", "goa.js", "index.html", "tratamiento.html", "vercel.json"] + \

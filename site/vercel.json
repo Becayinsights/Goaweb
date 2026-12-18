@@ -5,5 +5,12 @@
       "source": "/tratamientos/:slug",
       "destination": "/tratamiento"
     }
+  ],
+  "redirects": [
+    {
+      "source": "/tratamientos/tratamiento-medico-alopecia",
+      "destination": "/tratamientos/protocolo-regeneracion-capilar",
+      "permanent": true
+    }
   ]
 }
