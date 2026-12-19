@@ -93,7 +93,31 @@ def convertir(origen, slug, crf=26):
         "ffmpeg", "-y", "-ss", "0.5", "-i", str(origen), "-frames:v", "1",
         "-vf", _filtro(origen, 900), "-q:v", "4", str(jpg)],
         check=True, capture_output=True)
+    if _hdr(origen):
+        _hdr_mp4(origen, slug)
     return mp4, jpg
+
+
+def _hdr_mp4(origen, slug):
+    """Además, el vídeo en su HDR original (HEVC 10 bits, HLG), solo reescalado.
+
+    Safari en iPhone, iPad y Mac lo reproduce tal como lo grabó el doctor, con
+    los blancos brillando; la ficha se lo da solo a quien puede pintarlo, y el
+    resto se queda con el H.264 en SDR de arriba. «hvc1» es la etiqueta que
+    exige Safari: con la de por defecto («hev1») no lo reproduce.
+    """
+    salida = DESTINO / f"{slug}.hdr.mp4"
+    subprocess.run([
+        "ffmpeg", "-y", "-i", str(origen),
+        "-vf", "scale=-2:'min(720,ih)':flags=lanczos,format=yuv420p10le",
+        "-c:v", "libx265", "-crf", "26", "-preset", "medium", "-tag:v", "hvc1",
+        "-x265-params", "log-level=error:colorprim=bt2020:transfer=arib-std-b67:"
+                        "colormatrix=bt2020nc:range=limited",
+        "-color_primaries", "bt2020", "-color_trc", "arib-std-b67",
+        "-colorspace", "bt2020nc", "-movflags", "+faststart",
+        "-c:a", "aac", "-b:a", "96k", "-ac", "1",
+        str(salida)], check=True, capture_output=True)
+    return salida
 
 
 def main():

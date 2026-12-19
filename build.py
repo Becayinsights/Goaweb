@@ -408,9 +408,11 @@ def videos():
             continue
         (destino / f.name).write_bytes(f.read_bytes())
         vivos.add(f.name)
-        if f.suffix.lower() == ".mp4":
+        if f.suffix.lower() == ".mp4" and not f.stem.endswith(".hdr"):
             hay[f.stem] = {"mp4": f.name}
     for slug in hay:
+        if (origen / f"{slug}.hdr.mp4").exists():     # el HDR original, para Safari
+            hay[slug]["hdr"] = f"{slug}.hdr.mp4"
         for ext in (".jpg", ".jpeg", ".webp"):
             if (origen / (slug + ext)).exists():
                 hay[slug]["poster"] = slug + ext
@@ -552,8 +554,14 @@ FICHA_JS = r"""
     v.controls = true; v.playsInline = true; v.preload = "none";
     v.setAttribute("playsinline","");
     if(t.video.poster) v.poster = "/video/" + t.video.poster;
+    /* Si el navegador reproduce HEVC y la pantalla es HDR (Safari en casi
+       cualquier iPhone, iPad o Mac), va el vídeo en su HDR original, como lo
+       grabó el doctor; si no, el H.264 en SDR, que lo reproduce todo. */
     var src = document.createElement("source");
-    src.src = "/video/" + t.video.mp4; src.type = "video/mp4";
+    var hdr = t.video.hdr && window.matchMedia &&
+      matchMedia("(dynamic-range: high)").matches &&
+      v.canPlayType('video/mp4; codecs="hvc1.2.4.L93.B0"');
+    src.src = "/video/" + (hdr ? t.video.hdr : t.video.mp4); src.type = "video/mp4";
     v.appendChild(src);
     hueco.appendChild(v);
     hueco.classList.add("es-video");
