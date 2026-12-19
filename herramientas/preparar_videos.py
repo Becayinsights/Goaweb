@@ -55,13 +55,15 @@ def slug_de(fichero):
 
 # Los del doctor vienen del iPhone en HDR (HLG, 10 bits, BT.2020). Pasados a
 # 8 bits sin más se ven lavados y verdosos; aquí se llevan a luz lineal, se
-# comprimen al rango SDR con «mobius» (respeta los tonos medios: la piel) y se
-# devuelven a BT.709, que es lo que espera cualquier navegador.
+# comprimen al rango SDR con «mobius» (respeta los tonos medios: la piel), se
+# devuelven a BT.709 y se les baja un poco la saturación, que es lo que espera cualquier navegador.
 def _hdr(origen):
     r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0",
                         "-show_entries", "stream=color_transfer", "-of", "csv=p=0",
                         str(origen)], capture_output=True, text=True)
-    return r.stdout.strip() in ("arib-std-b67", "smpte2084")
+    # ffprobe añade una coma al final («arib-std-b67,») cuando el vídeo lleva
+    # metadatos extra, como los del iPhone: sin quitarla no se detectaba nada.
+    return r.stdout.strip().split(",")[0] in ("arib-std-b67", "smpte2084")
 
 
 def _filtro(origen, alto):
@@ -69,7 +71,10 @@ def _filtro(origen, alto):
         return f"scale='trunc(oh*a/2)*2':'min({alto},ih)'"
     return (f"zscale=w=-2:h='min({alto},ih)':t=linear:npl=203,format=gbrpf32le,"
             "zscale=p=bt709,tonemap=mobius:desat=0,"
-            "zscale=t=bt709:m=bt709:r=tv,format=yuv420p")
+            "zscale=t=bt709:m=bt709:r=tv,format=yuv420p,"
+            # Sin esto la piel sale demasiado roja: «desat=0» conserva todo el
+            # color del HDR, y en SDR se nota de más.
+            "eq=saturation=0.85")
 
 
 def convertir(origen, slug, crf=26):
