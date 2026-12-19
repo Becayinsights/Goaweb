@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Convierte los vídeos del doctor en vídeo web y los deja en assets/video/.
 
-    python3 herramientas/preparar_videos.py <carpeta con los .mov>
+    python3 herramientas/preparar_videos.py <carpeta con los .mov> [crf]
 
 Los ficheros del Drive se llaman «video-principal-tratamientos-<algo>» y pesan
 entre 43 y 148 MB cada uno: eso no se sube a un repositorio ni se le sirve a un
@@ -53,20 +53,40 @@ def slug_de(fichero):
     return None
 
 
-def convertir(origen, slug):
+# Los del doctor vienen del iPhone en HDR (HLG, 10 bits, BT.2020). Pasados a
+# 8 bits sin más se ven lavados y verdosos; aquí se llevan a luz lineal, se
+# comprimen al rango SDR con «mobius» (respeta los tonos medios: la piel) y se
+# devuelven a BT.709, que es lo que espera cualquier navegador.
+def _hdr(origen):
+    r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0",
+                        "-show_entries", "stream=color_transfer", "-of", "csv=p=0",
+                        str(origen)], capture_output=True, text=True)
+    return r.stdout.strip() in ("arib-std-b67", "smpte2084")
+
+
+def _filtro(origen, alto):
+    if not _hdr(origen):
+        return f"scale='trunc(oh*a/2)*2':'min({alto},ih)'"
+    return (f"zscale=w=-2:h='min({alto},ih)':t=linear:npl=203,format=gbrpf32le,"
+            "zscale=p=bt709,tonemap=mobius:desat=0,"
+            "zscale=t=bt709:m=bt709:r=tv,format=yuv420p")
+
+
+def convertir(origen, slug, crf=26):
     mp4 = DESTINO / f"{slug}.mp4"
     jpg = DESTINO / f"{slug}.jpg"
     subprocess.run([
         "ffmpeg", "-y", "-i", str(origen),
         # 720 de alto como mucho, en par: H.264 no admite dimensiones impares.
-        "-vf", "scale='trunc(oh*a/2)*2':'min(720,ih)'",
-        "-c:v", "libx264", "-crf", "26", "-preset", "slow", "-profile:v", "high",
+        "-vf", _filtro(origen, 720),
+        "-c:v", "libx264", "-crf", str(crf), "-preset", "slow", "-profile:v", "high",
         "-pix_fmt", "yuv420p", "-movflags", "+faststart",   # empieza a verse sin bajar entero
+        "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709",
         "-c:a", "aac", "-b:a", "96k", "-ac", "1",
         str(mp4)], check=True, capture_output=True)
     subprocess.run([
-        "ffmpeg", "-y", "-i", str(origen), "-ss", "0.5", "-frames:v", "1",
-        "-vf", "scale='trunc(oh*a/2)*2':'min(900,ih)'", "-q:v", "4", str(jpg)],
+        "ffmpeg", "-y", "-ss", "0.5", "-i", str(origen), "-frames:v", "1",
+        "-vf", _filtro(origen, 900), "-q:v", "4", str(jpg)],
         check=True, capture_output=True)
     return mp4, jpg
 
@@ -75,6 +95,7 @@ def main():
     if len(sys.argv) < 2:
         sys.exit(__doc__)
     carpeta = pathlib.Path(sys.argv[1])
+    crf = int(sys.argv[2]) if len(sys.argv) > 2 else 26   # más alto = más ligero
     DESTINO.mkdir(parents=True, exist_ok=True)
     sueltos = []
     for f in sorted(carpeta.iterdir()):
@@ -88,7 +109,7 @@ def main():
         if not slug:
             sueltos.append(f.name)
             continue
-        mp4, jpg = convertir(f, slug)
+        mp4, jpg = convertir(f, slug, crf)
         print(f"{slug:32} {f.stat().st_size:>11,} -> {mp4.stat().st_size:>9,} bytes")
     for n in sueltos:
         print(f"sin tratamiento conocido, no se sube: {n}")

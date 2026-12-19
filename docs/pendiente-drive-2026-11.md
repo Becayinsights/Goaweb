@@ -30,25 +30,14 @@ en cuanto existan los ficheros aparecen solos en la galería, en su filtro y en
 la ficha del tratamiento. Mientras no existan, no se enseña un hueco: el build
 solo publica los casos que tienen las dos fotos.
 
-## 2 · Quince vídeos de cabecera
+## 2 · Quince vídeos de cabecera — HECHO (19.12.2026)
 
-Pesan entre 43 y 148 MB cada uno, así que **los `.mov` no se suben al repo**.
-Se descargan del Drive, se dejan en una carpeta y:
-
-    python3 herramientas/preparar_videos.py <carpeta con los .mov>
-
-Eso deja en `assets/video/` un `<slug>.mp4` de 3 a 8 MB y su `<slug>.jpg` de
-portada, con el nombre del tratamiento al que pertenece cada uno. Después,
-`python3 build.py` y commit. La ficha los pinta en el hueco de la foto, con
-controles y sin descargar un byte hasta que alguien le da al play.
-
-**Uno no casa con ningún tratamiento**: `video-principal-tratamientos-
-protocoloderegeneracioncapilar`. En el catálogo no hay un tratamiento con ese
-nombre —el doctor usa «Protocolo de regeneración capilar» para el apartado de
-casos del capilar—, y en medicina capilar están «Mesoterapia capilar» y
-«Tratamiento médico de la alopecia». Hay que preguntarle a cuál pertenece, o si
-quiere una landing nueva con ese nombre. Mientras no se decida, ese vídeo no se
-sube; los otros catorce sí.
+Los quince están en `assets/video/` (H.264 720p + póster JPG, 1,5–2,7 MB cada
+uno) y en su ficha. El de «protocoloderegeneracioncapilar» va a la landing
+`protocolo-regeneracion-capilar`, que ya existe. Los originales venían en HDR
+(HLG) del iPhone: `herramientas/preparar_videos.py` ahora los pasa a SDR para
+que no se vean lavados, y acepta un CRF como segundo argumento. Como son
+verticales, la caja de la ficha toma forma 9:16 cuando hay vídeo.
 
 ## 3 · Dos cosas que decide el doctor
 

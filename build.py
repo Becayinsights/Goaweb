@@ -556,6 +556,7 @@ FICHA_JS = r"""
     src.src = "/video/" + t.video.mp4; src.type = "video/mp4";
     v.appendChild(src);
     hueco.appendChild(v);
+    hueco.classList.add("es-video");
   }
 
   /* La tarjeta de datos: el precio primero, que es lo que se busca. */
